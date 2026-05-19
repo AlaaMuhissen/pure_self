@@ -1,0 +1,720 @@
+// src/pages/ContentDetailPage/ContentDetailPage.tsx
+import React, { useEffect, useMemo, useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { motion } from "framer-motion";
+import { useAuth } from "@clerk/clerk-react";
+
+import { UI_STRINGS } from "../constants";
+import type { ContentItem} from "../types";
+
+import { apiFetch } from "../lib/api";
+import { useSession } from "../hooks/useSession";
+
+
+type ContentVideoDetails   = { content_id: string; video_url: string; video_seconds: number | null; provider: string | null; };
+type ContentBookDetails    = { content_id: string; pdf_url: string | null; pages: number | null; isbn: string | null; };
+type ContentArticleDetails = { 
+  content_id: string; 
+  source_url: string | null; 
+  reading_minutes: number | null;
+  author: string | null;
+  pdf_url: string | null;
+};
+type ContentSessionDetails = { content_id: string; therapist_id: string | null; session_minutes: number | null; meeting_type: "zoom" | "in_person" | null; };
+type ContentDetails = ContentVideoDetails | ContentBookDetails | ContentArticleDetails | ContentSessionDetails | null;
+type ContentDetailResponse = {
+  success?: boolean;
+  access?: boolean;
+  item: ContentItem;
+  details?: ContentDetails;
+};
+
+const formatPrice = (price: ContentItem["price"]) => {
+  if (price === null || price === undefined) return null;
+  const num = typeof price === "number" ? price : Number(price);
+  if (Number.isNaN(num)) return null;
+  return num;
+};
+
+const TYPE_META: Record<string, { label: string; icon: string; color: string }> = {
+  video:   { label: "فيديو",      icon: "🎬", color: "#8C6A5D" },
+  book:    { label: "كتاب",       icon: "📖", color: "#D9B8AE" },
+  article: { label: "مقال",       icon: "📝", color: "#8C6A5D" },
+  session: { label: "جلسة خاصة", icon: "🧘‍♀️", color: "#8C6A5D" },
+};
+
+const ContentDetailPage: React.FC = () => {
+  const { id }      = useParams<{ id: string }>();
+  const navigate    = useNavigate();
+  const { getToken } = useAuth();
+  const { appUser, isSubscribed, isAdmin , isSpecialist } = useSession();
+  console.log({ isSpecialist });
+  const [item, setItem]       = useState<ContentItem | null>(null);
+  const [details, setDetails] = useState<ContentDetails>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError]     = useState<string>("");
+  const [hasBackendAccess, setHasBackendAccess] = useState(false);
+
+  const typeLabel = useMemo(() => {
+    if (!item) return "";
+    return TYPE_META[item.type]?.label ?? String(item.type);
+  }, [item]);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function run() {
+      if (!id) return;
+      setLoading(true); setError("");
+      try {
+        const token = await getToken().catch(() => null);
+        const res = await apiFetch<ContentDetailResponse>(`/content/${id}`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+        });
+        
+        if (!res?.item) throw new Error("Not found");
+        const apiItem = res.item;
+        const normalized: ContentItem = {
+          id: apiItem.id, type: apiItem.type, title: apiItem.title,
+          description: apiItem.description ?? null, image_url: apiItem.image_url ?? null,
+          price: apiItem.price === null || apiItem.price === undefined ? null
+            : typeof apiItem.price === "number" ? apiItem.price : Number(apiItem.price),
+          currency: apiItem.currency ?? "SAR", is_free: apiItem.is_free ?? false,
+          preview_body: apiItem.preview_body ?? null, content_body: apiItem.content_body ?? null,
+          is_published: apiItem.is_published ?? true, created_at: apiItem.created_at,
+        };
+        if (!cancelled) {
+          setItem(normalized);
+          setDetails(res.details ?? null);
+          setHasBackendAccess(res.access === true);
+        }
+      } catch (e: unknown) {
+        if (!cancelled) setError(e instanceof Error ? e.message : "Failed to load content");
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    }
+    run();
+    return () => { cancelled = true; };
+  }, [id, getToken]);
+
+  const priceNumber        = formatPrice(item?.price ?? null);
+  const isAlwaysLockedType = item?.type === "session";
+  const isFreeForAll       = !!item && !isAlwaysLockedType && (item.is_free === true || priceNumber === 0);
+  const canSeeFull =
+    isAdmin ||
+    isSpecialist ||
+    hasBackendAccess ||
+    (!isAlwaysLockedType && isFreeForAll);
+  console.log({canSeeFull})
+  const isSession          = item?.type === "session";
+
+  const sessionInfo = useMemo(() => {
+    if (!isSession || !details || !("meeting_type" in details)) return null;
+    const d = details as ContentSessionDetails;
+    return {
+      minutes: d.session_minutes ?? null,
+      meeting: d.meeting_type === "zoom" ? "أونلاين (Zoom)" : d.meeting_type === "in_person" ? "حضوري" : null,
+    };
+  }, [isSession, details]);
+
+  const sessionPriceLabel = useMemo(() => {
+    if (!item) return "";
+    const p = priceNumber; const cur = item.currency ?? "SAR";
+    if (p == null) return `— ${cur}`;
+    return `${p} ${cur}`;
+  }, [item, priceNumber]);
+
+  const metaChips = useMemo(() => {
+    if (!item) return [];
+    const chips: { label: string; value: string }[] = [];
+    if (item.type === "video" && details && "video_url" in details) {
+      if (details.provider) chips.push({ label: "المصدر", value: details.provider });
+      if (details.video_seconds != null) chips.push({ label: "المدة", value: `${Math.max(1, Math.round(details.video_seconds / 60))} دقيقة` });
+    }
+    if (item.type === "book" && details && "pdf_url" in details) {
+      // if (details.pages != null) chips.push({ label: "الصفحات", value: String(details.pages) });
+      // if (details.isbn) chips.push({ label: "ISBN", value: details.isbn });
+    }
+    if (item.type === "article" && details && "source_url" in details) {
+      if (details.reading_minutes != null) chips.push({ label: "وقت القراءة", value: `${details.reading_minutes} دقيقة` });
+    }
+    if (!isSession) chips.push({ label: "الحالة", value: item.is_published ? "منشور" : "غير منشور" });
+    return chips.slice(0, 5);
+  }, [item, details]);
+
+  const primaryLink = useMemo(() => {
+    if (!item || !details) return null;
+    if (item.type === "video" && "video_url" in details) return { label: "مشاهدة الفيديو", href: details.video_url };
+    if (item.type === "book" && "pdf_url" in details && details.pdf_url) return { label: "فتح الكتاب (PDF)", href: details.pdf_url };
+    if (item.type === "article" && "pdf_url" in details && details.pdf_url) {return { label: "فتح المقال PDF", href: details.pdf_url };  }
+    if (item.type === "article" && "source_url" in details && details.source_url) {return { label: "زيارة المصدر", href: details.source_url };}
+    return null;
+  }, [item, details]);
+  console.log({ primaryLink });
+  const showLockOverlay = !canSeeFull && !isFreeForAll;
+  console.log({  isFreeForAll, showLockOverlay , isSession });
+  const typeMeta = item ? (TYPE_META[item.type] ?? TYPE_META.video) : null;
+
+  /* ─── Loading ─── */
+  if (loading) return (
+    <>
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap');`}</style>
+      <div style={{ direction: "rtl", fontFamily: "'Noto Naskh Arabic', serif", maxWidth: 900, margin: "0 auto", padding: "clamp(20px,5vw,48px) clamp(16px,4vw,32px)" }}>
+        {[1,2,3].map(i => (
+          <div key={i} style={{ height: i === 2 ? 320 : 28, borderRadius: 18, marginBottom: 18,
+            background: "linear-gradient(90deg,rgba(140,106,93,0.06) 25%,rgba(140,106,93,0.1) 50%,rgba(140,106,93,0.06) 75%)",
+            backgroundSize: "200% 100%", animation: "cdp-shimmer 1.4s infinite",
+            width: i === 1 ? "40%" : "100%" }} />
+        ))}
+        <style>{`@keyframes cdp-shimmer{to{background-position:-200% 0}}`}</style>
+      </div>
+    </>
+  );
+
+  /* ─── Error ─── */
+  if (error || !item) return (
+    <>
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap');`}</style>
+      <div style={{ direction: "rtl", fontFamily: "'Noto Naskh Arabic', serif", maxWidth: 900, margin: "0 auto", padding: "clamp(20px,5vw,48px) clamp(16px,4vw,32px)" }}>
+      
+        <div style={{ background: "white", borderRadius: 20, border: "1px solid rgba(140,106,93,0.1)", padding: 24, boxShadow: "0 2px 16px rgba(140,106,93,0.06)" }}>
+          <div style={{ fontFamily: "'Amiri',serif", fontSize: "1.2rem", fontWeight: 700, color: "#3D2218" }}>المحتوى غير متوفر</div>
+          <div style={{ color: "#B89088", fontSize: "0.875rem", marginTop: 6 }}>{error}</div>
+        </div>
+      </div>
+    </>
+  );
+
+  return (
+    <>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap');
+
+        .cdp-root {
+          direction: rtl;
+          font-family: 'Noto Naskh Arabic', serif;
+          background: #FFF7F2;
+          min-height: 100dvh;
+          padding: clamp(20px, 5vw, 40px) clamp(16px, 4vw, 24px);
+          padding-bottom: max(env(safe-area-inset-bottom, 0px), 100px);
+          padding-top: 64px;
+          margin: 0 auto;
+        }
+
+        /* ── Top bar ── */
+        .cdp-topbar {
+          display: flex; align-items: center; justify-content: space-between;
+          margin-bottom: 20px; gap: 12px;
+        }
+
+        .cdp-back {
+          display: inline-flex; align-items: center; gap: 6px;
+          padding: 8px 16px; border-radius: 100px;
+          border: 1.5px solid rgba(140,106,93,0.2);
+          background: rgba(255,247,242,0.85); backdrop-filter: blur(10px);
+          color: #8C6A5D; font-size: 0.82rem; font-weight: 700;
+          cursor: pointer; font-family: 'Noto Naskh Arabic', serif;
+          transition: all 0.2s ease;
+        }
+        .cdp-back:hover { background: rgba(140,106,93,0.08); border-color: rgba(140,106,93,0.4); transform: translateX(3px); }
+
+        .cdp-admin-badge {
+          font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
+          padding: 5px 12px; border-radius: 100px;
+          background: rgba(0,0,0,0.05); color: #3D2218;
+          border: 1px solid rgba(0,0,0,0.06);
+        }
+
+        /* ── Main card ── */
+        .cdp-card {
+          background: rgba(255,255,255,0.92);
+          border: 1px solid rgba(140,106,93,0.09);
+          border-radius: 28px;
+          overflow: hidden;
+          box-shadow: 0 4px 32px rgba(140,106,93,0.07), 0 1px 4px rgba(0,0,0,0.04);
+          backdrop-filter: blur(16px);
+        }
+
+        /* ── Hero image ── */
+        .cdp-hero {
+          position: relative;
+          aspect-ratio: 16 / 9;
+          overflow: hidden;
+          background: linear-gradient(135deg, #FFF7F2 0%, #FFF7F2 100%);
+        }
+
+        .cdp-hero-img {
+          width: 100%; height: 100%; object-fit: cover;
+          transition: transform 0.8s ease;
+        }
+
+        .cdp-hero:hover .cdp-hero-img { transform: scale(1.03); }
+
+        .cdp-hero-shade {
+          position: absolute; inset: 0;
+          background: linear-gradient(to top, rgba(20,8,4,0.72) 0%, rgba(0,0,0,0.15) 50%, transparent 100%);
+        }
+
+        .cdp-hero-content {
+          position: absolute; bottom: 0; left: 0; right: 0;
+          padding: clamp(20px, 4vw, 36px);
+          display: flex; flex-direction: column; gap: 10px;
+        }
+
+        .cdp-hero-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+
+        .cdp-badge {
+          display: inline-flex; align-items: center; gap: 5px;
+          padding: 6px 14px; border-radius: 100px;
+          font-size: 0.75rem; font-weight: 700;
+          backdrop-filter: blur(12px);
+          border: 1px solid rgba(255,255,255,0.25);
+          white-space: nowrap;
+        }
+
+        .cdp-badge-type {
+          background: rgba(255,255,255,0.92); color: #3D2218;
+        }
+
+        .cdp-badge-free  { background: rgba(16,185,129,0.18); color: #ecfdf5; border-color: rgba(52,211,153,0.3); }
+        .cdp-badge-price { background: rgba(255,255,255,0.85); color: #3D2218; }
+
+        .cdp-hero-title {
+          font-family: 'Amiri', serif;
+          font-size: clamp(1.4rem, 5vw, 2.6rem);
+          font-weight: 700; color: white; line-height: 1.2;
+          text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .cdp-hero-desc {
+          font-size: clamp(0.82rem, 2.5vw, 1rem);
+          color: rgba(255,255,255,0.85); line-height: 1.7;
+          max-width: 60ch;
+        }
+
+        /* ── Lock overlay ── */
+        .cdp-lock-overlay {
+          position: absolute; inset: 0;
+          display: flex; align-items: center; justify-content: center;
+          padding: clamp(16px, 4vw, 32px);
+          background: rgba(20,8,4,0.45); backdrop-filter: blur(6px);
+        }
+
+        .cdp-lock-box {
+          width: 100%; max-width: 440px;
+          background: rgba(255,247,242,0.97);
+          border: 1px solid rgba(140,106,93,0.15);
+          border-radius: 24px;
+          padding: clamp(24px, 5vw, 40px);
+          text-align: center;
+          box-shadow: 0 16px 48px rgba(0,0,0,0.25);
+        }
+
+        .cdp-lock-icon {
+          width: 64px; height: 64px; border-radius: 18px;
+          background: rgba(140,106,93,0.08);
+          border: 1px solid rgba(140,106,93,0.15);
+          display: flex; align-items: center; justify-content: center;
+          font-size: 1.8rem; margin: 0 auto 16px;
+        }
+
+        .cdp-lock-title {
+          font-family: 'Amiri', serif;
+          font-size: 1.4rem; font-weight: 700; color: #3D2218;
+          margin-bottom: 8px;
+        }
+
+        .cdp-lock-sub { font-size: 0.875rem; color: #8C6A5D; line-height: 1.6; margin-bottom: 20px; }
+
+        .cdp-lock-actions { display: flex; flex-direction: column; gap: 10px; }
+
+        /* ── Body ── */
+        .cdp-body { padding: clamp(20px, 5vw, 36px); display: flex; flex-direction: column; gap: 24px; }
+
+        /* ── Meta chips ── */
+        .cdp-meta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+        .cdp-meta-chip {
+          padding: 10px 16px; border-radius: 14px;
+          background: rgba(255,247,242,0.7);
+          border: 1px solid rgba(140,106,93,0.1);
+          display: flex; flex-direction: column; gap: 2px;
+        }
+
+        .cdp-meta-chip-label {
+          font-size: 9px; font-weight: 700; letter-spacing: 0.12em;
+          text-transform: uppercase; color: #D9B8AE;
+        }
+
+        .cdp-meta-chip-value {
+          font-size: 0.82rem; font-weight: 700; color: #3D2218;
+        }
+
+        .cdp-primary-link {
+          display: inline-flex; align-items: center; gap: 7px;
+          padding: 11px 20px; border-radius: 14px;
+          background: linear-gradient(135deg, #8C6A5D 0%, #D9B8AE 100%);
+          color: white; font-weight: 700; font-size: 0.875rem;
+          font-family: 'Noto Naskh Arabic', serif;
+          text-decoration: none; border: none;
+          box-shadow: 0 4px 16px rgba(140,106,93,0.28);
+          transition: all 0.22s ease;
+        }
+        .cdp-primary-link:hover { box-shadow: 0 6px 24px rgba(140,106,93,0.38); transform: translateY(-1px); }
+
+        /* ── Section cards ── */
+        .cdp-section {
+          border-radius: 20px;
+          border: 1px solid rgba(140,106,93,0.09);
+          overflow: hidden;
+        }
+
+        .cdp-section-head {
+          display: flex; align-items: center; justify-content: space-between;
+          padding: 16px 20px;
+          background: rgba(255,247,242,0.5);
+          border-bottom: 1px solid rgba(140,106,93,0.07);
+          gap: 10px; flex-wrap: wrap;
+        }
+
+        .cdp-section-title {
+          font-family: 'Amiri', serif;
+          font-size: 1.05rem; font-weight: 700; color: #3D2218;
+          display: flex; align-items: center; gap: 8px;
+        }
+
+        .cdp-status-pill {
+          padding: 4px 12px; border-radius: 100px;
+          font-size: 0.7rem; font-weight: 700;
+        }
+        .cdp-pill-free     { background: rgba(16,185,129,0.1);  color: #059669; border: 1px solid rgba(16,185,129,0.2); }
+        .cdp-pill-locked   { background: rgba(140,106,93,0.08); color: #8C6A5D; border: 1px solid rgba(140,106,93,0.15); }
+        .cdp-pill-open     { background: rgba(16,185,129,0.1);  color: #059669; border: 1px solid rgba(16,185,129,0.2); }
+        .cdp-pill-session  { background: rgba(140,106,93,0.08); color: #8C6A5D; border: 1px solid rgba(140,106,93,0.12); }
+
+        .cdp-section-body { padding: 20px; }
+
+        .cdp-prose {
+          color: #3D2218; line-height: 1.9; font-size: 0.95rem;
+          white-space: pre-wrap;
+        }
+
+        /* ── Upgrade CTA ── */
+        .cdp-upgrade-box {
+          border-radius: 16px;
+          background: rgba(140,106,93,0.04);
+          border: 1px dashed rgba(140,106,93,0.2);
+          padding: 20px; text-align: center;
+        }
+
+        .cdp-upgrade-title { font-family: 'Amiri', serif; font-size: 1.1rem; font-weight: 700; color: #3D2218; margin-bottom: 6px; }
+        .cdp-upgrade-sub   { font-size: 0.85rem; color: #8C6A5D; line-height: 1.6; margin-bottom: 16px; }
+        .cdp-upgrade-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+        /* ── Session layout ── */
+        .cdp-session-grid {
+          display: grid; grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        @media (min-width: 480px) { .cdp-session-grid { grid-template-columns: 1fr 1fr; } }
+
+        .cdp-session-meta-card {
+          padding: 16px 18px; border-radius: 16px;
+          background: rgba(255,247,242,0.6);
+          border: 1px solid rgba(140,106,93,0.1);
+        }
+
+        .cdp-session-meta-label {
+          font-size: 9px; font-weight: 700; letter-spacing: 0.15em;
+          text-transform: uppercase; color: #D9B8AE; margin-bottom: 5px;
+        }
+
+        .cdp-session-meta-val {
+          font-family: 'Amiri', serif;
+          font-size: 1.1rem; font-weight: 700; color: #3D2218;
+        }
+
+        .cdp-session-about {
+          border-radius: 16px;
+          background: rgba(255,247,242,0.5);
+          border: 1px solid rgba(140,106,93,0.08);
+          padding: 18px;
+        }
+
+        .cdp-session-about-title { font-family: 'Amiri', serif; font-weight: 700; color: #3D2218; margin-bottom: 8px; }
+
+        /* ── Book CTA ── */
+        .cdp-book-cta {
+          border-radius: 20px;
+          background: linear-gradient(135deg, rgba(255,247,242,0.9) 0%, rgba(255,255,255,0.6) 100%);
+          border: 1px solid rgba(140,106,93,0.12);
+          padding: clamp(24px, 5vw, 36px);
+          text-align: center;
+          display: flex; flex-direction: column;
+          align-items: center; gap: 14px;
+          box-shadow: 0 2px 16px rgba(140,106,93,0.06);
+        }
+
+        .cdp-book-icon {
+          width: 64px; height: 64px; border-radius: 18px;
+          background: rgba(16,185,129,0.08);
+          border: 1px solid rgba(16,185,129,0.2);
+          display: flex; align-items: center; justify-content: center;
+          font-size: 1.8rem;
+        }
+
+        .cdp-book-title { font-family: 'Amiri', serif; font-size: 1.3rem; font-weight: 700; color: #3D2218; }
+        .cdp-book-sub   { font-size: 0.875rem; color: #8C6A5D; line-height: 1.6; max-width: 32ch; }
+
+        /* ── Shared buttons ── */
+        .cdp-btn-primary {
+          display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+          padding: 14px 28px; border-radius: 16px;
+          background: linear-gradient(135deg, #8C6A5D 0%, #D9B8AE 100%);
+          color: white; border: none; font-family: 'Noto Naskh Arabic', serif;
+          font-size: 0.95rem; font-weight: 700; cursor: pointer;
+          box-shadow: 0 4px 20px rgba(140,106,93,0.3);
+          transition: all 0.22s ease; width: 100%; max-width: 320px;
+        }
+        .cdp-btn-primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg,rgba(255,255,255,0.12) 0%,transparent 60%); pointer-events: none; border-radius: inherit; }
+        .cdp-btn-primary { position: relative; overflow: hidden; }
+        .cdp-btn-primary:hover { box-shadow: 0 6px 28px rgba(140,106,93,0.4); transform: translateY(-1px); }
+
+        .cdp-btn-outline {
+          display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+          padding: 13px 24px; border-radius: 16px;
+          background: rgba(255,247,242,0.8);
+          color: #3D2218; border: 1.5px solid rgba(140,106,93,0.18);
+          font-family: 'Noto Naskh Arabic', serif;
+          font-size: 0.9rem; font-weight: 700; cursor: pointer;
+          transition: all 0.2s ease;
+        }
+        .cdp-btn-outline:hover { background: rgba(140,106,93,0.06); border-color: rgba(140,106,93,0.32); }
+
+        @media (max-width: 600px) {
+        .cdp-lock-box{
+        display: none}
+      `}</style>
+
+      <div className="cdp-root">
+
+        {/* Top bar */}
+        <div className="cdp-topbar">
+          {/* <button className="cdp-back" onClick={() => navigate(-1)}>
+            <span>→</span> {UI_STRINGS.back}
+          </button> */}
+          {appUser?.role === "admin" && (
+            <span className="cdp-admin-badge">Admin View</span>
+          )}
+        </div>
+
+        {/* Main card */}
+        <motion.div
+          className="cdp-card"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        >
+
+          {/* ─── Hero ─── */}
+          <div className="cdp-hero">
+            {item.image_url ? (
+              <img src={item.image_url} alt={item.title} className="cdp-hero-img" />
+            ) : (
+              <div style={{ width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "5rem", opacity: 0.25 }}>
+                {typeMeta?.icon ?? "✨"}
+              </div>
+            )}
+
+            <div className="cdp-hero-shade" />
+
+            <div className="cdp-hero-content">
+              <div className="cdp-hero-badges">
+                {/* Type */}
+                <span className="cdp-badge cdp-badge-type">
+                  <span>{typeMeta?.icon}</span>
+                  <span>{typeLabel}</span>
+                </span>
+
+                {/* Price / free */}
+                {isFreeForAll ? (
+                  <span className="cdp-badge cdp-badge-free">مجاني ✓</span>
+                ) : (
+                  <span className="cdp-badge cdp-badge-price">
+                    {priceNumber != null ? `${priceNumber} ${item.currency ?? "SAR"}` : `— ${item.currency ?? "SAR"}`}
+                  </span>
+                )}
+              </div>
+
+              <h1 className="cdp-hero-title">{item.title}</h1>
+
+              {item.description && (
+                <p className="cdp-hero-desc">{item.description}</p>
+              )}
+            </div>
+
+            {/* Lock overlay */}
+            {showLockOverlay && !isSession && (
+              
+              <div className="cdp-lock-overlay">
+                <motion.div
+                  className="cdp-lock-box"
+                  initial={{ opacity: 0, scale: 0.94 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <div className="cdp-lock-icon">🔒</div>
+                  <div className="cdp-lock-title">{UI_STRINGS.lockedContent}</div>
+                  <p className="cdp-lock-sub"> اشتركي للوصول إلى كل المكتبة، أو اشتري هذا المحتوى فقط.</p>
+                  <div className="cdp-lock-actions">
+                    <button className="cdp-btn-primary" style={{ maxWidth: "100%" }} onClick={() => navigate("/profile")}>
+                      {UI_STRINGS.subscribeNow}
+                    </button>
+                    <button className="cdp-btn-outline" style={{ width: "100%" }} onClick={() => window.scrollTo({ top: 900, behavior: "smooth" })}>
+                      مشاهدة المعاينة
+                    </button>
+                  </div>
+                </motion.div>
+              </div>
+            )}
+          </div>
+
+          {/* ─── Body ─── */}
+          <div className="cdp-body">
+
+            {/* Meta chips + primary link */}
+            {(metaChips.length > 0 || (primaryLink )) && (
+              <div className="cdp-meta-row">
+                {metaChips.map((c) => (
+                  <div key={`${c.label}-${c.value}`} className="cdp-meta-chip">
+                    <span className="cdp-meta-chip-label">{c.label}</span>
+                    <span className="cdp-meta-chip-value">{c.value}</span>
+                  </div>
+                ))}
+                
+                {primaryLink && canSeeFull && (
+                  <a href={primaryLink.href} target="_blank" rel="noreferrer" className="cdp-primary-link">
+                    <span>↗</span> {primaryLink.label}
+                  </a>
+                )}
+              </div>
+            )}
+
+            {/* ─── Preview section ─── */}
+            {!!item.preview_body && !isSession && (
+              <motion.div
+                className="cdp-section"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1, duration: 0.5 }}
+              >
+                <div className="cdp-section-head">
+                  <div className="cdp-section-title">
+                    <span>👁</span> المعاينة
+                  </div>
+                  {!canSeeFull && (
+                    <span className="cdp-status-pill cdp-pill-free">متاح للجميع</span>
+                  )}
+                </div>
+                <div className="cdp-section-body">
+                  <div className="cdp-prose">{item.preview_body}</div>
+                </div>
+              </motion.div>
+            )}
+
+            {/* ─── Full content (non-session) ─── */}
+            {!isSession && (
+              <motion.div
+                className="cdp-section"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.15, duration: 0.5 }}
+              >
+                <div className="cdp-section-head">
+                  <div className="cdp-section-title">
+                    <span>📄</span> المحتوى الكامل
+                  </div>
+                  <span className={`cdp-status-pill ${isSubscribed || isAdmin || canSeeFull ? "cdp-pill-open" : "cdp-pill-locked"}`}>
+                    {isSubscribed || isAdmin || canSeeFull ? "متاح ✓" : "مقفل 🔒"}
+                  </span>
+                </div>
+                <div className="cdp-section-body">
+                  {canSeeFull ? (
+                    <div className="cdp-prose">{item.content_body ?? "—"}</div>
+                  ) : (
+                    <div className="cdp-upgrade-box">
+                      <div className="cdp-upgrade-title">هذا الجزء للمشتركات</div>
+                      <p className="cdp-upgrade-sub">اشتركي الآن للوصول إلى المحتوى الكامل + كل المكتبة.</p>
+                      <div className="cdp-upgrade-actions">
+                        <button className="cdp-btn-primary" style={{ maxWidth: 220 }} onClick={() => navigate("/profile")}>
+                          {UI_STRINGS.subscribeNow}
+                        </button>
+                        <button className="cdp-btn-outline" onClick={() => navigate("/home")}>رجوع للمكتبة</button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </motion.div>
+            )}
+
+            {/* ─── Session layout ─── */}
+            {isSession && (
+              <motion.div
+                style={{ display: "flex", flexDirection: "column", gap: 16 }}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1, duration: 0.5 }}
+              >
+                {/* Session meta cards */}
+                <div className="cdp-session-grid">
+                  <div className="cdp-session-meta-card">
+                    <div className="cdp-session-meta-label">مدة الجلسة</div>
+                    <div className="cdp-session-meta-val">
+                      {sessionInfo?.minutes ? `${sessionInfo.minutes} دقيقة` : "—"}
+                    </div>
+                  </div>
+                  <div className="cdp-session-meta-card">
+                    <div className="cdp-session-meta-label">نوع الجلسة</div>
+                    <div className="cdp-session-meta-val">{sessionInfo?.meeting ?? "—"}</div>
+                  </div>
+                  <div className="cdp-session-meta-card">
+                    <div className="cdp-session-meta-label">التكلفة</div>
+                    <div className="cdp-session-meta-val" style={{ color: "#8C6A5D" }}>{sessionPriceLabel}</div>
+                  </div>
+                </div>
+
+                {/* About session */}
+                {!!item.preview_body && (
+                  <div className="cdp-session-about">
+                    <div className="cdp-session-about-title">عن الجلسة</div>
+                    <div className="cdp-prose" style={{ fontSize: "0.9rem" }}>{item.preview_body}</div>
+                  </div>
+                )}
+
+                {/* Book CTA */}
+                <div className="cdp-book-cta">
+                  <div className="cdp-book-icon">✅</div>
+                  <div className="cdp-book-title">جاهزة للحجز؟</div>
+                  <p className="cdp-book-sub">اختاري الموعد المناسب وأكملي الحجز بسهولة.</p>
+                  <button
+                    className="cdp-btn-primary"
+                    onClick={() => navigate(`/private-section`)}
+                  >
+                    <span>🗓️</span> {UI_STRINGS.bookNow}
+                  </button>
+                  {!!sessionInfo?.meeting && (
+                    <span style={{ fontSize: "0.78rem", color: "#B89088" }}>{sessionInfo.meeting}</span>
+                  )}
+                </div>
+
+              </motion.div>
+            )}
+
+          </div>
+        </motion.div>
+      </div>
+    </>
+  );
+};
+
+export default ContentDetailPage;

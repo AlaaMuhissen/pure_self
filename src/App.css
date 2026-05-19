@@ -1,0 +1,70 @@
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800&family=Amiri:wght@400;700&display=swap");
+
+ :root {
+  --color-primary: #ec4899;
+  --color-secondary: #fdf2f8;
+  --color-accent: #fbcfe8;
+  --bg-color: #fdf8f7;
+  --text-color: #111827;
+  --surface-color: #ffffff;
+  --border-color: #f3e8ee;
+}
+
+html {
+  direction: rtl;
+}
+
+body {
+  /* margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: "Cairo", sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale; */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.font-serif-ar {
+  font-family: "Amiri", serif;
+}
+
+/* Scrollbar */
+/* ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}  */
