@@ -119,7 +119,7 @@ export interface ContentItem {
   image_url: string | null;
 
   price: number | null;        // numeric in DB (can be null)
-  currency: string;            // default 'SAR'
+  currency: string;            // default 'dollar'
   is_free: boolean;            // default false
 
   preview_body: string | null; // free preview

@@ -49,10 +49,7 @@ const EditProfilePage: React.FC = () => {
 
   const [name, setName] = useState(appUser?.name || clerkUser?.fullName || "");
   const [username, setUsername] = useState(clerkUser?.username || "");
-  const [email, setEmail] = useState(
-    clerkUser?.primaryEmailAddress?.emailAddress || appUser?.email || ""
-  );
-
+  
   const [profileImage, setProfileImage] = useState(
     appUser?.avatar_url || clerkUser?.imageUrl || ""
   );
@@ -65,13 +62,18 @@ const EditProfilePage: React.FC = () => {
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-
-  const [emailVerificationCode, setEmailVerificationCode] = useState("");
-  const [pendingEmailId, setPendingEmailId] = useState<string | null>(null);
-
+  
+  
   const [isSavingProfile, setIsSavingProfile] = useState(false);
   const [isSavingSecurity, setIsSavingSecurity] = useState(false);
-  const [isVerifyingEmail, setIsVerifyingEmail] = useState(false);
+
+
+  // const [email, setEmail] = useState(
+  //   clerkUser?.primaryEmailAddress?.emailAddress || appUser?.email || ""
+  // );
+  // const [emailVerificationCode, setEmailVerificationCode] = useState("");
+  // const [pendingEmailId, setPendingEmailId] = useState<string | null>(null);
+  // const [isVerifyingEmail, setIsVerifyingEmail] = useState(false);
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
@@ -135,92 +137,92 @@ const EditProfilePage: React.FC = () => {
     }
   };
 
-const sendEmailVerification = async () => {
-  if (!clerkUser) return;
-  setIsVerifyingEmail(true);
-  setError("");
+// const sendEmailVerification = async () => {
+//   if (!clerkUser) return;
+//   setIsVerifyingEmail(true);
+//   setError("");
 
-  try {
-    // Clean up any stale unverified emails first
-    const stale = clerkUser.emailAddresses.find(
-      (e) =>
-        e.verification?.status !== "verified" &&
-        e.id !== clerkUser.primaryEmailAddressId
-    );
-    if (stale) await stale.destroy();
+//   try {
+//     // Clean up any stale unverified emails first
+//     const stale = clerkUser.emailAddresses.find(
+//       (e) =>
+//         e.verification?.status !== "verified" &&
+//         e.id !== clerkUser.primaryEmailAddressId
+//     );
+//     if (stale) await stale.destroy();
 
-    const createdEmail = await clerkUser.createEmailAddress({
-      email: email.trim(),
-    });
+//     const createdEmail = await clerkUser.createEmailAddress({
+//       email: email.trim(),
+//     });
 
-    await createdEmail.prepareVerification({ strategy: "email_code" });
+//     await createdEmail.prepareVerification({ strategy: "email_code" });
 
-    setPendingEmailId(createdEmail.id);
-    showMessage("تم إرسال رمز التحقق إلى البريد الجديد");
-  } catch (err: unknown) {
-    showError(err);
-  } finally {
-    setIsVerifyingEmail(false);
-  }
-};
+//     setPendingEmailId(createdEmail.id);
+//     showMessage("تم إرسال رمز التحقق إلى البريد الجديد");
+//   } catch (err: unknown) {
+//     showError(err);
+//   } finally {
+//     setIsVerifyingEmail(false);
+//   }
+// };
 
-const verifyNewEmail = async () => {
-  if (!clerkUser || !pendingEmailId) return;
-  setIsVerifyingEmail(true);
-  setError("");
+// const verifyNewEmail = async () => {
+//   if (!clerkUser || !pendingEmailId) return;
+//   setIsVerifyingEmail(true);
+//   setError("");
 
-  try {
-    const targetEmail = clerkUser.emailAddresses.find(
-      (e) => e.id === pendingEmailId
-    );
+//   try {
+//     const targetEmail = clerkUser.emailAddresses.find(
+//       (e) => e.id === pendingEmailId
+//     );
 
-    if (!targetEmail) {
-      throw new Error("لم يتم العثور على البريد الجديد");
-    }
+//     if (!targetEmail) {
+//       throw new Error("لم يتم العثور على البريد الجديد");
+//     }
 
-    await targetEmail.attemptVerification({
-      code: emailVerificationCode.trim(),
-    });
+//     await targetEmail.attemptVerification({
+//       code: emailVerificationCode.trim(),
+//     });
 
-    await clerkUser.update({
-      primaryEmailAddressId: pendingEmailId,
-    });
+//     await clerkUser.update({
+//       primaryEmailAddressId: pendingEmailId,
+//     });
 
-    // Remove old email addresses
-    const oldEmails = clerkUser.emailAddresses.filter(
-      (e) => e.id !== pendingEmailId
-    );
-    await Promise.all(oldEmails.map((e) => e.destroy()));
+//     // Remove old email addresses
+//     const oldEmails = clerkUser.emailAddresses.filter(
+//       (e) => e.id !== pendingEmailId
+//     );
+//     await Promise.all(oldEmails.map((e) => e.destroy()));
 
-    await clerkUser.reload();
-    await updateMe(getToken, { email: email.trim() });
-    await refreshUser();
+//     await clerkUser.reload();
+//     await updateMe(getToken, { email: email.trim() });
+//     await refreshUser();
 
-    setPendingEmailId(null);
-    setEmailVerificationCode("");
-    showMessage("تم تغيير البريد الإلكتروني بنجاح");
-  } catch (err: unknown) {
-    showError(err);
-  } finally {
-    setIsVerifyingEmail(false);
-  }
-};
+//     setPendingEmailId(null);
+//     setEmailVerificationCode("");
+//     showMessage("تم تغيير البريد الإلكتروني بنجاح");
+//   } catch (err: unknown) {
+//     showError(err);
+//   } finally {
+//     setIsVerifyingEmail(false);
+//   }
+// };
 
-const cancelEmailChange = async () => {
-  if (!clerkUser || !pendingEmailId) return;
+// const cancelEmailChange = async () => {
+//   if (!clerkUser || !pendingEmailId) return;
 
-  try {
-    const stale = clerkUser.emailAddresses.find(
-      (e) => e.id === pendingEmailId
-    );
-    if (stale) await stale.destroy();
-  } catch {
-    // ignore
-  } finally {
-    setPendingEmailId(null);
-    setEmailVerificationCode("");
-  }
-};
+//   try {
+//     const stale = clerkUser.emailAddresses.find(
+//       (e) => e.id === pendingEmailId
+//     );
+//     if (stale) await stale.destroy();
+//   } catch {
+//     // ignore
+//   } finally {
+//     setPendingEmailId(null);
+//     setEmailVerificationCode("");
+//   }
+// };
 
   // const sendEmailVerification = async () => {
   //   if (!clerkUser) return;
@@ -418,8 +420,8 @@ const cancelEmailChange = async () => {
           inset: 0;
           opacity: 0.18;
           background-image:
-          radial-gradient(circle at 20% 50%, white 1.5px, transparent 1.5px),
-          radial-gradient(circle at 80% 20%, white 1px, transparent 1px);
+                      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='16' viewBox='0 0 20 16'%3E%3Cpath d='M10 8 C8 4 2 0 1 3 C0 6 6 8 10 8 C14 8 20 6 19 3 C18 0 12 4 10 8Z' fill='white' opacity='0.9'/%3E%3Cpath d='M10 8 C8 11 2 16 1 13 C0 10 6 8 10 8 C14 8 20 10 19 13 C18 16 12 11 10 8Z' fill='white' opacity='0.6'/%3E%3C/svg%3E"),
+                      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 20 16'%3E%3Cpath d='M10 8 C8 4 2 0 1 3 C0 6 6 8 10 8 C14 8 20 6 19 3 C18 0 12 4 10 8Z' fill='white' opacity='0.9'/%3E%3Cpath d='M10 8 C8 11 2 16 1 13 C0 10 6 8 10 8 C14 8 20 10 19 13 C18 16 12 11 10 8Z' fill='white' opacity='0.6'/%3E%3C/svg%3E");
           background-size: 28px 28px, 42px 42px;
       }
 
@@ -971,7 +973,7 @@ const cancelEmailChange = async () => {
               </div>
             </section>
 
-            <section className="ep-section-card">
+            {/* <section className="ep-section-card">
               <div className="ep-section-head">
                 <div className="ep-section-title">📧 البريد الإلكتروني</div>
                 <span className="ep-section-hint">يحتاج تحقق</span>
@@ -1051,7 +1053,7 @@ const cancelEmailChange = async () => {
                   </>
                 )}
               </div>
-            </section>
+            </section> */}
 
             <section className="ep-section-card">
               <div className="ep-section-head">

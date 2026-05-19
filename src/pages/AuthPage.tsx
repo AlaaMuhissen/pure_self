@@ -18,9 +18,13 @@ function translateClerkError(message: string) {
     "That username is taken. Please try another.":
       "اسم المستخدم مستخدم بالفعل.",
 
+    "Password is incorrect. Try again, or use another method.":
+      "كلمة المرور غير صحيحة. جربي مرة أخرى، أو استخدمي طريقة أخرى.",
+
      "Password has been found in an online data breach. For account safety, please use a different password.":
       "كلمة المرور غير آمنة، يرجى اختيار كلمة مرور أخرى.",
-    
+     "Couldn't find your account.":
+      "تعذر العثور على حسابك. يرجى التحقق من اسم المستخدم أو البريد الإلكتروني وإعادة المحاولة.",
 
     "Identifier is invalid":
       "اسم المستخدم أو كلمة المرور غير صحيحة.",
@@ -307,7 +311,7 @@ const AuthPage: React.FC = () => {
         .ap-field { display: flex; flex-direction: column; gap: 5px; }
 
         .ap-label {
-          font-size: 0.75rem;
+          font-size: 0.9rem;
           font-weight: 700;
           color: #D9B8AE;
           letter-spacing: 0.04em;
@@ -452,7 +456,7 @@ const AuthPage: React.FC = () => {
         }
 
         .ap-field-error {
-          font-size: 0.72rem;
+          font-size: 0.7rem;
           color: #dc2626;
           font-weight: 700;
           line-height: 1.3;

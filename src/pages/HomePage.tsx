@@ -383,16 +383,27 @@ const HomePage: React.FC = () => {
         @media (min-width: 1200px) {
           .hp-grid { grid-template-columns: repeat(4, 1fr); }
         }
-        @media (max-width: 480px) {
+        @media (max-width: 600px) {
           .hp-chip {
-            padding: 12px 16px;
-            font-size: 0.88rem;
+             padding: 9px 13px;
+             font-size: 0.7rem;
+  
+          }
+          .hp-filters-scroll{
+             margin-bottom: 18px;
+          }
+
+          .hp-results-count{
+            font-size: 0.7rem;
+          }
+          .hp-results-count strong{
+            font-size: 0.85rem;
           }
           .hp-search-wrap{
-            width: 90%;
+            width: 85%;
           }
         }
-        @media (max-width: 480px) {
+        @media (max-width: 600px) {
           .hp-page {
             padding: 30px 14px 120px;
           }
@@ -478,7 +489,7 @@ const HomePage: React.FC = () => {
           padding: 18px 18px 16px;
           display: flex;
           flex-direction: column;
-          gap: 8px;
+          // gap: 8px;
           flex: 1;
         }
 
@@ -487,7 +498,7 @@ const HomePage: React.FC = () => {
           font-size: 1.1rem;
           font-weight: 700;
           color: #3D2218;
-          line-height: 1.35;
+          line-height: 1;
           display: -webkit-box;
           -webkit-line-clamp: 2;
           -webkit-box-orient: vertical;
@@ -748,7 +759,7 @@ const HomePage: React.FC = () => {
                               ) : item.type === "session" ? (
                                 <span className="hp-price-session">احجزي الآن ←</span>
                               ) : (
-                                <span>{item.price ?? 0} {UI_STRINGS.sar}</span>
+                                <span>{item.price ?? 0} {UI_STRINGS.dollar}</span>
                               )}
                             </div>
                           </div>

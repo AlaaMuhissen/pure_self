@@ -19,20 +19,8 @@ const ProfilePage: React.FC = () => {
   }
 
 
-  const handleCancelSubscription = () => {
-    setShowCancelPopup(true);
-
-   
-  };
-
   const accent: Accent = "rose"
 
-//   const badgeText = useMemo(() => {
-//     if (isSpecialist) return "مختصة ذاتي";
-//     return appUser?.subscription_active ? "مشتركة فعالة" : "عضوية محدودة";
-//   }, [isSpecialist, appUser?.subscription_active]);
-
-  const handleSubscribe = (plan: "monthly" | "annual") => navigate(`/payment/subscription/${plan}`);
   const handleEditProfile = () => navigate("/edit-profile");
   const handleLogout = async () => {
     await signOut();
@@ -42,13 +30,50 @@ const ProfilePage: React.FC = () => {
 
   const isSubscribed = !!appUser?.subscription_active;
 
-  const quickLinks = [
-    { label: "تعديل الملف الشخصي", icon: "✏️", onClick: handleEditProfile },
-    // { label: "المحتوى المفضل",      icon: "❤️", onClick: () => {} },
-    // { label: "تاريخ المدفوعات",     icon: "💳", onClick: () => {} },
-    { label: "تواصل مع الدعم",      icon: "💬", onClick: () => {} },
-  ];
+  const ADMIN_WHATSAPP_NUMBER = import.meta.env.VITE_ADMIN_WHATSAPP_NUMBER;
+   // replace with actual number
+    const sendWhatsApp = (msg: string) => {
+      window.open(
+        `https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,
+        "_blank"
+      );
+    };
 
+    // get user identity for the message
+    const userIdentifier =
+      clerkUser?.fullName ||
+      clerkUser?.username ||
+      appUser?.email ||
+      "مستخدمة";
+
+    const handleSubscribe = (plan: "monthly" | "annual") => {
+      const planLabel = plan === "monthly" ? "الشهري (49 د)" : "السنوي (399 د)";
+      sendWhatsApp(
+        `مرحباً 🌸\nأريد الاشتراك في الخطة ${planLabel}.\nالاسم: ${userIdentifier}\nأرجو مساعدتي في إتمام عملية الدفع. شكراً جزيلاً!`
+      );
+    };
+
+    const handleCancelSubscription = () => {
+      setShowCancelPopup(true);
+      sendWhatsApp(
+        `مرحباً،\nأرغب في إلغاء اشتراكي الحالي.\nالاسم: ${userIdentifier}\nأرجو المساعدة في ذلك. شكراً.`
+      );
+    };
+
+    const handleContactSupport = () => {
+      setShowCancelPopup(true);
+      sendWhatsApp(
+        `مرحباً،\nأحتاج إلى مساعدة.\nالاسم: ${userIdentifier}\nأرجو التوضيح. شكراً.`
+      );
+    };
+
+    
+    const quickLinks = [
+      { label: "تعديل الملف الشخصي", icon: "✏️", onClick: handleEditProfile },
+      // { label: "المحتوى المفضل",      icon: "❤️", onClick: () => {} },
+      // { label: "تاريخ المدفوعات",     icon: "💳", onClick: () => {} },
+      { label: "تواصل مع الدعم",      icon: "💬", onClick: handleContactSupport },
+    ];
   return (
     <>
       <style>{`

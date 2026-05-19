@@ -97,7 +97,7 @@ export const SessionProvider = ({ children }: { children: React.ReactNode }) => 
             : typeof item.price === "number"
               ? item.price
               : Number(item.price),
-        currency: item.currency ?? "SAR",
+        currency: item.currency ?? "dollar",
         is_free: item.is_free ?? false,
         preview_body: item.preview_body ?? null,
         content_body: item.content_body ?? null,

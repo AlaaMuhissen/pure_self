@@ -156,6 +156,7 @@ const loadReports = useCallback(async (patientId: string) => {
             body: JSON.stringify({
             summary,
             recommendations: recs || null,
+            report_date: new Date().toISOString(),
             }),
         }
         );
@@ -276,8 +277,9 @@ const loadReports = useCallback(async (patientId: string) => {
         }
         .sr-header-cover::before {
           content: ''; position: absolute; inset: 0; opacity: 0.08;
-          background-image: radial-gradient(circle at 25% 60%, white 1.5px, transparent 1.5px),
-                            radial-gradient(circle at 75% 30%, white 1px, transparent 1px);
+          background-image:
+                      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='16' viewBox='0 0 20 16'%3E%3Cpath d='M10 8 C8 4 2 0 1 3 C0 6 6 8 10 8 C14 8 20 6 19 3 C18 0 12 4 10 8Z' fill='white' opacity='0.9'/%3E%3Cpath d='M10 8 C8 11 2 16 1 13 C0 10 6 8 10 8 C14 8 20 10 19 13 C18 16 12 11 10 8Z' fill='white' opacity='0.6'/%3E%3C/svg%3E"),
+                      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 20 16'%3E%3Cpath d='M10 8 C8 4 2 0 1 3 C0 6 6 8 10 8 C14 8 20 6 19 3 C18 0 12 4 10 8Z' fill='white' opacity='0.9'/%3E%3Cpath d='M10 8 C8 11 2 16 1 13 C0 10 6 8 10 8 C14 8 20 10 19 13 C18 16 12 11 10 8Z' fill='white' opacity='0.6'/%3E%3C/svg%3E");
           background-size: 28px 28px, 44px 44px;
         }
  
@@ -291,7 +293,7 @@ const loadReports = useCallback(async (patientId: string) => {
         .sr-page-title {
           font-family: 'Amiri', serif;
           font-size: clamp(1.4rem, 5vw, 2rem);
-          font-weight: 700; color: #3A2A24; line-height: 1.1;
+          font-weight: 700; color: ##3A2A24; line-height: 1.1;
         }
  
         .sr-page-sub { font-size: 0.82rem; color: #8C6A5D; margin-top: 2px; }
@@ -317,7 +319,7 @@ const loadReports = useCallback(async (patientId: string) => {
         }
  
         .sr-panel-title {
-          font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #3A2A24;
+          font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: ##3A2A24;
         }
  
         .sr-panel-count {
@@ -376,7 +378,7 @@ const loadReports = useCallback(async (patientId: string) => {
  
         .sr-patient-name {
           font-family: 'Amiri', serif; font-size: 0.92rem; font-weight: 700;
-          color: #3A2A24; line-height: 1.2;
+          color: ##3A2A24; line-height: 1.2;
           white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
         .sr-patient-btn.active .sr-patient-name { color: white; }
@@ -427,7 +429,7 @@ const loadReports = useCallback(async (patientId: string) => {
         }
  
         .sr-selected-name {
-          font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: 3A2A24;
+          font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #3A2A24;
         }
  
         .sr-create-body { padding: 16px 20px; display: flex; flex-direction: column; gap: 10px; }
@@ -442,7 +444,7 @@ const loadReports = useCallback(async (patientId: string) => {
           border: 1.5px solid rgba(140,106,93,0.12);
           background: rgba(253,249,244,0.6);
           font-family: 'Noto Naskh Arabic', serif;
-          font-size: 0.88rem; color: 3A2A24; resize: vertical;
+          font-size: 0.88rem; color: #3A2A24; resize: vertical;
           outline: none; direction: rtl; -webkit-appearance: none;
           transition: all 0.2s ease;
         }
@@ -451,7 +453,7 @@ const loadReports = useCallback(async (patientId: string) => {
  
         .sr-save-btn {
           width: 100%; padding: 13px; border-radius: 13px;
-          background: linear-gradient(135deg, #8C6A5D 0%, 3A2A24 100%);
+          background: linear-gradient(135deg, #8C6A5D 0%, #3A2A24 100%);
           color: white; border: none; font-family: 'Noto Naskh Arabic', serif;
           font-size: 0.9rem; font-weight: 700; cursor: pointer;
           box-shadow: 0 4px 14px rgba(140,106,93,0.22);
@@ -486,7 +488,7 @@ const loadReports = useCallback(async (patientId: string) => {
         }
  
         .sr-list-title {
-          font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: 3A2A24;
+          font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #3A2A24;
           display: flex; align-items: center; gap: 7px;
         }
  
@@ -529,7 +531,7 @@ const loadReports = useCallback(async (patientId: string) => {
         .sr-report-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
  
         .sr-report-summary-preview {
-          font-size: 0.85rem; color: 3A2A24; line-height: 1.5;
+          font-size: 0.85rem; color: #3A2A24; line-height: 1.5;
           display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
           font-weight: 500;
         }
@@ -551,10 +553,25 @@ const loadReports = useCallback(async (patientId: string) => {
  
         /* ── Skeleton ── */
         .sr-skel {
-          border-radius: 10px;
-          background: linear-gradient(90deg,rgba(140,106,93,0.05) 25%,rgba(140,106,93,0.09) 50%,rgba(140,106,93,0.05) 75%);
-          background-size: 200% 100%;
-          animation: sr-shimmer 1.4s infinite;
+          position: relative;
+          overflow: hidden;
+          border-radius: 12px;
+
+          background:
+            linear-gradient(
+              90deg,
+              rgba(255,255,255,0.75) 0%,
+              rgba(217,184,174,0.12) 35%,
+              rgba(140,106,93,0.08) 50%,
+              rgba(217,184,174,0.12) 65%,
+              rgba(255,255,255,0.75) 100%
+            );
+
+          background-size: 250% 100%;
+          animation: sr-shimmer 1.8s ease-in-out infinite;
+          backdrop-filter: blur(8px);
+
+          border: 1px solid rgba(140,106,93,0.06);
         }
         @keyframes sr-shimmer { to { background-position: -200% 0; } }
  
@@ -564,7 +581,7 @@ const loadReports = useCallback(async (patientId: string) => {
           display: flex; flex-direction: column; align-items: center; gap: 10px;
         }
         .sr-empty-icon  { font-size: 2.6rem; opacity: 0.25; }
-        .sr-empty-title { font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: 3A2A24; opacity: 0.38; }
+        .sr-empty-title { font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #3A2A24; opacity: 0.38; }
         .sr-empty-sub   { font-size: 0.8rem; color: #D9B8AE; opacity: 0.6; }
  
         /* ═══════════════════ DRAWER ═══════════════════ */
@@ -607,7 +624,7 @@ const loadReports = useCallback(async (patientId: string) => {
         }
  
         .sr-drawer-date {
-          font-family: 'Amiri', serif; font-size: 1.05rem; font-weight: 700; color: 3A2A24; margin-top: 2px;
+          font-family: 'Amiri', serif; font-size: 1.05rem; font-weight: 700; color: #3A2A24; margin-top: 2px;
         }
  
         .sr-drawer-close {
@@ -650,7 +667,7 @@ const loadReports = useCallback(async (patientId: string) => {
         }
  
         .sr-detail-block-title {
-          font-family: 'Amiri', serif; font-size: 0.9rem; font-weight: 700; color: 3A2A24;
+          font-family: 'Amiri', serif; font-size: 0.9rem; font-weight: 700; color: #3A2A24;
           display: flex; align-items: center; gap: 6px; margin-bottom: 8px;
         }
  
@@ -658,7 +675,7 @@ const loadReports = useCallback(async (patientId: string) => {
  
         .sr-save-edit-btn {
           width: 100%; padding: 12px; border-radius: 13px;
-          background: linear-gradient(135deg, #8C6A5D, 3A2A24);
+          background: linear-gradient(135deg, #8C6A5D, #3A2A24);
           color: white; border: none; font-family: 'Noto Naskh Arabic', serif;
           font-size: 0.88rem; font-weight: 700; cursor: pointer;
           box-shadow: 0 3px 12px rgba(140,106,93,0.2);
@@ -667,6 +684,29 @@ const loadReports = useCallback(async (patientId: string) => {
         }
         .sr-save-edit-btn:disabled { opacity: 0.4; cursor: not-allowed; }
         .sr-save-edit-btn:hover:not(:disabled) { box-shadow: 0 5px 18px rgba(140,106,93,0.3); transform: translateY(-1px); }
+        .sr-loading-card {
+          background: rgba(255,255,255,0.72) !important;
+          border: 1.5px solid rgba(140,106,93,0.08) !important;
+        }
+
+        @media (max-width: 859px) {
+          .sr-patients-list {
+            width: 100%;
+            max-width: 100%;
+            overflow-x: auto;
+          }
+
+          .sr-patient-btn {
+            min-width: 180px;
+            max-width: 220px;
+          }
+
+          .sr-loading-card {
+            min-width: 180px !important;
+            max-width: 220px !important;
+          }
+        }
+      
       `}</style>
       <div className="sr-root">
 
@@ -702,7 +742,7 @@ const loadReports = useCallback(async (patientId: string) => {
             <div className="sr-patients-list">
               {patientsLoading ? (
                 Array.from({ length: 4 }).map((_, i) => (
-                  <div key={i} style={{ display: "flex", gap: 10, alignItems: "center", padding: "10px 14px", background: "rgba(255,255,255,0.88)", borderRadius: 16, border: "1.5px solid rgba(13,148,136,0.08)", minWidth: 200 }}>
+                  <div key={i} style={{ pointerEvents: "none",opacity: 0.85, alignItems: "center", padding: "10px 14px", background: "rgba(255,255,255,0.88)", borderRadius: 16, border: "1.5px solid rgba(13,148,136,0.08)", minWidth: 200 }}>
                     <div className="sr-skel" style={{ width: 44, height: 44, borderRadius: 13, flexShrink: 0, animationDelay: `${i * 0.08}s` }} />
                     <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 7 }}>
                       <div className="sr-skel" style={{ width: "60%", height: 14 }} />
@@ -792,7 +832,7 @@ const loadReports = useCallback(async (patientId: string) => {
               </div>
 
               {reportsLoading ? (
-                <div style={{ padding: "12px 16px", display: "flex", flexDirection: "column", gap: 10 }}>
+                <div  className="sr-report-row sr-loading-card" style={{ padding: "12px 16px", display: "flex", flexDirection: "column", gap: 10 , }}>
                   {Array.from({ length: 4 }).map((_, i) => (
                     <div key={i} style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
                       <div className="sr-skel" style={{ width: 62, height: 56, borderRadius: 12, flexShrink: 0, animationDelay: `${i * 0.08}s` }} />

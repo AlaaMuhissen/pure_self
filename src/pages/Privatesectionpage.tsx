@@ -77,7 +77,7 @@ const PrivateSectionPage: React.FC = () => {
       }
     })();
     return () => { mounted = false; };
-  }, []);
+  }, [getToken]);
 
   return (
     <>
@@ -850,7 +850,7 @@ const PrivateSectionPage: React.FC = () => {
                       <div className="ps-price-label">سعر الجلسة</div>
                       <div className="ps-price-row">
                         <span className="ps-price-value">{displayPrice}</span>
-                        <span className="ps-price-currency">{UI_STRINGS.sar}</span>
+                        <span className="ps-price-currency">{UI_STRINGS.dollar}</span>
                         {user?.subscription_active && (
                           <span className="ps-discount-badge">خصم 10٪</span>
                         )}

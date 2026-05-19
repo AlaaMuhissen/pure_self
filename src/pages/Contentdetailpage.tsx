@@ -2,13 +2,14 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
-import { useAuth } from "@clerk/clerk-react";
+import { useAuth, useUser } from "@clerk/clerk-react";
 
 import { UI_STRINGS } from "../constants";
 import type { ContentItem} from "../types";
 
 import { apiFetch } from "../lib/api";
 import { useSession } from "../hooks/useSession";
+import { GuestBuyModal } from "./GuestBuyModal";
 
 
 type ContentVideoDetails   = { content_id: string; video_url: string; video_seconds: number | null; provider: string | null; };
@@ -36,12 +37,18 @@ const formatPrice = (price: ContentItem["price"]) => {
   return num;
 };
 
+
 const TYPE_META: Record<string, { label: string; icon: string; color: string }> = {
   video:   { label: "فيديو",      icon: "🎬", color: "#8C6A5D" },
   book:    { label: "كتاب",       icon: "📖", color: "#D9B8AE" },
   article: { label: "مقال",       icon: "📝", color: "#8C6A5D" },
   session: { label: "جلسة خاصة", icon: "🧘‍♀️", color: "#8C6A5D" },
 };
+
+// ⬇️ Replace with the actual admin WhatsApp number (country code + number, no + or spaces)
+const ADMIN_WHATSAPP_NUMBER = import.meta.env.VITE_ADMIN_WHATSAPP_NUMBER ?? "";
+
+
 
 const ContentDetailPage: React.FC = () => {
   const { id }      = useParams<{ id: string }>();
@@ -78,7 +85,7 @@ const ContentDetailPage: React.FC = () => {
           description: apiItem.description ?? null, image_url: apiItem.image_url ?? null,
           price: apiItem.price === null || apiItem.price === undefined ? null
             : typeof apiItem.price === "number" ? apiItem.price : Number(apiItem.price),
-          currency: apiItem.currency ?? "SAR", is_free: apiItem.is_free ?? false,
+          currency: apiItem.currency ?? "dollar", is_free: apiItem.is_free ?? false,
           preview_body: apiItem.preview_body ?? null, content_body: apiItem.content_body ?? null,
           is_published: apiItem.is_published ?? true, created_at: apiItem.created_at,
         };
@@ -96,7 +103,42 @@ const ContentDetailPage: React.FC = () => {
     run();
     return () => { cancelled = true; };
   }, [id, getToken]);
-
+  const { user ,isSignedIn } = useUser();
+//  const name = user?.fullName || user?.firstName || user?.emailAddresses[0]?.emailAddress || "مستخدم"
+  const [showGuestModal, setShowGuestModal] = useState(false);
+ 
+  const openWhatsAppBuy = (title: string) => {
+    const name =
+      user?.fullName ||
+      user?.username ||
+      user?.emailAddresses[0]?.emailAddress ||
+      "مستخدم";
+  
+    const msg = encodeURIComponent(
+      `مرحبا,\nأريد شراء هذا المحتوى بعنوان ${title}\n` +
+      `اسم المستخدم: ${name}\n` +
+      `الرجاء تزويدي بالمزيد من التفاصيل حول عملية الشراء والدفع. شكرا جزيلا!`
+    );
+  
+    window.open(`https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+  };
+  
+  const openWhatsAppAsk = (title: string) => {
+    const msg = encodeURIComponent(
+      `مرحبا,\nعندي استفسار عن المحتوى بعنوان ${title}\n` +
+      `أرجو المساعدة. شكرا جزيلا!`
+    );
+  
+    window.open(`https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+  };
+  
+  const handleBuyClick = (title: string) => {
+    if (!isSignedIn) {
+      setShowGuestModal(true); // show modal instead
+      return;
+    }
+    openWhatsAppBuy(title);
+  };
   const priceNumber        = formatPrice(item?.price ?? null);
   const isAlwaysLockedType = item?.type === "session";
   const isFreeForAll       = !!item && !isAlwaysLockedType && (item.is_free === true || priceNumber === 0);
@@ -119,7 +161,7 @@ const ContentDetailPage: React.FC = () => {
 
   const sessionPriceLabel = useMemo(() => {
     if (!item) return "";
-    const p = priceNumber; const cur = item.currency ?? "SAR";
+    const p = priceNumber; const cur = item.currency ?? "dollar";
     if (p == null) return `— ${cur}`;
     return `${p} ${cur}`;
   }, [item, priceNumber]);
@@ -140,7 +182,7 @@ const ContentDetailPage: React.FC = () => {
     }
     if (!isSession) chips.push({ label: "الحالة", value: item.is_published ? "منشور" : "غير منشور" });
     return chips.slice(0, 5);
-  }, [item, details]);
+  }, [item, details ,isSession]);
 
   const primaryLink = useMemo(() => {
     if (!item || !details) return null;
@@ -155,11 +197,14 @@ const ContentDetailPage: React.FC = () => {
   console.log({  isFreeForAll, showLockOverlay , isSession });
   const typeMeta = item ? (TYPE_META[item.type] ?? TYPE_META.video) : null;
 
+  // Show the buy button when content is paid and user has no access
+  const showBuyButton = !canSeeFull && !isFreeForAll && priceNumber != null && priceNumber > 0;
+
   /* ─── Loading ─── */
   if (loading) return (
     <>
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap');`}</style>
-      <div style={{ direction: "rtl", fontFamily: "'Noto Naskh Arabic', serif", maxWidth: 900, margin: "0 auto", padding: "clamp(20px,5vw,48px) clamp(16px,4vw,32px)" }}>
+      <div style={{ direction: "rtl", fontFamily: "'Noto Naskh Arabic', serif", maxWidth: 1100, margin: "0 auto", padding: "clamp(20px,5vw,48px) clamp(16px,4vw,32px)" }}>
         {[1,2,3].map(i => (
           <div key={i} style={{ height: i === 2 ? 320 : 28, borderRadius: 18, marginBottom: 18,
             background: "linear-gradient(90deg,rgba(140,106,93,0.06) 25%,rgba(140,106,93,0.1) 50%,rgba(140,106,93,0.06) 75%)",
@@ -175,7 +220,7 @@ const ContentDetailPage: React.FC = () => {
   if (error || !item) return (
     <>
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap');`}</style>
-      <div style={{ direction: "rtl", fontFamily: "'Noto Naskh Arabic', serif", maxWidth: 900, margin: "0 auto", padding: "clamp(20px,5vw,48px) clamp(16px,4vw,32px)" }}>
+      <div style={{ direction: "rtl", fontFamily: "'Noto Naskh Arabic', serif", margin: "0 auto", padding: "clamp(20px,5vw,48px) clamp(16px,4vw,32px)" }}>
       
         <div style={{ background: "white", borderRadius: 20, border: "1px solid rgba(140,106,93,0.1)", padding: 24, boxShadow: "0 2px 16px rgba(140,106,93,0.06)" }}>
           <div style={{ fontFamily: "'Amiri',serif", fontSize: "1.2rem", fontWeight: 700, color: "#3D2218" }}>المحتوى غير متوفر</div>
@@ -190,7 +235,7 @@ const ContentDetailPage: React.FC = () => {
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap');
 
-        .cdp-root {
+       .cdp-root {
           direction: rtl;
           font-family: 'Noto Naskh Arabic', serif;
           background: #FFF7F2;
@@ -198,9 +243,9 @@ const ContentDetailPage: React.FC = () => {
           padding: clamp(20px, 5vw, 40px) clamp(16px, 4vw, 24px);
           padding-bottom: max(env(safe-area-inset-bottom, 0px), 100px);
           padding-top: 64px;
-          margin: 0 auto;
+          width: 100%;
+          box-sizing: border-box;
         }
-
         /* ── Top bar ── */
         .cdp-topbar {
           display: flex; align-items: center; justify-content: space-between;
@@ -231,8 +276,13 @@ const ContentDetailPage: React.FC = () => {
           border: 1px solid rgba(140,106,93,0.09);
           border-radius: 28px;
           overflow: hidden;
-          box-shadow: 0 4px 32px rgba(140,106,93,0.07), 0 1px 4px rgba(0,0,0,0.04);
+          box-shadow:
+            0 4px 32px rgba(140,106,93,0.07),
+            0 1px 4px rgba(0,0,0,0.04);
           backdrop-filter: blur(16px);
+          max-width: 1100px;
+          width: 100%;
+          margin-inline: auto;
         }
 
         /* ── Hero image ── */
@@ -411,6 +461,19 @@ const ContentDetailPage: React.FC = () => {
         .cdp-upgrade-sub   { font-size: 0.85rem; color: #8C6A5D; line-height: 1.6; margin-bottom: 16px; }
         .cdp-upgrade-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
+        /* ── WhatsApp buy button ── */
+        .cdp-btn-whatsapp {
+          display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+          padding: 13px 24px; border-radius: 16px;
+          background: #25D366;
+          color: white; border: none;
+          font-family: 'Noto Naskh Arabic', serif;
+          font-size: 0.9rem; font-weight: 700; cursor: pointer;
+          box-shadow: 0 4px 16px rgba(37,211,102,0.3);
+          transition: all 0.22s ease;
+        }
+        .cdp-btn-whatsapp:hover { background: #1ebe5d; box-shadow: 0 6px 24px rgba(37,211,102,0.4); transform: translateY(-1px); }
+
         /* ── Session layout ── */
         .cdp-session-grid {
           display: grid; grid-template-columns: 1fr;
@@ -492,17 +555,43 @@ const ContentDetailPage: React.FC = () => {
         .cdp-btn-outline:hover { background: rgba(140,106,93,0.06); border-color: rgba(140,106,93,0.32); }
 
         @media (max-width: 600px) {
-        .cdp-lock-box{
-        display: none}
+          .cdp-root {
+            padding-inline: 12px;
+            padding-top: 12px;
+          }
+          .cdp-lock-box{
+            display: none
+          }
+          .cdp-lock-overlay {
+              background: transparent;
+              backdrop-filter: none;
+              -webkit-backdrop-filter: none;
+          }
+     
+          .cdp-card {
+            width: 100%;
+            max-width: 100%;
+            margin-inline: auto;
+            // margin-top: 80px;
+            border-radius: 28px;
+            overflow: hidden;
+          }
+
+          .cdp-topbar {
+            width: 100%;
+            margin-inline: auto;
+
+            padding-inline: 4px;
+            box-sizing: border-box;
+          }
+
+        }
       `}</style>
 
       <div className="cdp-root">
 
         {/* Top bar */}
         <div className="cdp-topbar">
-          {/* <button className="cdp-back" onClick={() => navigate(-1)}>
-            <span>→</span> {UI_STRINGS.back}
-          </button> */}
           {appUser?.role === "admin" && (
             <span className="cdp-admin-badge">Admin View</span>
           )}
@@ -541,7 +630,7 @@ const ContentDetailPage: React.FC = () => {
                   <span className="cdp-badge cdp-badge-free">مجاني ✓</span>
                 ) : (
                   <span className="cdp-badge cdp-badge-price">
-                    {priceNumber != null ? `${priceNumber} ${item.currency ?? "SAR"}` : `— ${item.currency ?? "SAR"}`}
+                    {priceNumber != null ? `${priceNumber} ${item.currency ?? "dollar"}` : `— ${item.currency ?? "dollar"}`}
                   </span>
                 )}
               </div>
@@ -555,7 +644,6 @@ const ContentDetailPage: React.FC = () => {
 
             {/* Lock overlay */}
             {showLockOverlay && !isSession && (
-              
               <div className="cdp-lock-overlay">
                 <motion.div
                   className="cdp-lock-box"
@@ -565,11 +653,28 @@ const ContentDetailPage: React.FC = () => {
                 >
                   <div className="cdp-lock-icon">🔒</div>
                   <div className="cdp-lock-title">{UI_STRINGS.lockedContent}</div>
-                  <p className="cdp-lock-sub"> اشتركي للوصول إلى كل المكتبة، أو اشتري هذا المحتوى فقط.</p>
+                  <p className="cdp-lock-sub">اشتركي للوصول إلى كل المكتبة، أو اشتري هذا المحتوى فقط.</p>
                   <div className="cdp-lock-actions">
                     <button className="cdp-btn-primary" style={{ maxWidth: "100%" }} onClick={() => navigate("/profile")}>
                       {UI_STRINGS.subscribeNow}
                     </button>
+                    {showBuyButton && (
+                      <button
+                            className="cdp-btn-whatsapp"
+                            onClick={() => handleBuyClick(item.title)}
+                          >
+                            <span>💬</span> شراء هذا المحتوى فقط
+                          </button>
+                        )}
+                    
+                        {/* Guest modal */}
+                        <GuestBuyModal
+                          isOpen={showGuestModal}
+                          onClose={() => setShowGuestModal(false)}
+                          contentTitle={item.title}
+                          onAskWhatsApp={() => openWhatsAppAsk(item.title)}
+                        />
+                  
                     <button className="cdp-btn-outline" style={{ width: "100%" }} onClick={() => window.scrollTo({ top: 900, behavior: "smooth" })}>
                       مشاهدة المعاينة
                     </button>
@@ -649,6 +754,23 @@ const ContentDetailPage: React.FC = () => {
                         <button className="cdp-btn-primary" style={{ maxWidth: 220 }} onClick={() => navigate("/profile")}>
                           {UI_STRINGS.subscribeNow}
                         </button>
+                        {showBuyButton && (
+                         <button
+                            className="cdp-btn-whatsapp"
+                            onClick={() => handleBuyClick(item.title)}
+                          >
+                            <span>💬</span> شراء هذا المحتوى فقط
+                          </button>
+                        )}
+                    
+                        {/* Guest modal */}
+                        <GuestBuyModal
+                          isOpen={showGuestModal}
+                          onClose={() => setShowGuestModal(false)}
+                          contentTitle={item.title}
+                          onAskWhatsApp={() => openWhatsAppAsk(item.title)}
+                        />
+                       
                         <button className="cdp-btn-outline" onClick={() => navigate("/home")}>رجوع للمكتبة</button>
                       </div>
                     </div>
