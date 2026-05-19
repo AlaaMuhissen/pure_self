@@ -1,87 +1,423 @@
-<p align="center">
-  <a href="https://clerk.com?utm_source=github&utm_medium=clerk_docs" target="_blank" rel="noopener noreferrer">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./public/light-logo.png">
-      <img alt="Clerk Logo for light background" src="./public/dark-logo.png" height="64">
-    </picture>
-  </a>
-  <br />
-</p>
-<div align="center">
-  <h1>
-    Clerk and React Quickstart
-  </h1>
-  <a href="https://www.npmjs.com/package/@clerk/clerk-react">
-    <img alt="Downloads" src="https://img.shields.io/npm/dm/@clerk/clerk-react" />
-  </a>
-  <a href="https://discord.com/invite/b5rXHjAg7A">
-    <img alt="Discord" src="https://img.shields.io/discord/856971667393609759?color=7389D8&label&logo=discord&logoColor=ffffff" />
-  </a>
-  <a href="https://twitter.com/clerkdev">
-    <img alt="Twitter" src="https://img.shields.io/twitter/url.svg?label=%40clerkdev&style=social&url=https%3A%2F%2Ftwitter.com%2Fclerkdev" />
-  </a>
-  <br />
-  <br />
-  <img alt="Clerk Hero Image" src="./public/hero.png">
-</div>
+# PureSelf Frontend
 
-## Introduction
+Frontend application for the PureSelf platform — a modern digital platform for specialists, content, subscriptions, and personal growth services.
 
-Clerk is a developer-first authentication and user management solution. It provides pre-built React components and hooks for sign-in, sign-up, user profile, and organization management. Clerk is designed to be easy to use and customize, and can be dropped into any React application.
+Built using React, TypeScript, Vite, Clerk Authentication, and modern UI technologies.
 
-After following the [Clerk React quickstart](https://clerk.com/docs/quickstarts/react), you will have learned how to:
+---
 
-- Create a new React application using Vite
-- Install `@clerk/clerk-react`
-- Set up your environment keys
-- Import the Clerk Publishable Key
-- Wrap your React app in `<ClerkProvider />`
-- Create a header with Clerk components
+# About The Project
 
-### Branches of this repository
+PureSelf is a role-based web platform that allows users to:
 
-- `main`: The result of following the [Clerk React quickstart](https://clerk.com/docs/quickstarts/react).
-- `integrate-react-router-dom-using-data-router`: A demo of how to add React Router to your React + Clerk application using React Router in [data mode](https://reactrouter.com/start/modes#data).
+- Explore premium digital content
+- Watch videos
+- Read articles and books
+- Book specialist sessions
+- Manage subscriptions
+- Access personalized content
 
-## Deploy
+The frontend provides:
 
-Easily deploy the template to Vercel with the button below. You will need to set the required environment variables in the Vercel dashboard.
+- Responsive user interface
+- Authentication flows
+- Protected routes
+- Content browsing
+- Booking pages
+- Admin dashboard
+- Specialist dashboard
+- Mobile-friendly experience
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fclerk%2Fclerk-react-quickstart&env=VITE_CLERK_PUBLISHABLE_KEY,CLERK_SECRET_KEY&envDescription=Clerk%20API%20keys&envLink=https%3A%2F%2Fclerk.com%2Fdocs%2Fquickstart%2Freact&redirect-url=https%3A%2F%2Fclerk.com%2Fdocs%2Fquickstart%2Freact)
+---
 
-## Running the template
+# Tech Stack
 
-```bash
-git clone https://github.com/clerk/clerk-react-quickstart
+## Frontend
+
+- React
+- TypeScript
+- Vite
+
+## Styling & UI
+
+- CSS
+- Responsive Design
+- Framer Motion
+
+## Authentication
+
+- Clerk Authentication
+
+## State Management
+
+- React Context API
+
+## Routing
+
+- React Router DOM
+
+## API Communication
+
+- Fetch API
+- REST APIs
+
+---
+
+# Features
+
+## Authentication
+
+- Sign up
+- Sign in
+- Sign out
+- Protected routes
+- Session handling
+- Clerk integration
+
+---
+
+## User Roles
+
+The platform supports multiple roles:
+
+- User
+- Subscribed User
+- Specialist
+- Admin
+
+Each role has different permissions and access levels.
+
+---
+
+## Content System
+
+Supports multiple content types:
+
+- Videos
+- Articles
+- Books
+- Sessions
+
+Users can:
+
+- Browse content
+- Preview free content
+- Access premium content
+- View detailed pages
+
+---
+
+## Booking System
+
+Users can:
+
+- Browse specialists
+- Book sessions
+- View booking information
+
+---
+
+## Admin Dashboard
+
+Admins can:
+
+- Manage content
+- Manage users
+- Upload content
+- Control platform access
+
+---
+
+## Responsive Design
+
+The UI is optimized for:
+
+- Desktop
+- Tablets
+- Mobile devices
+
+---
+
+# Project Structure
+
+```txt
+src/
+│
+├── app/
+│   ├── providers/
+│   ├── router/
+│   └── context/
+│
+├── components/
+│
+├── pages/
+│   ├── auth/
+│   ├── admin/
+│   ├── content/
+│   ├── profile/
+│   └── bookings/
+│
+├── features/
+│   ├── content/
+│   ├── auth/
+│   └── users/
+│
+├── lib/
+│
+├── hooks/
+│
+├── types/
+│
+├── assets/
+│
+├── styles/
+│
+└── utils/
 ```
 
-To run the example locally, you need to:
+---
 
-1. Sign up for a Clerk account at [https://clerk.com](https://dashboard.clerk.com/sign-up?utm_source=DevRel&utm_medium=docs&utm_campaign=templates&utm_content=10-24-2023&utm_term=clerk-react-quickstart).
+# Installation
 
-2. Go to the [Clerk dashboard](https://dashboard.clerk.com?utm_source=DevRel&utm_medium=docs&utm_campaign=templates&utm_content=10-24-2023&utm_term=clerk-react-quickstart) and create an application.
+## Clone Repository
 
-3. Set the required Clerk environment variables as shown in [the example `env` file](./.env.sample).
+```bash
+git clone https://github.com/AlaaMuhissen/pure_self_frontend.git
+```
 
-4. `npm install` the required dependencies.
+---
 
-5. `npm run dev` to launch the development server.
+## Enter Project Folder
 
-## Learn more
+```bash
+cd pure_self_frontend
+```
 
-To learn more about Clerk and React, check out the following resources:
+---
 
-- [Quickstart: Get started with React and Clerk](https://clerk.com/docs/quickstarts/react?utm_source=DevRel&utm_medium=docs&utm_campaign=templates&utm_content=10-24-2023&utm_term=clerk-react-quickstart)
+## Install Dependencies
 
-- [Clerk Documentation](https://clerk.com/docs?utm_source=DevRel&utm_medium=docs&utm_campaign=templates&utm_content=10-24-2023&utm_term=clerk-react-quickstart)
-- [Vite Documentation](https://vitejs.dev/guide/)
+```bash
+npm install
+```
 
-## Found an issue or want to leave feedback
+---
 
-Feel free to create a support thread on our [Discord](https://clerk.com/discord). Our support team will be happy to assist you in the `#support` channel.
+# Environment Variables
 
-## Connect with us
+Create a `.env` file in the root folder.
 
-You can discuss ideas, ask questions, and meet others from the community in our [Discord](https://discord.com/invite/b5rXHjAg7A).
+Example:
 
-If you prefer, you can also find support through our [Twitter](https://twitter.com/ClerkDev), or you can [email](mailto:support@clerk.dev) us!
+```env
+VITE_API_URL= http://localhost:8080
+VITE_CLERK_PUBLISHABLE_KEY=
+```
+
+
+---
+
+# Running The Project
+
+## Development Mode
+
+```bash
+npm run dev
+```
+
+---
+
+## Production Build
+
+```bash
+npm run build
+```
+
+---
+
+## Preview Production Build
+
+```bash
+npm run preview
+```
+
+---
+
+# Authentication
+
+Authentication is handled using Clerk.
+
+Protected pages require an authenticated session.
+
+The frontend communicates with the backend using Bearer tokens.
+
+---
+
+# Main Pages
+
+## Landing Page
+
+- Introduction to the platform
+- Content previews
+- Navigation to authentication
+
+---
+
+## Authentication Pages
+
+- Sign In
+- Sign Up
+
+---
+
+## Home Page
+
+Displays:
+
+- Featured content
+- Recommended content
+- Latest uploads
+
+---
+
+## Content Pages
+
+Users can:
+
+- Browse content
+- Search content
+- Open detailed pages
+
+---
+
+## Booking Pages
+
+Users can:
+
+- Browse specialists
+- Book sessions
+
+---
+
+## Admin Dashboard
+
+Admins can:
+
+- Manage content
+- Manage users
+- Upload media/files
+
+---
+
+# API Integration
+
+The frontend communicates with a Node.js + Express backend.
+
+Main API areas:
+
+- Authentication
+- Content
+- Users
+- Bookings
+- Admin operations
+
+---
+
+# Responsive Design
+
+The UI is designed to work across different screen sizes.
+
+Includes:
+
+- Mobile navigation
+- Flexible layouts
+- Responsive cards
+- Adaptive forms
+
+---
+
+# Animations
+
+The project uses Framer Motion for:
+
+- Page transitions
+- UI animations
+- Interactive components
+
+---
+
+# Code Quality
+
+Includes:
+
+- ESLint
+- Prettier
+- TypeScript strict typing
+
+---
+
+# Git Workflow
+
+## Stage Changes
+
+```bash
+git add .
+```
+
+---
+
+## Commit Changes
+
+```bash
+git commit -m "Implement frontend UI and authentication flow"
+```
+
+---
+
+## Push Changes
+
+```bash
+git push
+```
+
+---
+
+# Deployment
+
+The frontend can be deployed using:
+
+- Vercel
+- Netlify
+- Firebase Hosting
+
+Before deployment:
+
+- Configure environment variables
+- Add production Clerk keys
+- Configure backend API URL
+
+---
+
+# Future Improvements
+
+- Dark mode
+- Notifications
+- Real-time chat
+- AI recommendations
+- Better analytics
+- Calendar integration
+- Payment system
+
+---
+
+# Author
+
+Developed by Alaa Muhissen.
+
+Software Engineer focused on building scalable and modern web applications.
+
+---
+
+# License
+
+This project is for educational and portfolio purposes.
