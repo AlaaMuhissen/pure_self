@@ -129,7 +129,7 @@ const MyJourneyPage: React.FC = () => {
           font-weight: 700;
           letter-spacing: 0.28em;
           text-transform: uppercase;
-          color: #8C6A5D;
+          color: #7e5646;
           opacity: 0.7;
           margin-bottom: 6px;
         }
@@ -138,13 +138,13 @@ const MyJourneyPage: React.FC = () => {
           font-family: 'Amiri', serif;
           font-size: clamp(2rem, 7vw, 3.2rem);
           font-weight: 700;
-          color: #2d1f1a;
+          color: #664f40;
           line-height: 1.05;
         }
 
         .jrn-subtitle {
           font-size: clamp(0.875rem, 3vw, 1rem);
-          color: #D9B8AE;
+          color: #B89088;
           margin-top: 8px;
           line-height: 1.7;
         }
@@ -192,8 +192,8 @@ const MyJourneyPage: React.FC = () => {
           background:
             linear-gradient(
               135deg,
-              #8C6A5D 0%,
-              #D9B8AE 100%
+              #7e5646 0%,
+              #B89088 100%
             );
 
           color: white;
@@ -201,7 +201,7 @@ const MyJourneyPage: React.FC = () => {
           overflow: hidden;
 
           box-shadow:
-            0 8px 32px rgba(140,106,93,0.3);
+            0 8px 32px rgba(138,96,73,0.3);
         }
 
         .jrn-stat-hero::before {
@@ -283,10 +283,10 @@ const MyJourneyPage: React.FC = () => {
 
           background: rgba(255,255,255,0.88);
 
-          border: 1px solid rgba(140,106,93,0.09);
+          border: 1px solid rgba(138,96,73,0.09);
 
           box-shadow:
-            0 2px 12px rgba(140,106,93,0.05);
+            0 2px 12px rgba(138,96,73,0.05);
 
           display: flex;
           flex-direction: column;
@@ -303,21 +303,21 @@ const MyJourneyPage: React.FC = () => {
           font-weight: 700;
           letter-spacing: 0.1em;
           text-transform: uppercase;
-          color: #D9B8AE;
+          color: #B89088;
         }
 
         .jrn-mini-value {
           font-family: 'Amiri', serif;
           font-size: clamp(1.4rem, 4vw, 2rem);
           font-weight: 700;
-          color: #2d1f1a;
+          color: #664f40;
           line-height: 1;
         }
 
         .jrn-mini-suffix {
           font-size: 0.8rem;
           font-weight: 600;
-          color: #8C6A5D;
+          color: #7e5646;
           margin-right: 4px;
         }
 
@@ -337,7 +337,7 @@ const MyJourneyPage: React.FC = () => {
           font-family: 'Amiri', serif;
           font-size: clamp(1.15rem, 4vw, 1.5rem);
           font-weight: 700;
-          color: #2d1f1a;
+          color: #664f40;
         }
 
         .jrn-section-count {
@@ -346,11 +346,11 @@ const MyJourneyPage: React.FC = () => {
           padding: 3px 10px;
           border-radius: 100px;
 
-          background: rgba(140,106,93,0.08);
+          background: rgba(138,96,73,0.08);
 
-          color: #8C6A5D;
+          color: #7e5646;
 
-          border: 1px solid rgba(140,106,93,0.12);
+          border: 1px solid rgba(138,96,73,0.12);
         }
 
         /* ── Continue grid ── */
@@ -370,7 +370,7 @@ const MyJourneyPage: React.FC = () => {
         .jrn-continue-card {
           background: rgba(255,255,255,0.9);
 
-          border: 1px solid rgba(140,106,93,0.08);
+          border: 1px solid rgba(138,96,73,0.08);
 
           border-radius: 20px;
           overflow: hidden;
@@ -380,7 +380,7 @@ const MyJourneyPage: React.FC = () => {
           gap: 0;
 
           box-shadow:
-            0 2px 12px rgba(140,106,93,0.05);
+            0 2px 12px rgba(138,96,73,0.05);
 
           transition:
             box-shadow 0.3s ease,
@@ -391,10 +391,10 @@ const MyJourneyPage: React.FC = () => {
 
         .jrn-continue-card:hover {
           box-shadow:
-            0 10px 36px rgba(140,106,93,0.12);
+            0 10px 36px rgba(138,96,73,0.12);
 
           border-color:
-            rgba(140,106,93,0.18);
+            rgba(138,96,73,0.18);
         }
 
         .jrn-card-thumb {
@@ -464,14 +464,14 @@ const MyJourneyPage: React.FC = () => {
           letter-spacing: 0.15em;
           text-transform: uppercase;
 
-          color: #8C6A5D;
+          color: #7e5646;
         }
 
         .jrn-card-title {
           font-family: 'Amiri', serif;
           font-size: 0.95rem;
           font-weight: 700;
-          color: #2d1f1a;
+          color: #664f40;
           line-height: 1.3;
 
           display: -webkit-box;
@@ -483,7 +483,7 @@ const MyJourneyPage: React.FC = () => {
         }
 
         .jrn-continue-card:hover .jrn-card-title {
-          color: #8C6A5D;
+          color: #7e5646;
         }
 
         .jrn-card-progress-wrap {
@@ -493,7 +493,7 @@ const MyJourneyPage: React.FC = () => {
         .jrn-card-pct {
           font-size: 0.7rem;
           font-weight: 700;
-          color: #D9B8AE;
+          color: #B89088;
           margin-bottom: 5px;
         }
 
@@ -501,7 +501,7 @@ const MyJourneyPage: React.FC = () => {
           height: 5px;
           border-radius: 100px;
 
-          background: rgba(140,106,93,0.1);
+          background: rgba(138,96,73,0.1);
 
           overflow: hidden;
         }
@@ -513,8 +513,8 @@ const MyJourneyPage: React.FC = () => {
           background:
             linear-gradient(
               90deg,
-              #D9B8AE,
-              #8C6A5D
+              #B89088,
+              #7e5646
             );
         }
 
@@ -532,13 +532,13 @@ const MyJourneyPage: React.FC = () => {
         }
 
         .jrn-status-completed {
-          background: rgba(140,106,93,0.1);
-          color: #8C6A5D;
+          background: rgba(138,96,73,0.1);
+          color: #7e5646;
         }
 
         .jrn-status-in_progress {
           background: rgba(217,184,174,0.1);
-          color: #8C6A5D;
+          color: #7e5646;
         }
 
         .jrn-status-not_started {
@@ -550,7 +550,7 @@ const MyJourneyPage: React.FC = () => {
         .jrn-empty {
           background: rgba(255,255,255,0.9);
 
-          border: 1px solid rgba(140,106,93,0.08);
+          border: 1px solid rgba(138,96,73,0.08);
 
           border-radius: 20px;
 
@@ -573,13 +573,13 @@ const MyJourneyPage: React.FC = () => {
           font-family: 'Amiri', serif;
           font-size: 1.15rem;
           font-weight: 700;
-          color: #2d1f1a;
+          color: #664f40;
           opacity: 0.5;
         }
 
         .jrn-empty-sub {
           font-size: 0.83rem;
-          color: #D9B8AE;
+          color: #B89088;
           opacity: 0.65;
           line-height: 1.65;
           max-width: 32ch;
@@ -592,9 +592,9 @@ const MyJourneyPage: React.FC = () => {
           background:
             linear-gradient(
               90deg,
-              rgba(140,106,93,0.06) 25%,
-              rgba(140,106,93,0.1) 50%,
-              rgba(140,106,93,0.06) 75%
+              rgba(138,96,73,0.06) 25%,
+              rgba(138,96,73,0.1) 50%,
+              rgba(138,96,73,0.06) 75%
             );
 
           background-size: 200% 100%;
@@ -611,7 +611,7 @@ const MyJourneyPage: React.FC = () => {
         .jrn-skel-card {
           background: rgba(255,255,255,0.9);
 
-          border: 1px solid rgba(140,106,93,0.07);
+          border: 1px solid rgba(138,96,73,0.07);
 
           border-radius: 20px;
           overflow: hidden;
@@ -637,7 +637,7 @@ const MyJourneyPage: React.FC = () => {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="jrn-eyebrow">رحلتي الشخصية</div>
-          <h1 className="jrn-title">رحلتي مع ذاتي</h1>
+          <h1 className="jrn-title">رحلتي مع أنا</h1>
           <p className="jrn-subtitle">
             {loading
               ? 'جاري التحميل...'

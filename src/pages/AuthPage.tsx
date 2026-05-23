@@ -74,7 +74,7 @@ const AuthPage: React.FC = () => {
       left: "60%",
       w: "55vw",
       h: "55vw",
-      color: "rgba(140,106,93,0.22)",
+      color: "rgba(138,96,73,0.22)",
       dur: 22,
       delay: 0
     },
@@ -199,15 +199,16 @@ const AuthPage: React.FC = () => {
      <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap');
         :root {
-          --rose:       #8C6A5D;
-          --rose-light: #D9B8AE;
+          --rose:       #7e5646;
+          --rose-light: #B89088;
           --rose-pale:  #FFF7F2;
-          --rose-mid:   #D9B8AE;
+          --rose-mid:   #B89088;
           --cream:      #FFF7F2;
-          --text-dark:  #2d1f1a;
-          --text-mid:   #8C6A5D;
-          --text-soft:  #D9B8AE;
+          --text-dark:  #664f40;
+          --text-mid:   #7e5646;
+          --text-soft:  #B89088;
         }
+
         .ap-root {
           direction: rtl;
           font-family: 'Noto Naskh Arabic', serif;
@@ -244,8 +245,8 @@ const AuthPage: React.FC = () => {
           border-radius: 28px;
           padding: clamp(20px, 5vw, 44px) clamp(18px, 5vw, 40px);
           box-shadow:
-           0 8px 30px rgba(140,106,93,0.35),
-           0 2px 8px rgba(140,106,93,0.2);
+           0 8px 30px rgba(138,96,73,0.35),
+           0 2px 8px rgba(138,96,73,0.2);
           backdrop-filter: blur(20px);
           display: flex;
           flex-direction: column;
@@ -271,7 +272,7 @@ const AuthPage: React.FC = () => {
 
         .ap-subtitle {
           font-size: 0.88rem;
-          color: #D9B8AE;
+          color: #B89088;
           text-align: center;
           line-height: 1.6;
           margin-top: 4px;
@@ -297,7 +298,7 @@ const AuthPage: React.FC = () => {
           font-weight: 700;
           cursor: pointer;
           transition: all 0.22s ease;
-          color: #D9B8AE;
+          color: #B89088;
         }
 
         .ap-tab.active {
@@ -313,7 +314,7 @@ const AuthPage: React.FC = () => {
         .ap-label {
           font-size: 0.9rem;
           font-weight: 700;
-          color: #D9B8AE;
+          color: #B89088;
           letter-spacing: 0.04em;
           padding-right: 4px;
         }
@@ -329,7 +330,7 @@ const AuthPage: React.FC = () => {
           background: rgba(253,249,244,0.7);
           font-family: 'Noto Naskh Arabic', serif;
           font-size: 0.92rem;
-          color: #2d1a0e;
+          color: #664f40;
           outline: none;
           transition: all 0.22s ease;
           direction: rtl;
@@ -342,7 +343,7 @@ const AuthPage: React.FC = () => {
           box-shadow: 0 0 0 4px rgba(74,44,26,0.07);
         }
 
-        .ap-input::placeholder { color: #c8a898; }
+        .ap-input::placeholder { color: #B89088; }
         .ap-input.with-toggle { padding-left: 48px; }
 
         .ap-pw-toggle {
@@ -353,7 +354,7 @@ const AuthPage: React.FC = () => {
           background: none;
           border: none;
           cursor: pointer;
-          color: #D9B8AE;
+          color: #B89088;
           font-size: 1rem;
           padding: 4px;
           transition: color 0.2s ease;
@@ -379,7 +380,7 @@ const AuthPage: React.FC = () => {
           .ap-btn-primary {
           width: 100%;
           padding: 18px 32px;
-          background: linear-gradient(135deg, var(--rose) 0%, #D9B8AE 100%);
+          background: linear-gradient(135deg, var(--rose) 0%, #B89088 100%);
           color: #FFF7F2;
           border: none;
           border-radius: 100px;
@@ -387,7 +388,7 @@ const AuthPage: React.FC = () => {
           font-family: 'Amiri', 'Noto Naskh Arabic', serif;
           font-weight: 700;
           cursor: pointer;
-          box-shadow:  0 8px 30px rgba(140,106,93,0.35),0 2px 8px rgba(140,106,93,0.2);
+          box-shadow:  0 8px 30px rgba(138,96,73,0.35),0 2px 8px rgba(138,96,73,0.2);
           transition: box-shadow 0.3s ease, transform 0.2s ease;
           position: relative;
           overflow: hidden;
@@ -405,7 +406,7 @@ const AuthPage: React.FC = () => {
         .ap-btn-primary:hover {
            box-shadow:
               0 12px 40px rgba(140,106,93,0.45),
-              0 4px 12px rgba(140,106,93,0.25);
+              0 4px 12px rgba(138,96,73,0.25);
         }
 
         /* ── Social buttons ── */

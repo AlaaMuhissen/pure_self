@@ -344,7 +344,7 @@ const EditProfilePage: React.FC = () => {
           font-family: 'Noto Naskh Arabic', serif;
           min-height: 100dvh;
           background:
-            radial-gradient(circle at 85% 10%, rgba(140,106,93,0.22), transparent 32%),
+            radial-gradient(circle at 85% 10%, rgba(138,96,73,0.22), transparent 32%),
             radial-gradient(circle at 10% 35%, rgba(217,184,174,0.24), transparent 34%),
             #FFF7F2;
 
@@ -379,9 +379,9 @@ const EditProfilePage: React.FC = () => {
         .ep-main-card,
         .ep-section-card {
           background: rgba(255,255,255,0.88);
-          border: 1px solid rgba(140,106,93,0.09);
+          border: 1px solid rgba(138,96,73,0.09);
           box-shadow:
-            0 6px 32px rgba(140,106,93,0.08),
+            0 6px 32px rgba(138,96,73,0.08),
             0 1px 4px rgba(0,0,0,0.035);
 
           backdrop-filter: blur(18px);
@@ -406,8 +406,8 @@ const EditProfilePage: React.FC = () => {
           background:
           linear-gradient(
             135deg,
-            #8C6A5D 0%,
-            #D9B8AE 52%,
+            #7e5646 0%,
+            #B89088 52%,
             #FFF7F2 100%
           );
           position: relative;
@@ -462,15 +462,15 @@ const EditProfilePage: React.FC = () => {
            background:
           linear-gradient(
             135deg,
-            #8C6A5D,
-            #D9B8AE
+            #7e5646,
+            #B89088
           );
           color: white;
           display: flex;
           align-items: center;
           justify-content: center;
           cursor: pointer;
-          box-shadow: 0 6px 16px rgba(140,106,93,0.35);
+          box-shadow: 0 6px 16px rgba(138,96,73,0.35);
         }
 
         .ep-side-body {
@@ -485,13 +485,13 @@ const EditProfilePage: React.FC = () => {
           font-family: 'Amiri', serif;
           font-size: 1.45rem;
           font-weight: 700;
-          color: #2d1f1a;
+          color: #664f40;
           line-height: 1.15;
         }
 
         .ep-username {
           font-size: 0.82rem;
-          color: #D9B8AE;
+          color: #B89088;
           font-weight: 700;
         }
 
@@ -499,7 +499,7 @@ const EditProfilePage: React.FC = () => {
         .ep-small-btn {
           border: 1.5px solid rgba(140,106,93,0.16);
           background: rgba(255,247,242,0.8);
-          color: #8C6A5D;
+          color: #7e5646;
           border-radius: 14px;
           padding: 11px 14px;
           font-family: 'Noto Naskh Arabic', serif;
@@ -510,9 +510,9 @@ const EditProfilePage: React.FC = () => {
 
         .ep-upload-btn:hover,
         .ep-small-btn:hover {
-          background: rgba(140,106,93,0.07);
-          color: #8C6A5D;
-          border-color: rgba(140,106,93,0.3);
+          background: rgba(138,96,73,0.07);
+          color: #7e5646;
+          border-color: rgba(138,96,73,0.3);
         }
 
         .ep-main-card {
@@ -534,22 +534,22 @@ const EditProfilePage: React.FC = () => {
         .ep-title {
           font-family: 'Amiri', serif;
           font-size: clamp(1.6rem, 5vw, 2.35rem);
-          color: #2d1f1a;
+          color: #664f40;
           line-height: 1.1;
           margin: 0;
         }
 
         .ep-subtitle {
           margin: 6px 0 0;
-          color: #D9B8AE;
+          color: #B89088;
           font-size: 0.88rem;
           line-height: 1.6;
         }
 
         .ep-back-btn {
           border: none;
-          background: rgba(140,106,93,0.08);
-          color: #8C6A5D;
+          background: rgba(138,96,73,0.08);
+          color: #7e5646;
           width: 42px;
           height: 42px;
           border-radius: 16px;
@@ -580,11 +580,11 @@ const EditProfilePage: React.FC = () => {
           font-family: 'Amiri', serif;
           font-size: 1.15rem;
           font-weight: 700;
-          color: #2d1f1a;
+          color: #664f40;
         }
 
         .ep-section-hint {
-          color: #D9B8AE;
+          color: #B89088;
           font-size: 0.76rem;
           font-weight: 700;
         }
@@ -614,7 +614,7 @@ const EditProfilePage: React.FC = () => {
         .ep-label {
           font-size: 0.75rem;
           font-weight: 800;
-          color: #8C6A5D;
+          color: #7e5646;
           padding-right: 4px;
         }
 
@@ -627,7 +627,7 @@ const EditProfilePage: React.FC = () => {
           background: rgba(255,247,242,0.66);
           font-family: 'Noto Naskh Arabic', serif;
           font-size: 0.92rem;
-          color: #2d1f1a;
+          color: #664f40;
           font-weight: 600;
           outline: none;
           direction: rtl;
@@ -637,11 +637,11 @@ const EditProfilePage: React.FC = () => {
         .ep-input:focus {
           border-color: rgba(140,106,93,0.45);
           background: white;
-          box-shadow: 0 0 0 4px rgba(140,106,93,0.08);
+          box-shadow: 0 0 0 4px rgba(138,96,73,0.08);
         }
 
         .ep-input::placeholder {
-          color: #D9B8AE;
+          color: #B89088;
           font-weight: 400;
         }
 
@@ -672,9 +672,9 @@ const EditProfilePage: React.FC = () => {
         }
 
         .ep-palette-btn.selected {
-          border-color: #8C6A5D;
-          background: rgba(140,106,93,0.07);
-          box-shadow: 0 2px 12px rgba(140,106,93,0.12);
+          border-color: #7e5646;
+          background: rgba(138,96,73,0.07);
+          box-shadow: 0 2px 12px rgba(138,96,73,0.12);
         }
 
         .ep-palette-dots {
@@ -722,8 +722,8 @@ const EditProfilePage: React.FC = () => {
            background:
             linear-gradient(
               135deg,
-              #8C6A5D 0%,
-              #D9B8AE 100%
+              #7e5646 0%,
+              #B89088 100%
             );
           color: white;
           box-shadow: 0 8px 24px  0 8px 24px rgba(140,106,93,0.26);
@@ -744,7 +744,7 @@ const EditProfilePage: React.FC = () => {
 
         .ep-outline-btn {
           background: rgba(253,248,245,0.76);
-          color: #8C6A5D;
+          color: #7e5646;
           border: 1.5px solid rgba(140,106,93,0.16);
         }
 
@@ -811,7 +811,7 @@ const EditProfilePage: React.FC = () => {
             backdrop-filter: blur(18px);
             border-radius: 20px;
             padding: 10px;
-            border: 1px solid rgba(140,106,93,0.08);
+            border: 1px solid rgba(138,96,73,0.08);
           }
 
           .ep-primary-btn,
@@ -1176,7 +1176,7 @@ const EditProfilePage: React.FC = () => {
                 <span className="ep-section-hint">إجراءات الحساب</span>
               </div>
 
-              <p style={{ margin: 0, color: "#a07060", lineHeight: 1.7 }}>
+              <p style={{ margin: 0, color: "#9E7660", lineHeight: 1.7 }}>
                 يمكنكِ الرجوع دون حفظ، أو التواصل مع الإدارة لحذف الحساب بالكامل.
               </p>
 

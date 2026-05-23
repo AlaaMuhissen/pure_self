@@ -119,7 +119,7 @@ const PrivateSectionPage: React.FC = () => {
 
           border: 1px solid rgba(217,184,174,0.28);
 
-          color: #8C6A5D;
+          color: #7e5646;
 
           font-size: 10px;
           font-weight: 700;
@@ -136,7 +136,7 @@ const PrivateSectionPage: React.FC = () => {
 
           border-radius: 50%;
 
-          background: #8C6A5D;
+          background: #7e5646;
 
           flex-shrink: 0;
 
@@ -159,13 +159,13 @@ const PrivateSectionPage: React.FC = () => {
           font-family: 'Amiri', serif;
           font-size: clamp(2rem, 7vw, 3.4rem);
           font-weight: 700;
-          color: #2d1f1a;
+          color: #664f40;
           line-height: 1.1;
         }
 
         .ps-hero-sub {
           font-size: clamp(0.9rem, 3vw, 1.1rem);
-          color: #D9B8AE;
+          color: #B89088;
           line-height: 1.75;
           max-width: 46ch;
         }
@@ -210,13 +210,13 @@ const PrivateSectionPage: React.FC = () => {
         .ps-card {
           background: rgba(255,255,255,0.92);
 
-          border: 1px solid rgba(140,106,93,0.09);
+          border: 1px solid rgba(138,96,73,0.09);
 
           border-radius: 26px;
           overflow: hidden;
 
           box-shadow:
-            0 2px 16px rgba(140,106,93,0.06);
+            0 2px 16px rgba(138,96,73,0.06);
 
           transition:
             box-shadow 0.35s ease,
@@ -234,7 +234,7 @@ const PrivateSectionPage: React.FC = () => {
             0 14px 44px rgba(140,106,93,0.13);
 
           border-color:
-            rgba(140,106,93,0.2);
+            rgba(138,96,73,0.2);
         }
 
         /* ── Card top accent strip ── */
@@ -244,9 +244,9 @@ const PrivateSectionPage: React.FC = () => {
           background:
             linear-gradient(
               90deg,
-              #D9B8AE,
-              #8C6A5D,
-              #D9B8AE
+              #B89088,
+              #7e5646,
+              #B89088
             );
 
           background-size: 200% 100%;
@@ -294,7 +294,7 @@ const PrivateSectionPage: React.FC = () => {
           border: 2px solid rgba(255,255,255,0.9);
 
           box-shadow:
-            0 4px 18px rgba(140,106,93,0.18);
+            0 4px 18px rgba(138,96,73,0.18);
 
           transition: transform 0.4s ease;
         }
@@ -317,7 +317,7 @@ const PrivateSectionPage: React.FC = () => {
         }
 
         .ps-avail-dot.available {
-          background: #8C6A5D;
+          background: #7e5646;
 
           box-shadow:
             0 0 6px rgba(140,106,93,0.5);
@@ -336,14 +336,14 @@ const PrivateSectionPage: React.FC = () => {
           font-family: 'Amiri', serif;
           font-size: 1.15rem;
           font-weight: 700;
-          color: #2d1f1a;
+          color: #664f40;
           line-height: 1.2;
         }
 
         .ps-specialty {
           font-size: 0.78rem;
           font-weight: 700;
-          color: #8C6A5D;
+          color: #7e5646;
 
           margin-top: 3px;
           line-height: 1.4;
@@ -366,13 +366,13 @@ const PrivateSectionPage: React.FC = () => {
           font-size: 0.65rem;
           font-weight: 700;
 
-          color: #8C6A5D;
+          color: #7e5646;
         }
 
         /* ── Bio ── */
         .ps-bio {
           font-size: 0.85rem;
-          color: #8C6A5D;
+          color: #7e5646;
           line-height: 1.75;
 
           display: -webkit-box;
@@ -396,7 +396,7 @@ const PrivateSectionPage: React.FC = () => {
           font-size: 0.68rem;
           font-weight: 700;
 
-          color: #8C6A5D;
+          color: #7e5646;
 
           background: rgba(217,184,174,0.12);
 
@@ -411,7 +411,7 @@ const PrivateSectionPage: React.FC = () => {
 
           padding: 14px clamp(18px, 4vw, 28px) clamp(18px, 4vw, 24px);
 
-          border-top: 1px solid rgba(140,106,93,0.07);
+          border-top: 1px solid rgba(138,96,73,0.07);
 
           gap: 12px;
           flex-wrap: wrap;
@@ -428,7 +428,7 @@ const PrivateSectionPage: React.FC = () => {
           font-weight: 700;
           letter-spacing: 0.16em;
           text-transform: uppercase;
-          color: #D9B8AE;
+          color: #B89088;
         }
 
         .ps-price-row {
@@ -441,12 +441,12 @@ const PrivateSectionPage: React.FC = () => {
           font-family: 'Amiri', serif;
           font-size: 1.4rem;
           font-weight: 700;
-          color: #2d1f1a;
+          color: #664f40;
         }
 
         .ps-price-currency {
           font-size: 0.8rem;
-          color: #D9B8AE;
+          color: #B89088;
           font-weight: 600;
         }
 
@@ -454,11 +454,11 @@ const PrivateSectionPage: React.FC = () => {
           padding: 3px 9px;
           border-radius: 100px;
 
-          background: rgba(140,106,93,0.1);
+          background: rgba(138,96,73,0.1);
 
-          color: #8C6A5D;
+          color: #7e5646;
 
-          border: 1px solid rgba(140,106,93,0.2);
+          border: 1px solid rgba(138,96,73,0.2);
 
           font-size: 0.65rem;
           font-weight: 700;
@@ -476,8 +476,8 @@ const PrivateSectionPage: React.FC = () => {
           background:
             linear-gradient(
               135deg,
-              #8C6A5D 0%,
-              #D9B8AE 100%
+              #7e5646 0%,
+              #B89088 100%
             );
 
           color: white;
@@ -491,7 +491,7 @@ const PrivateSectionPage: React.FC = () => {
           cursor: pointer;
 
           box-shadow:
-            0 4px 16px rgba(140,106,93,0.28);
+            0 4px 16px rgba(138,96,73,0.28);
 
           transition: all 0.22s ease;
 
@@ -518,7 +518,7 @@ const PrivateSectionPage: React.FC = () => {
 
         .ps-book-btn:hover {
           box-shadow:
-            0 6px 24px rgba(140,106,93,0.4);
+            0 6px 24px rgba(138,96,73,0.4);
 
           transform: translateY(-2px);
         }
@@ -534,9 +534,9 @@ const PrivateSectionPage: React.FC = () => {
           background:
             linear-gradient(
               90deg,
-              rgba(140,106,93,0.06) 25%,
-              rgba(140,106,93,0.1) 50%,
-              rgba(140,106,93,0.06) 75%
+              rgba(138,96,73,0.06) 25%,
+              rgba(138,96,73,0.1) 50%,
+              rgba(138,96,73,0.06) 75%
             );
 
           background-size: 200% 100%;
@@ -553,7 +553,7 @@ const PrivateSectionPage: React.FC = () => {
         .ps-skel-card {
           background: rgba(255,255,255,0.9);
 
-          border: 1px solid rgba(140,106,93,0.07);
+          border: 1px solid rgba(138,96,73,0.07);
 
           border-radius: 26px;
           overflow: hidden;
@@ -574,7 +574,7 @@ const PrivateSectionPage: React.FC = () => {
 
           background: rgba(255,255,255,0.9);
 
-          border: 1px solid rgba(140,106,93,0.08);
+          border: 1px solid rgba(138,96,73,0.08);
 
           border-radius: 24px;
         }
@@ -588,13 +588,13 @@ const PrivateSectionPage: React.FC = () => {
           font-family: 'Amiri', serif;
           font-size: 1.1rem;
           font-weight: 700;
-          color: #2d1f1a;
+          color: #664f40;
           opacity: 0.45;
         }
 
         .ps-empty-sub {
           font-size: 0.83rem;
-          color: #D9B8AE;
+          color: #B89088;
           opacity: 0.65;
         }
 
@@ -607,7 +607,7 @@ const PrivateSectionPage: React.FC = () => {
               rgba(255,255,255,0.5) 100%
             );
 
-          border: 1px solid rgba(140,106,93,0.1);
+          border: 1px solid rgba(138,96,73,0.1);
 
           border-radius: 28px;
 
@@ -620,7 +620,7 @@ const PrivateSectionPage: React.FC = () => {
           font-family: 'Amiri', serif;
           font-size: clamp(1.3rem, 4vw, 1.9rem);
           font-weight: 700;
-          color: #2d1f1a;
+          color: #664f40;
 
           margin-bottom: clamp(24px, 5vw, 36px);
         }
@@ -649,14 +649,14 @@ const PrivateSectionPage: React.FC = () => {
 
           background: rgba(255,255,255,0.7);
 
-          border: 1px solid rgba(140,106,93,0.08);
+          border: 1px solid rgba(138,96,73,0.08);
 
           transition: box-shadow 0.25s ease;
         }
 
         .ps-trust-item:hover {
           box-shadow:
-            0 6px 20px rgba(140,106,93,0.08);
+            0 6px 20px rgba(138,96,73,0.08);
         }
 
         .ps-trust-icon {
@@ -680,12 +680,12 @@ const PrivateSectionPage: React.FC = () => {
           font-family: 'Amiri', serif;
           font-size: 1rem;
           font-weight: 700;
-          color: #2d1f1a;
+          color: #664f40;
         }
 
         .ps-trust-item-desc {
           font-size: 0.78rem;
-          color: #D9B8AE;
+          color: #B89088;
           line-height: 1.65;
           max-width: 24ch;
         }
@@ -709,7 +709,7 @@ const PrivateSectionPage: React.FC = () => {
             linear-gradient(
               90deg,
               transparent,
-              #8C6A5D
+              #7e5646
             );
         }
 
@@ -717,7 +717,7 @@ const PrivateSectionPage: React.FC = () => {
           background:
             linear-gradient(
               90deg,
-              #8C6A5D,
+              #7e5646,
               transparent
             );
         }
@@ -880,7 +880,7 @@ const PrivateSectionPage: React.FC = () => {
           viewport={{ once: true }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         >
-          <h3 className="ps-trust-title">لماذا تختارين "ذاتي" للاستشارة؟</h3>
+          <h3 className="ps-trust-title">لماذا تختارين "أنا" للاستشارة؟</h3>
           <div className="ps-trust-grid">
             {TRUST_ITEMS.map((item, i) => (
               <motion.div

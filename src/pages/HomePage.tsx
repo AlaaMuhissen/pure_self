@@ -178,7 +178,17 @@ const HomePage: React.FC = () => {
     <>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap');
-
+        :root {
+          --rose:       #8A6049;
+          --rose-light: #D7B8A3;
+          --rose-pale:  #FAF4EE;
+          --rose-mid:   #EDD8D0;
+          --cream:       #FFF7F2; /* #FFF7F2 */
+          --sand: #FAF4EE;
+          --text-dark:  #664f40;
+          --text-mid:   #7e5646;
+          --text-soft:  #B89088;
+        }
         .hp-root {
           direction: rtl;
           font-family: 'Noto Naskh Arabic', serif;
@@ -189,6 +199,7 @@ const HomePage: React.FC = () => {
         /* ── Page wrapper ── */
         .hp-page {
           max-width: 1280px;
+          background : var(--cream);
           margin: 0 auto;
           padding: clamp(24px, 5vw, 48px) clamp(16px, 4vw, 32px);
           padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)); /* space for mobile tab bar */
@@ -208,7 +219,7 @@ const HomePage: React.FC = () => {
           font-weight: 700;
           letter-spacing: 0.28em;
           text-transform: uppercase;
-          color: #8C6A5D;
+          color: var (--text-soft);
           opacity: 0.7;
         }
 
@@ -216,7 +227,7 @@ const HomePage: React.FC = () => {
           font-family: 'Amiri', serif;
           font-size: clamp(2.2rem, 8vw, 4rem);
           font-weight: 700;
-          color: #3D2218;
+          color: var(--text-dark);
           line-height: 0.5;
           letter-spacing: 0.01em;
         }
@@ -242,13 +253,13 @@ const HomePage: React.FC = () => {
           font-size: 1rem;
           // min-height: 52px;
           border-radius: 20px;
-          border: 1.5px solid rgba(140,106,93,0.15);
+          border: 1.5px solid rgba(138,96,73,0.15);
           background: rgba(255,255,255,0.85);
           backdrop-filter: blur(12px);
           font-family: 'Noto Naskh Arabic', serif;
           color: #3D2218;
           outline: none;
-          box-shadow: 0 2px 16px rgba(140,106,93,0.06);
+          box-shadow: 0 2px 16px rgba(138,96,73,0.06);
           transition: border-color 0.25s ease, box-shadow 0.25s ease;
           direction: rtl;
         }
@@ -261,17 +272,17 @@ const HomePage: React.FC = () => {
 
         .hp-search:focus {
           border-color: rgba(140,106,93,0.45);
-          box-shadow: 0 0 0 4px rgba(140,106,93,0.08), 0 2px 16px rgba(140,106,93,0.08);
+          box-shadow: 0 0 0 4px rgba(138,96,73,0.08), 0 2px 16px rgba(138,96,73,0.08);
         }
 
-        .hp-search::placeholder { color: #D9B8AE; }
+        .hp-search::placeholder { color: #B89088; }
 
         .hp-search-icon {
           position: absolute;
           right: 18px;
           top: 50%;
           transform: translateY(-50%);
-          color: #8C6A5D;
+          color: var (--text-soft);
           opacity: 0.45;
           pointer-events: none;
           transition: opacity 0.2s ease;
@@ -315,7 +326,7 @@ const HomePage: React.FC = () => {
 
         .hp-chip.inactive {
           background: rgba(255,255,255,0.7);
-          border-color: rgba(140,106,93,0.12);
+          border-color: rgba(138,96,73,0.12);
           color: #B89088;
         }
 
@@ -326,16 +337,16 @@ const HomePage: React.FC = () => {
         }
 
         .hp-chip.inactive:hover {
-          background: rgba(140,106,93,0.07);
-          border-color: rgba(140,106,93,0.25);
-          color: #8C6A5D;
+          background: rgba(138,96,73,0.07);
+          border-color: rgba(138,96,73,0.25);
+          color: var (--text-soft);
         }
 
         .hp-chip.active {
-          background: linear-gradient(135deg, #8C6A5D 0%, #D9B8AE 100%);
+          background: linear-gradient(135deg, #7e5646 0%, #B89088 100%);
           border-color: transparent;
           color: white;
-          box-shadow: 0 4px 16px rgba(140,106,93,0.3);
+          box-shadow: 0 4px 16px rgba(138,96,73,0.3);
         }
 
         .hp-chip-icon { font-size: 0.9rem; line-height: 1; }
@@ -361,7 +372,7 @@ const HomePage: React.FC = () => {
         .hp-results-count strong {
           font-size: 1.05rem;
           font-weight: 800;
-          color: #8C6A5D;
+          color: var (--text-soft);
           font-family: 'Amiri', serif;
         }
 
@@ -420,13 +431,13 @@ const HomePage: React.FC = () => {
         /* ── Card ── */
         .hp-card {
           background: rgba(255,255,255,0.92);
-          border: 1px solid rgba(140,106,93,0.08);
+          border: 1px solid rgba(138,96,73,0.08);
           border-radius: 24px;
           overflow: hidden;
           display: flex;
           flex-direction: column;
           cursor: pointer;
-          box-shadow: 0 2px 12px rgba(140,106,93,0.05);
+          box-shadow: 0 2px 12px rgba(138,96,73,0.05);
           transition: box-shadow 0.35s ease, transform 0.25s ease, border-color 0.25s ease;
           backdrop-filter: blur(8px);
           position: relative;
@@ -439,7 +450,7 @@ const HomePage: React.FC = () => {
 
         .hp-card:hover {
           box-shadow: 0 16px 48px rgba(140,106,93,0.13), 0 4px 16px rgba(0,0,0,0.07);
-          border-color: rgba(140,106,93,0.2);
+          border-color: rgba(138,96,73,0.2);
         }
 
         /* ── Card image ── */
@@ -447,7 +458,7 @@ const HomePage: React.FC = () => {
           position: relative;
           aspect-ratio: 16 / 8;
           overflow: hidden;
-          background: rgba(140,106,93,0.08);
+          background: rgba(138,96,73,0.08);
         }
 
         .hp-card-img {
@@ -473,8 +484,8 @@ const HomePage: React.FC = () => {
           letter-spacing: 0.06em;
           text-transform: uppercase;
           background: rgba(255,247,242,0.92);
-          color: #8C6A5D;
-          border: 1px solid rgba(140,106,93,0.2);
+          color: var (--text-soft);
+          border: 1px solid rgba(138,96,73,0.2);
           backdrop-filter: blur(12px);
           box-shadow: 0 2px 8px rgba(0,0,0,0.08);
         }
@@ -507,7 +518,7 @@ const HomePage: React.FC = () => {
         }
 
         .dark .hp-card-title { color: #FFF7F2; }
-        .hp-card:hover .hp-card-title { color: #8C6A5D; }
+        .hp-card:hover .hp-card-title { color: var (--text-soft); }
 
         .hp-card-desc {
           font-size: 0.82rem;
@@ -520,7 +531,7 @@ const HomePage: React.FC = () => {
           flex: 1;
         }
 
-        .dark .hp-card-desc { color: #8C6A5D; }
+        .dark .hp-card-desc { color: var (--text-soft); }
 
         /* ── Card footer ── */
         .hp-card-footer {
@@ -528,7 +539,7 @@ const HomePage: React.FC = () => {
           align-items: flex-end;
           justify-content: space-between;
           padding: 12px 18px 16px;
-          border-top: 1px solid rgba(140,106,93,0.07);
+          border-top: 1px solid rgba(138,96,73,0.07);
           margin-top: auto;
         }
 
@@ -539,14 +550,14 @@ const HomePage: React.FC = () => {
           font-weight: 700;
           letter-spacing: 0.15em;
           text-transform: uppercase;
-          color: #D9B8AE;
+          color: #B89088;
           margin-bottom: 3px;
         }
 
         .hp-price-value {
           font-size: 0.9rem;
           font-weight: 800;
-          color: #8C6A5D;
+          color: var (--text-soft);
           font-family: 'Amiri', serif;
           display: flex;
           align-items: center;
@@ -558,7 +569,7 @@ const HomePage: React.FC = () => {
         }
 
         .hp-price-session {
-          color: #8C6A5D;
+          color: var (--text-soft);
         }
 
         /* ── Arrow CTA ── */
@@ -566,19 +577,19 @@ const HomePage: React.FC = () => {
           width: 40px;
           height: 40px;
           border-radius: 12px;
-          background: rgba(140,106,93,0.08);
-          border: 1px solid rgba(140,106,93,0.15);
+          background: rgba(138,96,73,0.08);
+          border: 1px solid rgba(138,96,73,0.15);
           display: flex;
           align-items: center;
           justify-content: center;
-          color: #8C6A5D;
+          color: #7e5646;
           font-size: 1rem;
           transition: background 0.2s ease, transform 0.2s ease;
           flex-shrink: 0;
         }
 
         .hp-card:hover .hp-card-arrow {
-          background: rgba(140,106,93,0.14);
+          background: rgba(138,96,73,0.14);
           transform: translateX(-3px);
         }
 
@@ -629,7 +640,7 @@ const HomePage: React.FC = () => {
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
           >
             <span className="hp-hero-eyebrow">اكتشفي · تعلّمي · انمي</span>
-            <h2 className="hp-hero-title">مكتبة ذاتي</h2>
+            <h2 className="hp-hero-title">مكتبة أنا</h2>
             <p className="hp-hero-sub">رحلتكِ لاكتشاف الذات تبدأ من هنا...</p>
           </motion.div>
 

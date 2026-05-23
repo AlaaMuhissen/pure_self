@@ -50,7 +50,7 @@ const STATUS_META: Record<BookingStatus, { label: string; bg: string; color: str
   pending:   { label: "بانتظار التأكيد", bg: "rgba(245,158,11,0.09)",  color: "#b45309", dot: "#f59e0b" },
   confirmed: { label: "مؤكدة",           bg: "rgba(74,44,26,0.09)",    color: "#4a2c1a", dot: "#7b4a2d" },
   completed: { label: "مكتملة",          bg: "rgba(123,74,45,0.08)",   color: "#5a3520", dot: "#9a6040" },
-  rejected:  { label: "ملغاة",           bg: "rgba(156,120,100,0.09)", color: "#7a5540", dot: "#a07060" },
+  rejected:  { label: "ملغاة",           bg: "rgba(156,120,100,0.09)", color: "#7a5540", dot: "#9E7660" },
 };
 
 const SpecialistDashboard: React.FC = () => {
@@ -304,8 +304,8 @@ const openReportDetails = async (reportId: string) => {
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap');
         :root {
-            --rose: #8C6A5D;
-            --rose-light: #D9B8AE;
+            --rose: #7e5646;
+            --rose-light: #B89088;
             --rose-pale: #FFF7F2;
           }
         .sd-root {
@@ -326,9 +326,9 @@ const openReportDetails = async (reportId: string) => {
         /* ── Header ── */
         .sd-header {
           background: rgba(255,255,255,0.92);
-          border: 1px solid rgba(140,106,93,0.11);
+          border: 1px solid rgba(138,96,73,0.11);
           border-radius: 24px; overflow: hidden;
-          box-shadow: 0 4px 24px rgba(140,106,93,0.07);
+          box-shadow: 0 4px 24px rgba(138,96,73,0.07);
           margin-bottom: 24px;
         }
 
@@ -337,8 +337,8 @@ const openReportDetails = async (reportId: string) => {
            background:
             linear-gradient(
               135deg,
-              #8C6A5D 0%,
-              #D9B8AE 55%,
+              #7e5646 0%,
+              #B89088 55%,
               #FFF7F2 100%
             );
           position: relative;
@@ -366,30 +366,30 @@ const openReportDetails = async (reportId: string) => {
            background:
             linear-gradient(
               135deg,
-              #8C6A5D,
-              #D9B8AE
+              #7e5646,
+              #B89088
             );
           color: white; font-family: 'Amiri', serif;
           font-size: 1.5rem; font-weight: 700;
           display: flex; align-items: center; justify-content: center;
           border: 2.5px solid white;
-          box-shadow: 0 4px 14px rgba(140,106,93,0.22);
+          box-shadow: 0 4px 14px rgba(138,96,73,0.22);
           flex-shrink: 0;
         }
 
         .sd-spec-title {
           font-family: 'Amiri', serif;
           font-size: clamp(1.2rem, 4vw, 1.7rem);
-          font-weight: 700; color: #2d1a0e; line-height: 1.1;
+          font-weight: 700; color: #664f40; line-height: 1.1;
         }
 
-        .sd-spec-greet { font-size: 0.82rem;  color: #8C6A5D; font-weight: 700; margin-top: 3px; }
+        .sd-spec-greet { font-size: 0.82rem;  color: #7e5646; font-weight: 700; margin-top: 3px; }
 
         /* ── Date filter ── */
         .sd-date-filter {
           display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap;
           background: rgba(255,247,242,0.85);
-          border: 1px solid rgba(140,106,93,0.11);
+          border: 1px solid rgba(138,96,73,0.11);
           border-radius: 16px; padding: 12px 14px;
         }
 
@@ -397,27 +397,27 @@ const openReportDetails = async (reportId: string) => {
 
         .sd-date-label {
           font-size: 9px; font-weight: 700; letter-spacing: 0.2em;
-          text-transform: uppercase; color: #D9B8AE;
+          text-transform: uppercase; color: #B89088;
         }
 
         .sd-date-input {
           padding: 9px 12px; border-radius: 11px;
-          border: 1.5px solid rgba(140,106,93,0.18);
+          border: 1.5px solid rgba(138,96,73,0.18);
           background: white; font-family: 'Noto Naskh Arabic', serif;
-          font-size: 0.82rem; color: #2d1a0e; outline: none;
+          font-size: 0.82rem; color: #664f40; outline: none;
           transition: border-color 0.2s ease; -webkit-appearance: none; color-scheme: light;
         }
-        .sd-date-input:focus { border-color: #8C6A5D; box-shadow: 0 0 0 3px rgba(140,106,93,0.07); }
+        .sd-date-input:focus { border-color: #7e5646; box-shadow: 0 0 0 3px rgba(138,96,73,0.07); }
 
         .sd-week-btn {
           padding: 10px 18px; border-radius: 11px;
-          background: linear-gradient(135deg, #8C6A5D 0%, #D9B8AE 100%);
+          background: linear-gradient(135deg, #7e5646 0%, #B89088 100%);
           color: white; border: none; font-family: 'Noto Naskh Arabic', serif;
           font-size: 0.82rem; font-weight: 700; cursor: pointer;
-          box-shadow: 0 3px 12px rgba(140,106,93,0.2);
+          box-shadow: 0 3px 12px rgba(138,96,73,0.2);
           transition: all 0.2s ease; white-space: nowrap;
         }
-        .sd-week-btn:hover { box-shadow: 0 5px 18px rgba(140,106,93,0.3); transform: translateY(-1px); }
+        .sd-week-btn:hover { box-shadow: 0 5px 18px rgba(138,96,73,0.3); transform: translateY(-1px); }
 
         /* ── Error ── */
         .sd-error {
@@ -433,11 +433,11 @@ const openReportDetails = async (reportId: string) => {
         .sd-stat-pill {
           padding: 7px 14px; border-radius: 100px;
           background: rgba(255,255,255,0.88);
-          border: 1px solid rgba(140,106,93,0.11);
-          font-size: 0.75rem; font-weight: 700; color: #8C6A5D;
+          border: 1px solid rgba(138,96,73,0.11);
+          font-size: 0.75rem; font-weight: 700; color: #7e5646;
           display: flex; align-items: center; gap: 5px;
         }
-        .sd-stat-pill strong { font-family: 'Amiri', serif; font-size: 1rem; color: #2d1a0e; }
+        .sd-stat-pill strong { font-family: 'Amiri', serif; font-size: 1rem; color: #664f40; }
 
         /* ── Grid ── */
         .sd-main-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
@@ -446,7 +446,7 @@ const openReportDetails = async (reportId: string) => {
         /* ── Days ── */
         .sd-days-panel { display: flex; flex-direction: column; gap: 8px; }
         .sd-panel-title {
-          font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700;  color: #3A2A24;
+          font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700;  color: #664f40;
           padding: 0 4px; margin-bottom: 4px;
         }
 
@@ -458,7 +458,7 @@ const openReportDetails = async (reportId: string) => {
 
         .sd-day-btn {
           flex-shrink: 0; padding: 12px 16px; border-radius: 16px;
-          border: 1.5px solid rgba(140,106,93,0.12);
+          border: 1.5px solid rgba(138,96,73,0.12);
           background: rgba(255,255,255,0.88);
           cursor: pointer; font-family: 'Noto Naskh Arabic', serif;
           transition: all 0.2s ease; text-align: right; min-width: 140px;
@@ -466,11 +466,11 @@ const openReportDetails = async (reportId: string) => {
         }
         @media (min-width: 900px) { .sd-day-btn { min-width: unset; width: 100%; } }
 
-        .sd-day-btn:hover { border-color: #8C6A5D; background: #FFF7F2; }
+        .sd-day-btn:hover { border-color: #7e5646; background: #FFF7F2; }
         .sd-day-btn.active {
-          background: linear-gradient(135deg, #8C6A5D 0%, #D9B8AE 100%);
+          background: linear-gradient(135deg, #7e5646 0%, #B89088 100%);
           border-color: transparent; color: white;
-          box-shadow: 0 4px 16px rgba(140,106,93,0.25);
+          box-shadow: 0 4px 16px rgba(138,96,73,0.25);
         }
 
         .sd-day-date { font-family: 'Amiri', serif; font-size: 0.95rem; font-weight: 700; }
@@ -481,39 +481,39 @@ const openReportDetails = async (reportId: string) => {
           background: rgba(255,255,255,0.22); font-size: 0.65rem; font-weight: 800;
         }
         .sd-day-btn:not(.active) .sd-day-count-badge {
-          background: rgba(140,106,93,0.08); color: #8C6A5D;
+          background: rgba(138,96,73,0.08); color: #7e5646;
         }
 
         /* ── Sessions panel ── */
         .sd-sessions-panel {
           background: rgba(255,255,255,0.92);
-          border: 1px solid rgba(140,106,93,0.1);
+          border: 1px solid rgba(138,96,73,0.1);
           border-radius: 22px; overflow: hidden;
-          box-shadow: 0 2px 16px rgba(140,106,93,0.06);
+          box-shadow: 0 2px 16px rgba(138,96,73,0.06);
           min-height: 340px; display: flex; flex-direction: column;
         }
 
         .sd-sessions-head {
           padding: 16px 20px;
-          border-bottom: 1px solid rgba(140,106,93,0.07);
+          border-bottom: 1px solid rgba(138,96,73,0.07);
           display: flex; align-items: center; justify-content: space-between;
         }
 
         .sd-sessions-title {
-          font-family: 'Amiri', serif; font-size: 1.05rem; font-weight: 700; color: #2d1a0e;
+          font-family: 'Amiri', serif; font-size: 1.05rem; font-weight: 700; color: #664f40;
         }
 
         .sd-sessions-count {
           font-size: 0.72rem; font-weight: 700;
           padding: 3px 10px; border-radius: 100px;
-          background: rgba(140,106,93,0.07); color: #8C6A5D;
-          border: 1px solid rgba(140,106,93,0.12);
+          background: rgba(138,96,73,0.07); color: #7e5646;
+          border: 1px solid rgba(138,96,73,0.12);
         }
 
         /* ── Session row ── */
         .sd-session-row {
           padding: 14px 18px;
-          border-top: 1px solid rgba(140,106,93,0.05);
+          border-top: 1px solid rgba(138,96,73,0.05);
           display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
         }
         .sd-session-row:first-child { border-top: none; }
@@ -521,17 +521,17 @@ const openReportDetails = async (reportId: string) => {
         .sd-patient-avatar {
           width: 52px; height: 52px; border-radius: 15px;
           object-fit: cover; flex-shrink: 0;
-          border: 1.5px solid rgba(140,106,93,0.12);
-          box-shadow: 0 2px 10px rgba(140,106,93,0.1);
+          border: 1.5px solid rgba(138,96,73,0.12);
+          box-shadow: 0 2px 10px rgba(138,96,73,0.1);
         }
 
         .sd-patient-info { flex: 1; min-width: 120px; }
 
         .sd-patient-name {
-          font-family: 'Amiri', serif; font-size: 0.95rem; font-weight: 700; color: #2d1a0e; line-height: 1.2;
+          font-family: 'Amiri', serif; font-size: 0.95rem; font-weight: 700; color: #664f40; line-height: 1.2;
         }
 
-        .sd-session-time { font-size: 0.75rem; color: #D9B8AE; font-weight: 600; margin-top: 2px; }
+        .sd-session-time { font-size: 0.75rem; color: #B89088; font-weight: 600; margin-top: 2px; }
 
         .sd-status-pill-inline {
           display: inline-flex; align-items: center; gap: 4px;
@@ -543,31 +543,31 @@ const openReportDetails = async (reportId: string) => {
           font-size: 0.65rem; font-weight: 700; margin-top: 4px;
           display: inline-flex; align-items: center; gap: 4px;
           padding: 2px 8px; border-radius: 100px;
-          background: rgba(140,106,93,0.07); color: #8C6A5D;
-          border: 1px solid rgba(140,106,93,0.11);
+          background: rgba(138,96,73,0.07); color: #7e5646;
+          border: 1px solid rgba(138,96,73,0.11);
         }
 
         .sd-session-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
         .sd-reports-btn {
           padding: 8px 16px; border-radius: 12px;
-          background: linear-gradient(135deg, #8C6A5D 0%, #D9B8AE 100%);
+          background: linear-gradient(135deg, #7e5646 0%, #B89088 100%);
           color: white; border: none; font-family: 'Noto Naskh Arabic', serif;
           font-size: 0.78rem; font-weight: 700; cursor: pointer;
-          box-shadow: 0 3px 10px rgba(140,106,93,0.18);
+          box-shadow: 0 3px 10px rgba(138,96,73,0.18);
           transition: all 0.2s ease; white-space: nowrap;
         }
-        .sd-reports-btn:hover { box-shadow: 0 5px 16px rgba(140,106,93,0.28); transform: translateY(-1px); }
+        .sd-reports-btn:hover { box-shadow: 0 5px 16px rgba(138,96,73,0.28); transform: translateY(-1px); }
 
         .sd-status-select {
           padding: 8px 10px; border-radius: 12px;
-          border: 1.5px solid rgba(140,106,93,0.18);
+          border: 1.5px solid rgba(138,96,73,0.18);
            background: #FFF7F2;
           font-family: 'Noto Naskh Arabic', serif;
-          font-size: 0.75rem; font-weight: 700; color: #8C6A5D;
+          font-size: 0.75rem; font-weight: 700; color: #7e5646;
           outline: none; cursor: pointer; transition: border-color 0.2s ease;
         }
-        .sd-status-select:focus { border-color: #8C6A5D; }
+        .sd-status-select:focus { border-color: #7e5646; }
 
         /* ── Empty ── */
         .sd-empty {
@@ -576,12 +576,12 @@ const openReportDetails = async (reportId: string) => {
           gap: 10px; padding: clamp(40px,8vw,60px) 24px; text-align: center;
         }
         .sd-empty-icon  { font-size: 2.8rem; opacity: 0.22; }
-        .sd-empty-title { font-family: 'Amiri', serif; font-size: 1.05rem; font-weight: 700; color: #3A2A24; opacity: 0.38; }
+        .sd-empty-title { font-family: 'Amiri', serif; font-size: 1.05rem; font-weight: 700; color: #664f40; opacity: 0.38; }
 
         /* ── Skeleton ── */
         .sd-skel {
           border-radius: 10px;
-          background: linear-gradient(90deg,rgba(140,106,93,0.05) 25%,rgba(140,106,93,0.09) 50%,rgba(140,106,93,0.05) 75%);
+          background: linear-gradient(90deg,rgba(138,96,73,0.05) 25%,rgba(138,96,73,0.09) 50%,rgba(138,96,73,0.05) 75%);
           background-size: 200% 100%;
           animation: sd-shimmer 1.4s infinite;
         }
@@ -598,7 +598,7 @@ const openReportDetails = async (reportId: string) => {
           width: min(520px, 100vw);
           background: #FFF7F2; z-index: 51;
           overflow-y: auto; display: flex; flex-direction: column;
-          box-shadow: 4px 0 32px rgba(140,106,93,0.12); direction: rtl;
+          box-shadow: 4px 0 32px rgba(138,96,73,0.12); direction: rtl;
         }
         @media (max-width: 600px) {
           .sd-drawer { top: auto; left: 0; right: 0; bottom: 0; width: 100%; height: 88dvh; border-radius: 22px 22px 0 0; }
@@ -606,14 +606,14 @@ const openReportDetails = async (reportId: string) => {
 
         .sd-drag-handle {
           width: 40px; height: 4px; border-radius: 100px;
-          background: rgba(140,106,93,0.18); margin: 10px auto 0; display: none;
+          background: rgba(138,96,73,0.18); margin: 10px auto 0; display: none;
         }
         @media (max-width: 600px) { .sd-drag-handle { display: block; } }
 
         .sd-drawer-header {
           padding: 18px 22px 14px; position: sticky; top: 0;
           background: #FFF7F2; z-index: 1;
-          border-bottom: 1px solid rgba(140,106,93,0.08);
+          border-bottom: 1px solid rgba(138,96,73,0.08);
           display: flex; align-items: center; justify-content: space-between; gap: 10px;
         }
 
@@ -622,56 +622,56 @@ const openReportDetails = async (reportId: string) => {
         .sd-drawer-patient-avatar {
           width: 44px; height: 44px; border-radius: 13px;
           object-fit: cover; flex-shrink: 0;
-          border: 1.5px solid rgba(140,106,93,0.18);
-          box-shadow: 0 2px 10px rgba(140,106,93,0.1);
+          border: 1.5px solid rgba(138,96,73,0.18);
+          box-shadow: 0 2px 10px rgba(138,96,73,0.1);
         }
 
-        .sd-drawer-patient-name { font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #3A2A24; }
-        .sd-drawer-patient-label { font-size: 0.68rem; font-weight: 700; color: #8C6A5D; letter-spacing: 0.08em; margin-top: 2px; }
+        .sd-drawer-patient-name { font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #664f40; }
+        .sd-drawer-patient-label { font-size: 0.68rem; font-weight: 700; color: #7e5646; letter-spacing: 0.08em; margin-top: 2px; }
 
         .sd-drawer-close {
           width: 34px; height: 34px; border-radius: 10px;
-          background: rgba(140,106,93,0.07); border: 1px solid rgba(140,106,93,0.12);
+          background: rgba(138,96,73,0.07); border: 1px solid rgba(138,96,73,0.12);
           display: flex; align-items: center; justify-content: center;
-          font-size: 0.85rem; color: #8C6A5D; cursor: pointer; transition: all 0.18s ease; flex-shrink: 0;
+          font-size: 0.85rem; color: #7e5646; cursor: pointer; transition: all 0.18s ease; flex-shrink: 0;
         }
-        .sd-drawer-close:hover { background: rgba(140,106,93,0.12); }
+        .sd-drawer-close:hover { background: rgba(138,96,73,0.12); }
 
         .sd-drawer-body { padding: 18px 22px; display: flex; flex-direction: column; gap: 16px; }
 
         .sd-report-form {
           background: rgba(255,255,255,0.88);
-          border: 1px solid rgba(140,106,93,0.1);
+          border: 1px solid rgba(138,96,73,0.1);
           border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px;
         }
 
         .sd-form-label {
           font-size: 9px; font-weight: 700; letter-spacing: 0.2em;
-          text-transform: uppercase; color: #D9B8AE; margin-bottom: 2px;
+          text-transform: uppercase; color: #B89088; margin-bottom: 2px;
         }
 
         .sd-textarea {
           width: 100%; padding: 12px 14px; border-radius: 13px;
-          border: 1.5px solid rgba(140,106,93,0.12);
+          border: 1.5px solid rgba(138,96,73,0.12);
           background: rgba(255,247,242,0.6);
           font-family: 'Noto Naskh Arabic', serif;
-          font-size: 0.88rem; color: #3A2A24; resize: vertical;
+          font-size: 0.88rem; color: #664f40; resize: vertical;
           outline: none; direction: rtl; -webkit-appearance: none; transition: all 0.2s ease;
         }
-        .sd-textarea:focus { border-color: #8C6A5D; background: white; box-shadow: 0 0 0 3px rgba(140,106,93,0.07); }
-        .sd-textarea::placeholder { color: #D9B8AE; }
+        .sd-textarea:focus { border-color: #7e5646; background: white; box-shadow: 0 0 0 3px rgba(138,96,73,0.07); }
+        .sd-textarea::placeholder { color: #B89088; }
 
         .sd-save-btn {
           width: 100%; padding: 13px; border-radius: 13px;
-          background: linear-gradient(135deg, #8C6A5D 0%, #D9B8AE 100%);
+          background: linear-gradient(135deg, #7e5646 0%, #B89088 100%);
           color: white; border: none; font-family: 'Noto Naskh Arabic', serif;
           font-size: 0.9rem; font-weight: 700; cursor: pointer;
-          box-shadow: 0 4px 14px rgba(140,106,93,0.2);
+          box-shadow: 0 4px 14px rgba(138,96,73,0.2);
           transition: all 0.22s ease; display: flex; align-items: center;
           justify-content: center; gap: 7px; position: relative; overflow: hidden;
         }
         .sd-save-btn::after { content: ''; position: absolute; inset: 0;  background:linear-gradient(135deg, rgba(255,255,255,0.1) 0%,transparent 60%); pointer-events: none; }
-        .sd-save-btn:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(140,106,93,0.3); transform: translateY(-1px); }
+        .sd-save-btn:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(138,96,73,0.3); transform: translateY(-1px); }
         .sd-save-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
         .sd-spinner {
@@ -682,22 +682,22 @@ const openReportDetails = async (reportId: string) => {
         @keyframes sd-spin { to { transform: rotate(360deg); } }
 
         .sd-reports-section-title {
-          font-family: 'Amiri', serif; font-size: 0.9rem; font-weight: 700; color: #3A2A24;
+          font-family: 'Amiri', serif; font-size: 0.9rem; font-weight: 700; color: #664f40;
           display: flex; align-items: center; gap: 7px;
         }
 
         .sd-report-row {
           width: 100%; text-align: right; padding: 13px 15px;
-          border-radius: 14px; border: 1.5px solid rgba(140,106,93,0.1);
+          border-radius: 14px; border: 1.5px solid rgba(138,96,73,0.1);
           background: rgba(255,255,255,0.85);
           cursor: pointer; font-family: 'Noto Naskh Arabic', serif;
           transition: all 0.18s ease; -webkit-tap-highlight-color: transparent;
         }
-        .sd-report-row:hover { border-color: #8C6A5D;  box-shadow: 0 3px 12px rgba(140,106,93,0.08); }
+        .sd-report-row:hover { border-color: #7e5646;  box-shadow: 0 3px 12px rgba(138,96,73,0.08); }
 
-        .sd-report-date { font-size: 0.68rem; font-weight: 700; color:  #D9B8AE; margin-bottom: 5px; }
+        .sd-report-date { font-size: 0.68rem; font-weight: 700; color:  #B89088; margin-bottom: 5px; }
         .sd-report-summary {
-          font-size: 0.82rem; color: #3A2A24; line-height: 1.5;
+          font-size: 0.82rem; color: #664f40; line-height: 1.5;
           display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
         }
 
@@ -712,7 +712,7 @@ const openReportDetails = async (reportId: string) => {
         .sd-modal {
           width: 100%; max-width: 600px;
           background: #FFF7F2;
-          border: 1px solid rgba(140,106,93,0.12);
+          border: 1px solid rgba(138,96,73,0.12);
           border-radius: 24px; overflow: hidden;
           box-shadow: 0 20px 60px rgba(140,106,93,0.16);
           max-height: 90dvh; overflow-y: auto; direction: rtl;
@@ -721,17 +721,17 @@ const openReportDetails = async (reportId: string) => {
         .sd-modal-header {
           padding: 18px 22px; position: sticky; top: 0;
           background: #FFF7F2; z-index: 1;
-          border-bottom: 1px solid rgba(140,106,93,0.08);
+          border-bottom: 1px solid rgba(138,96,73,0.08);
           display: flex; align-items: center; justify-content: space-between;
         }
 
-        .sd-modal-title { font-family: 'Amiri', serif; font-size: 1.1rem; font-weight: 700; color: #3A2A24;}
-        .sd-modal-date { font-size: 0.72rem; font-weight: 600; color: #D9B8AE; margin-top: 2px; }
+        .sd-modal-title { font-family: 'Amiri', serif; font-size: 1.1rem; font-weight: 700; color: #664f40;}
+        .sd-modal-date { font-size: 0.72rem; font-weight: 600; color: #B89088; margin-top: 2px; }
         .sd-modal-body { padding: 18px 22px; display: flex; flex-direction: column; gap: 14px; }
 
         .sd-detail-block {
           background: rgba(255,255,255,0.88);
-          border: 1px solid rgba(140,106,93,0.1);
+          border: 1px solid rgba(138,96,73,0.1);
           border-radius: 16px; padding: 15px;
         }
 
@@ -741,35 +741,35 @@ const openReportDetails = async (reportId: string) => {
         }
 
         .sd-detail-block-title {
-          font-family: 'Amiri', serif; font-size: 0.92rem; font-weight: 700; color: #3A2A24;
+          font-family: 'Amiri', serif; font-size: 0.92rem; font-weight: 700; color: #664f40;
           display: flex; align-items: center; gap: 6px;
         }
 
-        .sd-detail-text { font-size: 0.88rem; color: #8C6A5D; line-height: 1.75; white-space: pre-wrap; }
+        .sd-detail-text { font-size: 0.88rem; color: #7e5646; line-height: 1.75; white-space: pre-wrap; }
 
         .sd-edit-btn {
           padding: 6px 14px; border-radius: 10px;
-          background: rgba(140,106,93,0.07); border: 1px solid rgba(140,106,93,0.14);
-          color: #8C6A5D; font-size: 0.75rem; font-weight: 700;
+          background: rgba(138,96,73,0.07); border: 1px solid rgba(138,96,73,0.14);
+          color: #7e5646; font-size: 0.75rem; font-weight: 700;
           font-family: 'Noto Naskh Arabic', serif; cursor: pointer; transition: all 0.18s ease;
         }
-        .sd-edit-btn:hover { background: rgba(140,106,93,0.12); }
+        .sd-edit-btn:hover { background: rgba(138,96,73,0.12); }
 
         .sd-edit-actions { display: flex; gap: 8px; }
 
         .sd-cancel-edit-btn {
           padding: 7px 14px; border-radius: 10px;
-          background: rgba(140,106,93,0.06);  border: 1px solid rgba(140,106,93,0.11);
-          color: #D9B8AE; font-size: 0.75rem; font-weight: 700;
+          background: rgba(138,96,73,0.06);  border: 1px solid rgba(138,96,73,0.11);
+          color: #B89088; font-size: 0.75rem; font-weight: 700;
           font-family: 'Noto Naskh Arabic', serif; cursor: pointer; transition: all 0.18s ease;
         }
 
         .sd-confirm-edit-btn {
           padding: 7px 14px; border-radius: 10px;
-          background: linear-gradient(135deg, #8C6A5D, #D9B8AE);
+          background: linear-gradient(135deg, #7e5646, #B89088);
           color: white; border: none; font-size: 0.75rem; font-weight: 700;
           font-family: 'Noto Naskh Arabic', serif; cursor: pointer;
-          box-shadow: 0 2px 8px rgba(140,106,93,0.2);
+          box-shadow: 0 2px 8px rgba(138,96,73,0.2);
           transition: all 0.18s ease; display: flex; align-items: center; gap: 5px;
         }
         .sd-confirm-edit-btn:disabled { opacity: 0.45; cursor: not-allowed; }
@@ -965,7 +965,7 @@ const openReportDetails = async (reportId: string) => {
                         <div key={i} className="sd-skel" style={{ height: 64, borderRadius: 14, animationDelay: `${i * 0.08}s` }} />
                       ))
                     ) : reports.length === 0 ? (
-                      <div style={{ textAlign: "center", padding: "24px 0", fontSize: "0.82rem", color: "#a07060" }}>لا يوجد تقارير سابقة.</div>
+                      <div style={{ textAlign: "center", padding: "24px 0", fontSize: "0.82rem", color: "#9E7660" }}>لا يوجد تقارير سابقة.</div>
                     ) : (
                       reports.map(r => (
                         <motion.button key={r.id} className="sd-report-row" onClick={() => openReportDetails(r.id)} whileTap={{ scale: 0.98 }}>

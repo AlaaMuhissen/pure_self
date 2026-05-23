@@ -1,13 +1,17 @@
 @import url("https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800&family=Amiri:wght@400;700&display=swap");
 
- :root {
-  --color-primary: #ec4899;
-  --color-secondary: #fdf2f8;
-  --color-accent: #fbcfe8;
-  --bg-color: #fdf8f7;
-  --text-color: #111827;
-  --surface-color: #ffffff;
-  --border-color: #f3e8ee;
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+.page {
+  min-height: 100vh;   /* fallback */
+  min-height: 100dvh;  /* iPhone + Android modern browsers */
 }
 
 html {

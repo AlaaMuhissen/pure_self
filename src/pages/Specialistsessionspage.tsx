@@ -46,9 +46,9 @@ function fmtTimeOnly(iso: string) {
 }
 
 const STATUS_META: Record<BookingStatus, { label: string; bg: string; color: string; dot: string }> = {
-  pending:   { label: "بانتظار الرد",  bg: "rgba(245,158,11,0.08)",  color: "#8C6A5D", dot: "#f59e0b" },
-  confirmed: { label: "مؤكدة",         bg: "rgba(20,184,166,0.08)",  color: "#8C6A5D", dot: "#8C6A5D" },
-  completed: { label: "مكتملة",        bg: "rgba(59,130,246,0.08)",  color: "#8C6A5D", dot: "#D9B8AE" },
+  pending:   { label: "بانتظار الرد",  bg: "rgba(245,158,11,0.08)",  color: "#7e5646", dot: "#f59e0b" },
+  confirmed: { label: "مؤكدة",         bg: "rgba(20,184,166,0.08)",  color: "#7e5646", dot: "#7e5646" },
+  completed: { label: "مكتملة",        bg: "rgba(59,130,246,0.08)",  color: "#7e5646", dot: "#B89088" },
   cancelled: { label: "ملغاة",         bg: "rgba(156,163,175,0.1)",  color: "#6b7280", dot: "#9ca3af" },
 };
 
@@ -127,15 +127,15 @@ const SpecialistSessionsPage: React.FC = () => {
         /* ── Header ── */
         .ssp-header {
           background: rgba(255,255,255,0.92);
-          border: 1px solid rgba(140,106,93,0.1);
+          border: 1px solid rgba(138,96,73,0.1);
           border-radius: 22px; overflow: hidden;
-          box-shadow: 0 2px 16px rgba(140,106,93,0.07);
+          box-shadow: 0 2px 16px rgba(138,96,73,0.07);
           margin-bottom: 20px;
         }
 
         .ssp-header-cover {
           height: 54px;
-          background: linear-gradient(135deg, #8C6A5D 0%, #5eead4 60%, #FFF7F2 100%);
+          background: linear-gradient(135deg, #7e5646 0%, #5eead4 60%, #FFF7F2 100%);
           position: relative;
         }
 
@@ -151,16 +151,16 @@ const SpecialistSessionsPage: React.FC = () => {
 
         .ssp-eyebrow {
           font-size: 9px; font-weight: 700; letter-spacing: 0.28em;
-          text-transform: uppercase; color: #D9B8AE;
+          text-transform: uppercase; color: #B89088;
         }
 
         .ssp-title {
           font-family: 'Amiri', serif;
           font-size: clamp(1.4rem,5vw,2rem);
-          font-weight: 700; color: #3A2A24; line-height: 1.1;
+          font-weight: 700; color: #664f40; line-height: 1.1;
         }
 
-        .ssp-sub { font-size: 0.82rem; color: #D9B8AE; margin-top: 2px; }
+        .ssp-sub { font-size: 0.82rem; color: #B89088; margin-top: 2px; }
 
         /* ── Error ── */
         .ssp-error {
@@ -176,13 +176,13 @@ const SpecialistSessionsPage: React.FC = () => {
         .ssp-stat-pill {
           padding: 7px 14px; border-radius: 100px;
           background: rgba(255,255,255,0.85);
-          border: 1px solid rgba(140,106,93,0.12);
-          font-size: 0.75rem; font-weight: 700; color: #8C6A5D;
+          border: 1px solid rgba(138,96,73,0.12);
+          font-size: 0.75rem; font-weight: 700; color: #7e5646;
           display: flex; align-items: center; gap: 5px;
         }
-        .ssp-stat-pill strong { font-family: 'Amiri', serif; font-size: 1rem; color: #8C6A5D; }
-        .ssp-stat-pill.alert { border-color: rgba(245,158,11,0.25); color: #8C6A5D; }
-        .ssp-stat-pill.alert strong { color: #8C6A5D; }
+        .ssp-stat-pill strong { font-family: 'Amiri', serif; font-size: 1rem; color: #7e5646; }
+        .ssp-stat-pill.alert { border-color: rgba(245,158,11,0.25); color: #7e5646; }
+        .ssp-stat-pill.alert strong { color: #7e5646; }
 
         /* ── Filter chips ── */
         .ssp-filters {
@@ -202,24 +202,24 @@ const SpecialistSessionsPage: React.FC = () => {
           -webkit-tap-highlight-color: transparent;
         }
         .ssp-chip.inactive {
-          background: rgba(255,255,255,0.7); color: #D9B8AE;
-          border-color: rgba(140,106,93,0.12);
+          background: rgba(255,255,255,0.7); color: #B89088;
+          border-color: rgba(138,96,73,0.12);
         }
-        .ssp-chip.inactive:hover { background: rgba(240,253,250,0.9); border-color: rgba(140,106,93,0.3); color: #8C6A5D; }
+        .ssp-chip.inactive:hover { background: rgba(240,253,250,0.9); border-color: rgba(138,96,73,0.3); color: #7e5646; }
         .ssp-chip.active {
-          background: linear-gradient(135deg, #8C6A5D 0%, #8C6A5D 100%);
-          color: white; box-shadow: 0 3px 12px rgba(140,106,93,0.28);
+          background: linear-gradient(135deg, #7e5646 0%, #7e5646 100%);
+          color: white; box-shadow: 0 3px 12px rgba(138,96,73,0.28);
         }
 
         /* ── Card ── */
         .ssp-card {
           background: rgba(255,255,255,0.92);
-          border: 1px solid rgba(140,106,93,0.08);
+          border: 1px solid rgba(138,96,73,0.08);
           border-radius: 20px; overflow: hidden;
-          box-shadow: 0 2px 12px rgba(140,106,93,0.05);
+          box-shadow: 0 2px 12px rgba(138,96,73,0.05);
           transition: box-shadow 0.3s ease, border-color 0.3s ease;
         }
-        .ssp-card:hover { box-shadow: 0 8px 28px rgba(140,106,93,0.1); border-color: rgba(140,106,93,0.15); }
+        .ssp-card:hover { box-shadow: 0 8px 28px rgba(138,96,73,0.1); border-color: rgba(138,96,73,0.15); }
 
         /* ── Card top ── */
         .ssp-card-top {
@@ -230,8 +230,8 @@ const SpecialistSessionsPage: React.FC = () => {
         .ssp-patient-avatar {
           width: 52px; height: 52px; border-radius: 15px;
           object-fit: cover; flex-shrink: 0;
-          border: 1.5px solid rgba(140,106,93,0.12);
-          box-shadow: 0 2px 10px rgba(140,106,93,0.1);
+          border: 1.5px solid rgba(138,96,73,0.12);
+          box-shadow: 0 2px 10px rgba(138,96,73,0.1);
         }
 
         .ssp-info { flex: 1; min-width: 0; }
@@ -244,7 +244,7 @@ const SpecialistSessionsPage: React.FC = () => {
 
         .ssp-patient-name {
           font-family: 'Amiri', serif;
-          font-size: 1rem; font-weight: 700; color: #3A2A24; line-height: 1.2;
+          font-size: 1rem; font-weight: 700; color: #664f40; line-height: 1.2;
         }
 
         .ssp-status-pill {
@@ -259,14 +259,14 @@ const SpecialistSessionsPage: React.FC = () => {
         }
 
         .ssp-datetime {
-          font-size: 0.78rem; color: #D9B8AE; font-weight: 600;
+          font-size: 0.78rem; color: #B89088; font-weight: 600;
           display: flex; flex-wrap: wrap; gap: 4px; align-items: center;
         }
 
         .ssp-datetime-sep { opacity: 0.4; }
 
         .ssp-booking-id {
-          font-size: 0.65rem; color: #D9B8AE; font-weight: 600;
+          font-size: 0.65rem; color: #B89088; font-weight: 600;
           font-variant-numeric: tabular-nums; margin-top: 3px;
         }
 
@@ -281,7 +281,7 @@ const SpecialistSessionsPage: React.FC = () => {
         }
 
         /* ── Card divider ── */
-        .ssp-card-divider { height: 1px; background: rgba(140,106,93,0.06); margin: 12px 0 0; }
+        .ssp-card-divider { height: 1px; background: rgba(138,96,73,0.06); margin: 12px 0 0; }
 
         /* ── Actions row ── */
         .ssp-actions {
@@ -301,11 +301,11 @@ const SpecialistSessionsPage: React.FC = () => {
         .ssp-action-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 
         .ssp-btn-confirm {
-          background: linear-gradient(135deg, #8C6A5D, #8C6A5D);
+          background: linear-gradient(135deg, #7e5646, #7e5646);
           color: white;
-          box-shadow: 0 3px 10px rgba(140,106,93,0.22);
+          box-shadow: 0 3px 10px rgba(138,96,73,0.22);
         }
-        .ssp-btn-confirm:hover:not(:disabled) { box-shadow: 0 5px 16px rgba(140,106,93,0.32); transform: translateY(-1px); }
+        .ssp-btn-confirm:hover:not(:disabled) { box-shadow: 0 5px 16px rgba(138,96,73,0.32); transform: translateY(-1px); }
 
         .ssp-btn-cancel {
           background: rgba(239,68,68,0.06);
@@ -315,11 +315,11 @@ const SpecialistSessionsPage: React.FC = () => {
         .ssp-btn-cancel:hover:not(:disabled) { background: rgba(239,68,68,0.1); }
 
         .ssp-btn-complete {
-          background: linear-gradient(135deg, #8C6A5D, #1d4ed8);
+          background: linear-gradient(135deg, #7e5646, #1d4ed8);
           color: white;
-          box-shadow: 0 3px 10px rgba(140,106,93,0.22);
+          box-shadow: 0 3px 10px rgba(138,96,73,0.22);
         }
-        .ssp-btn-complete:hover:not(:disabled) { box-shadow: 0 5px 16px rgba(140,106,93,0.32); transform: translateY(-1px); }
+        .ssp-btn-complete:hover:not(:disabled) { box-shadow: 0 5px 16px rgba(138,96,73,0.32); transform: translateY(-1px); }
 
         /* ── Spinner ── */
         .ssp-spinner {
@@ -332,7 +332,7 @@ const SpecialistSessionsPage: React.FC = () => {
         /* ── Loading skeletons ── */
         .ssp-skel {
           border-radius: 10px;
-          background: linear-gradient(90deg,rgba(140,106,93,0.06) 25%,rgba(140,106,93,0.1) 50%,rgba(140,106,93,0.06) 75%);
+          background: linear-gradient(90deg,rgba(138,96,73,0.06) 25%,rgba(138,96,73,0.1) 50%,rgba(138,96,73,0.06) 75%);
           background-size: 200% 100%;
           animation: ssp-shimmer 1.4s infinite;
         }
@@ -340,7 +340,7 @@ const SpecialistSessionsPage: React.FC = () => {
 
         .ssp-skel-card {
           background: rgba(255,255,255,0.9);
-          border: 1px solid rgba(140,106,93,0.07);
+          border: 1px solid rgba(138,96,73,0.07);
           border-radius: 20px; padding: 16px 18px;
           display: flex; gap: 14px; align-items: flex-start;
         }
@@ -348,15 +348,15 @@ const SpecialistSessionsPage: React.FC = () => {
         /* ── Empty ── */
         .ssp-empty {
           background: rgba(255,255,255,0.9);
-          border: 1px solid rgba(140,106,93,0.08);
+          border: 1px solid rgba(138,96,73,0.08);
           border-radius: 20px;
           padding: clamp(48px,8vw,64px) 24px;
           text-align: center; display: flex; flex-direction: column;
           align-items: center; gap: 10px;
         }
         .ssp-empty-icon  { font-size: 2.8rem; opacity: 0.25; }
-        .ssp-empty-title { font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #3A2A24; opacity: 0.4; }
-        .ssp-empty-sub   { font-size: 0.8rem; color: #D9B8AE; opacity: 0.6; }
+        .ssp-empty-title { font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #664f40; opacity: 0.4; }
+        .ssp-empty-sub   { font-size: 0.8rem; color: #B89088; opacity: 0.6; }
 
         /* ── List ── */
         .ssp-list { display: flex; flex-direction: column; gap: 12px; }

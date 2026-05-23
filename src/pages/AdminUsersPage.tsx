@@ -29,7 +29,7 @@ async function apiFetch<T>(path: string, token: string, init?: RequestInit): Pro
 const ROLE_META: Record<string, { label: string; bg: string; color: string }> = {
   admin:      { label: "مديرة",  bg: "rgba(74,44,26,0.1)",    color: "#4a2c1a" },
   specialist: { label: "مختصة", bg: "rgba(123,74,45,0.09)",  color: "#7b4a2d" },
-  user:       { label: "عضوة",  bg: "rgba(160,112,96,0.09)", color: "#a07060" },
+  user:       { label: "عضوة",  bg: "rgba(160,112,96,0.09)", color: "#9E7660" },
 };
 
 
@@ -208,15 +208,15 @@ const toggleContentAccess = async (userId: string, contentId: string) => {
         /* ── Header ── */
         .au-header {
           background: rgba(255,255,255,0.92);
-          border: 1px solid rgba(140,106,93,0.11);
+          border: 1px solid rgba(138,96,73,0.11);
           border-radius: 22px; overflow: hidden;
           overflow: hidden;
-          box-shadow: 0 2px 16px rgba(140,106,93,0.07);
+          box-shadow: 0 2px 16px rgba(138,96,73,0.07);
           margin-bottom: 22px;
         }
         .au-header-cover {
           height: 54px;
-          background: linear-gradient(135deg,#8C6A5D 0%,#D9B8AE 55%,#FFF7F2 100%);
+          background: linear-gradient(135deg,#7e5646 0%,#B89088 55%,#FFF7F2 100%);
           position: relative;
         }
         .au-header-cover::before {
@@ -228,9 +228,9 @@ const toggleContentAccess = async (userId: string, contentId: string) => {
           background-position: 0 0, 22px 18px;
         }
         .au-header-body { padding: 16px 22px 20px; display: flex; flex-direction: column; gap: 3px; }
-        .au-eyebrow { font-size: 9px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: #D9B8AE; }
-        .au-title { font-family: 'Amiri', serif; font-size: clamp(1.4rem,5vw,2rem); font-weight: 700; color: #2d1a0e; line-height: 1.1; }
-        .au-sub { font-size: 0.82rem; color: #8C6A5D; margin-top: 2px; }
+        .au-eyebrow { font-size: 9px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: #B89088; }
+        .au-title { font-family: 'Amiri', serif; font-size: clamp(1.4rem,5vw,2rem); font-weight: 700; color: #664f40; line-height: 1.1; }
+        .au-sub { font-size: 0.82rem; color: #7e5646; margin-top: 2px; }
 
         /* ── Search ── */
         .au-search-wrap { position: relative; margin-bottom: 20px; }
@@ -240,23 +240,23 @@ const toggleContentAccess = async (userId: string, contentId: string) => {
         // padding: 16px 0px 16px 0px;
         width: 100%;
         padding: 14px 48px 14px 50px;
-          border-radius: 16px; border: 1.5px solid rgba(140,106,93,0.15);
+          border-radius: 16px; border: 1.5px solid rgba(138,96,73,0.15);
           background: rgba(255,255,255,0.94);
           box-sizing: border-box;
           font-family: 'Noto Naskh Arabic', serif;
-          font-size: 0.95rem; color: #2d1a0e;
+          font-size: 0.95rem; color: #664f40;
           outline: none; direction: rtl; -webkit-appearance: none;
-          box-shadow: 0 2px 12px rgba(140,106,93,0.06);
+          box-shadow: 0 2px 12px rgba(138,96,73,0.06);
           transition: all 0.22s ease;
         }
-        .au-search-input:focus {  border-color: rgba(140,106,93,0.45); background: white; box-shadow:  0 0 0 4px rgba(140,106,93,0.07), 0 2px 12px rgba(140,106,93,0.08); }
-        .au-search-input::placeholder { color: #D9B8AE; }
+        .au-search-input:focus {  border-color: rgba(140,106,93,0.45); background: white; box-shadow:  0 0 0 4px rgba(138,96,73,0.07), 0 2px 12px rgba(138,96,73,0.08); }
+        .au-search-input::placeholder { color: #B89088; }
 
         .au-search-spinner {
           position: absolute; left: 16px; top: 50%;
           transform: translateY(-50%);
           width: 18px; height: 18px;
-          border: 2px solid rgba(140,106,93,0.12);  border-top-color: #8C6A5D;
+          border: 2px solid rgba(138,96,73,0.12);  border-top-color: #7e5646;
           border-radius: 50%; animation: au-spin 0.7s linear infinite;
         }
 
@@ -265,7 +265,7 @@ const toggleContentAccess = async (userId: string, contentId: string) => {
           border-radius: 11px;
           border: 1.5px solid rgba(140,106,93,0.16);
           background: rgba(255,247,242,0.75);
-          color: #8C6A5D;
+          color: #7e5646;
           font-family: 'Noto Naskh Arabic', serif;
           font-size: 0.8rem;
           font-weight: 800;
@@ -273,7 +273,7 @@ const toggleContentAccess = async (userId: string, contentId: string) => {
         }
 
         .au-access-panel {
-          border-top: 1px solid rgba(140,106,93,0.07);
+          border-top: 1px solid rgba(138,96,73,0.07);
           padding: 12px 16px 16px;
           background: rgba(255,247,242,0.58);
           overflow: hidden;
@@ -283,7 +283,7 @@ const toggleContentAccess = async (userId: string, contentId: string) => {
           font-family: 'Amiri', serif;
           font-size: 0.98rem;
           font-weight: 700;
-          color: #2d1a0e;
+          color: #664f40;
           margin-bottom: 10px;
         }
 
@@ -307,7 +307,7 @@ const toggleContentAccess = async (userId: string, contentId: string) => {
         .au-content-title {
           font-size: 0.84rem;
           font-weight: 800;
-          color: #2d1a0e;
+          color: #664f40;
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -315,7 +315,7 @@ const toggleContentAccess = async (userId: string, contentId: string) => {
 
         .au-content-meta {
           font-size: 0.7rem;
-          color: #D9B8AE;
+          color: #B89088;
           margin-top: 2px;
         }
 
@@ -323,7 +323,7 @@ const toggleContentAccess = async (userId: string, contentId: string) => {
           border: none;
           border-radius: 999px;
           padding: 8px 13px;
-          background:  linear-gradient(135deg,#8C6A5D,#D9B8AE );
+          background:  linear-gradient(135deg,#7e5646,#B89088 );
           color: white;
           font-family: 'Noto Naskh Arabic', serif;
           font-size: 0.72rem;
@@ -355,40 +355,40 @@ const toggleContentAccess = async (userId: string, contentId: string) => {
           border: 1px solid rgba(74,44,26,0.08); border-radius: 20px;
         }
         .au-hint-icon  { font-size: 2.8rem; opacity: 0.22; }
-        .au-hint-title { font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #2d1a0e; opacity: 0.38; }
-        .au-hint-sub   { font-size: 0.8rem; color: #a07060; opacity: 0.6; }
+        .au-hint-title { font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #664f40; opacity: 0.38; }
+        .au-hint-sub   { font-size: 0.8rem; color: #9E7660; opacity: 0.6; }
 
         /* ── Count ── */
-        .au-count { font-size: 0.78rem; font-weight: 700; color: #D9B8AE; margin-bottom: 12px; padding: 0 4px; display: flex; align-items: center; gap: 6px; }
-        .au-count strong { color: #8C6A5D; font-family: 'Amiri', serif; font-size: 1rem; }
+        .au-count { font-size: 0.78rem; font-weight: 700; color: #B89088; margin-bottom: 12px; padding: 0 4px; display: flex; align-items: center; gap: 6px; }
+        .au-count strong { color: #7e5646; font-family: 'Amiri', serif; font-size: 1rem; }
 
         /* ── Card ── */
         .au-card {
           background: rgba(255,255,255,0.92);
-          border: 1px solid rgba(140,106,93,0.1); border-radius: 18px;
-          box-shadow: 0 2px 12px rgba(140,106,93,0.05); overflow: hidden;
+          border: 1px solid rgba(138,96,73,0.1); border-radius: 18px;
+          box-shadow: 0 2px 12px rgba(138,96,73,0.05); overflow: hidden;
           transition: box-shadow 0.2s ease, border-color 0.2s ease;
         }
-        .au-card:hover { box-shadow: 0 4px 20px rgba(140,106,93,0.1); border-color: rgba(140,106,93,0.18); }
+        .au-card:hover { box-shadow: 0 4px 20px rgba(138,96,73,0.1); border-color: rgba(138,96,73,0.18); }
         .au-card-top { padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
 
-        .au-avatar { width: 50px; height: 50px; border-radius: 14px; object-fit: cover; flex-shrink: 0; border: 1.5px solid rgba(140,106,93,0.12); box-shadow: 0 2px 8px rgba(140,106,93,0.1); }
-        .au-avatar-fallback { width: 50px; height: 50px; border-radius: 14px; background: linear-gradient(135deg, #8C6A5D, #D9B8AE); display: flex; align-items: center; justify-content: center; font-family: 'Amiri', serif; font-size: 1.3rem; font-weight: 700; color: white; flex-shrink: 0; border: 1.5px solid rgba(140,106,93,0.18); }
+        .au-avatar { width: 50px; height: 50px; border-radius: 14px; object-fit: cover; flex-shrink: 0; border: 1.5px solid rgba(138,96,73,0.12); box-shadow: 0 2px 8px rgba(138,96,73,0.1); }
+        .au-avatar-fallback { width: 50px; height: 50px; border-radius: 14px; background: linear-gradient(135deg, #7e5646, #B89088); display: flex; align-items: center; justify-content: center; font-family: 'Amiri', serif; font-size: 1.3rem; font-weight: 700; color: white; flex-shrink: 0; border: 1.5px solid rgba(138,96,73,0.18); }
 
         .au-user-info { flex: 1; min-width: 0; }
-        .au-user-name  { font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #2d1a0e; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .au-user-email { font-size: 0.72rem;  color: #D9B8AE; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-        .au-user-uname { font-size: 0.68rem; color: #D9B8AE; margin-top: 1px; }
+        .au-user-name  { font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #664f40; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .au-user-email { font-size: 0.72rem;  color: #B89088; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+        .au-user-uname { font-size: 0.68rem; color: #B89088; margin-top: 1px; }
 
         .au-badges { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; flex-shrink: 0; }
         .au-role-badge { font-size: 0.62rem; font-weight: 800; padding: 3px 9px; border-radius: 100px; white-space: nowrap; }
         .au-sub-badge  { font-size: 0.62rem; font-weight: 800; padding: 3px 9px; border-radius: 100px; white-space: nowrap; }
         .au-sub-on  { background: rgba(5,150,105,0.08);  color: #059669; border: 1px solid rgba(5,150,105,0.18); }
-        .au-sub-off { background: rgba(160,112,96,0.08); color: #a07060; border: 1px solid rgba(160,112,96,0.18); }
+        .au-sub-off { background: rgba(160,112,96,0.08); color: #9E7660; border: 1px solid rgba(160,112,96,0.18); }
 
-        .au-divider  { height: 1px; background: rgba(140,106,93,0.06); margin: 0 16px; }
+        .au-divider  { height: 1px; background: rgba(138,96,73,0.06); margin: 0 16px; }
         .au-actions  { padding: 11px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-        .au-joined   { font-size: 0.68rem; color: #D9B8AE; font-weight: 600; }
+        .au-joined   { font-size: 0.68rem; color: #B89088; font-weight: 600; }
 
         .au-toggle {
           display: inline-flex; align-items: center; gap: 6px;
@@ -397,23 +397,23 @@ const toggleContentAccess = async (userId: string, contentId: string) => {
           cursor: pointer; transition: all 0.2s ease; border: 1.5px solid transparent;
           -webkit-tap-highlight-color: transparent; white-space: nowrap;
         }
-        .au-toggle-on  { background: linear-gradient(135deg, #8C6A5D,#D9B8AE); color: white; box-shadow: 0 3px 10px rgba(140,106,93,0.2); }
-        .au-toggle-on:hover:not(:disabled)  { box-shadow: 0 5px 16px rgba(140,106,93,0.3); transform: translateY(-1px); }
-        .au-toggle-off { background: rgba(140,106,93,0.06); color: #8C6A5D; border-color: rgba(140,106,93,0.15); }
-        .au-toggle-off:hover:not(:disabled) { background: rgba(140,106,93,0.11); }
+        .au-toggle-on  { background: linear-gradient(135deg, #7e5646,#B89088); color: white; box-shadow: 0 3px 10px rgba(138,96,73,0.2); }
+        .au-toggle-on:hover:not(:disabled)  { box-shadow: 0 5px 16px rgba(138,96,73,0.3); transform: translateY(-1px); }
+        .au-toggle-off { background: rgba(138,96,73,0.06); color: #7e5646; border-color: rgba(138,96,73,0.15); }
+        .au-toggle-off:hover:not(:disabled) { background: rgba(138,96,73,0.11); }
         .au-toggle:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important; }
 
         .au-spinner { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; border: 2px solid rgba(255,255,255,0.25); border-top-color: white; animation: au-spin2 0.7s linear infinite; }
-        .au-spinner-inv { border: 2px solid rgba(140,106,93,0.12); border-top-color:  #8C6A5D; }
+        .au-spinner-inv { border: 2px solid rgba(138,96,73,0.12); border-top-color:  #7e5646; }
         @keyframes au-spin2 { to { transform: rotate(360deg); } }
 
         /* ── Skeleton ── */
-        .au-skel { border-radius: 10px; background: linear-gradient(90deg,rgba(140,106,93,0.05) 25%,rgba(140,106,93,0.09) 50%,rgba(140,106,93,0.05) 75% ); background-size: 200% 100%; animation: au-shim 1.4s infinite; }
+        .au-skel { border-radius: 10px; background: linear-gradient(90deg,rgba(138,96,73,0.05) 25%,rgba(138,96,73,0.09) 50%,rgba(138,96,73,0.05) 75% ); background-size: 200% 100%; animation: au-shim 1.4s infinite; }
         @keyframes au-shim { to { background-position: -200% 0; } }
 
         /* ── Toast ── */
         .au-toast { position: fixed; bottom: max(env(safe-area-inset-bottom,0px),88px); left: 50%; transform: translateX(-50%); z-index: 99; min-width: 220px; max-width: 90vw; padding: 12px 22px; border-radius: 14px; font-family: 'Noto Naskh Arabic', serif; font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 8px 32px rgba(0,0,0,0.18); white-space: nowrap; direction: rtl; }
-        .au-toast-ok  {  background: #8C6A5D; color: white; }
+        .au-toast-ok  {  background: #7e5646; color: white; }
         .au-toast-err { background: #dc2626; color: white; }
       `}</style>
 

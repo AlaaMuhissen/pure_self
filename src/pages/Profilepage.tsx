@@ -94,13 +94,13 @@ const ProfilePage: React.FC = () => {
         .pfp-card {
           background: rgba(255,255,255,0.92);
 
-          border: 1px solid rgba(140,106,93,0.09);
+          border: 1px solid rgba(138,96,73,0.09);
 
           border-radius: 28px;
           overflow: hidden;
 
           box-shadow:
-            0 4px 32px rgba(140,106,93,0.07),
+            0 4px 32px rgba(138,96,73,0.07),
             0 1px 4px rgba(0,0,0,0.04);
 
           backdrop-filter: blur(16px);
@@ -122,8 +122,8 @@ const ProfilePage: React.FC = () => {
           background:
             linear-gradient(
               135deg,
-              #D9B8AE 0%,
-              #8C6A5D 50%,
+              #B89088 0%,
+              #7e5646 50%,
               #FFF7F2 100%
             );
         }
@@ -132,8 +132,8 @@ const ProfilePage: React.FC = () => {
           background:
             linear-gradient(
               135deg,
-              #D9B8AE 0%,
-              #8C6A5D 50%,
+              #B89088 0%,
+              #7e5646 50%,
               #FFF7F2 100%
             );
         }
@@ -167,7 +167,7 @@ const ProfilePage: React.FC = () => {
           border: 3px solid white;
 
           box-shadow:
-            0 6px 24px rgba(140,106,93,0.2);
+            0 6px 24px rgba(138,96,73,0.2);
 
           overflow: hidden;
 
@@ -181,11 +181,11 @@ const ProfilePage: React.FC = () => {
           font-size: 1.8rem;
           font-weight: 700;
 
-          color: #8C6A5D;
+          color: #7e5646;
         }
 
         .pfp-avatar.teal {
-          color: #8C6A5D;
+          color: #7e5646;
         }
 
         .pfp-avatar img {
@@ -207,13 +207,13 @@ const ProfilePage: React.FC = () => {
           font-family: 'Amiri', serif;
           font-size: clamp(1.4rem, 5vw, 2rem);
           font-weight: 700;
-          color: #2d1f1a;
+          color: #664f40;
           line-height: 1.1;
         }
 
         .pfp-email {
           font-size: 0.82rem;
-          color: #D9B8AE;
+          color: #B89088;
           font-weight: 500;
         }
 
@@ -243,33 +243,33 @@ const ProfilePage: React.FC = () => {
         }
 
         .pfp-badge.subscribed {
-          background: rgba(140,106,93,0.1);
+          background: rgba(138,96,73,0.1);
 
-          color: #8C6A5D;
+          color: #7e5646;
 
-          border: 1px solid rgba(140,106,93,0.2);
+          border: 1px solid rgba(138,96,73,0.2);
         }
 
         .pfp-badge.limited {
           background: rgba(217,184,174,0.1);
 
-          color: #D9B8AE;
+          color: #B89088;
 
           border: 1px solid rgba(217,184,174,0.2);
         }
 
         .pfp-badge.specialist {
-          background: rgba(140,106,93,0.1);
+          background: rgba(138,96,73,0.1);
 
-          color: #8C6A5D;
+          color: #7e5646;
 
-          border: 1px solid rgba(140,106,93,0.2);
+          border: 1px solid rgba(138,96,73,0.2);
         }
 
         .pfp-badge.admin {
           background: rgba(217,184,174,0.1);
 
-          color: #8C6A5D;
+          color: #7e5646;
 
           border: 1px solid rgba(217,184,174,0.2);
         }
@@ -309,7 +309,7 @@ const ProfilePage: React.FC = () => {
           border-radius: 20px;
           overflow: hidden;
 
-          border: 1px solid rgba(140,106,93,0.09);
+          border: 1px solid rgba(138,96,73,0.09);
 
           background: rgba(255,247,242,0.5);
         }
@@ -317,13 +317,13 @@ const ProfilePage: React.FC = () => {
         .pfp-section.teal-tint {
           background: rgba(255,247,242,0.6);
 
-          border-color: rgba(140,106,93,0.1);
+          border-color: rgba(138,96,73,0.1);
         }
 
         .pfp-section-head {
           padding: 14px 18px;
 
-          border-bottom: 1px solid rgba(140,106,93,0.07);
+          border-bottom: 1px solid rgba(138,96,73,0.07);
 
           display: flex;
           align-items: center;
@@ -331,14 +331,14 @@ const ProfilePage: React.FC = () => {
         }
 
         .pfp-section-head.teal {
-          border-color: rgba(140,106,93,0.07);
+          border-color: rgba(138,96,73,0.07);
         }
 
         .pfp-section-title {
           font-family: 'Amiri', serif;
           font-size: 0.95rem;
           font-weight: 700;
-          color: #2d1f1a;
+          color: #664f40;
         }
 
         .pfp-section-body {
@@ -352,7 +352,7 @@ const ProfilePage: React.FC = () => {
         /* ── Subscription CTA ── */
         .pfp-sub-hint {
           font-size: 0.82rem;
-          color: #8C6A5D;
+          color: #7e5646;
           line-height: 1.65;
         }
 
@@ -366,11 +366,11 @@ const ProfilePage: React.FC = () => {
         }
 
         .pfp-sub-active.green {
-          color: #8C6A5D;
+          color: #7e5646;
         }
 
         .pfp-sub-active.teal {
-          color: #8C6A5D;
+          color: #7e5646;
         }
 
         .pfp-btn-primary {
@@ -380,8 +380,8 @@ const ProfilePage: React.FC = () => {
           background:
             linear-gradient(
               135deg,
-              #8C6A5D 0%,
-              #D9B8AE 100%
+              #7e5646 0%,
+              #B89088 100%
             );
 
           color: white;
@@ -396,7 +396,7 @@ const ProfilePage: React.FC = () => {
           cursor: pointer;
 
           box-shadow:
-            0 4px 16px rgba(140,106,93,0.28);
+            0 4px 16px rgba(138,96,73,0.28);
 
           transition: all 0.22s ease;
 
@@ -437,9 +437,9 @@ const ProfilePage: React.FC = () => {
 
           background: rgba(255,247,242,0.8);
 
-          color: #8C6A5D;
+          color: #7e5646;
 
-          border: 1.5px solid rgba(140,106,93,0.2);
+          border: 1.5px solid rgba(138,96,73,0.2);
 
           border-radius: 14px;
 
@@ -458,9 +458,9 @@ const ProfilePage: React.FC = () => {
         }
 
         .pfp-btn-outline:hover {
-          background: rgba(140,106,93,0.06);
+          background: rgba(138,96,73,0.06);
 
-          border-color: rgba(140,106,93,0.32);
+          border-color: rgba(138,96,73,0.32);
         }
 
         .pfp-cancel-link {
@@ -472,7 +472,7 @@ const ProfilePage: React.FC = () => {
           font-family: 'Noto Naskh Arabic', serif;
           font-size: 0.75rem;
 
-          color: #D9B8AE;
+          color: #B89088;
 
           font-weight: 600;
 
@@ -497,7 +497,7 @@ const ProfilePage: React.FC = () => {
           letter-spacing: 0.14em;
           text-transform: uppercase;
 
-          color: #8C6A5D;
+          color: #7e5646;
 
           opacity: 0.7;
         }
@@ -527,7 +527,7 @@ const ProfilePage: React.FC = () => {
           font-size: 0.88rem;
           font-weight: 600;
 
-          color: #8C6A5D;
+          color: #7e5646;
 
           transition: all 0.18s ease;
 
@@ -538,9 +538,9 @@ const ProfilePage: React.FC = () => {
         }
 
         .pfp-link-row:hover {
-          background: rgba(140,106,93,0.06);
+          background: rgba(138,96,73,0.06);
 
-          color: #8C6A5D;
+          color: #7e5646;
         }
 
         .pfp-link-left {
@@ -555,9 +555,9 @@ const ProfilePage: React.FC = () => {
 
           border-radius: 9px;
 
-          background: rgba(140,106,93,0.07);
+          background: rgba(138,96,73,0.07);
 
-          border: 1px solid rgba(140,106,93,0.1);
+          border: 1px solid rgba(138,96,73,0.1);
 
           display: flex;
           align-items: center;
@@ -571,12 +571,12 @@ const ProfilePage: React.FC = () => {
         }
 
         .pfp-link-row:hover .pfp-link-icon {
-          background: rgba(140,106,93,0.12);
+          background: rgba(138,96,73,0.12);
         }
 
         .pfp-link-arrow {
           font-size: 0.85rem;
-          color: #D9B8AE;
+          color: #B89088;
 
           transition: transform 0.18s ease;
         }
@@ -588,14 +588,14 @@ const ProfilePage: React.FC = () => {
         /* ── Divider ── */
         .pfp-divider {
           height: 1px;
-          background: rgba(140,106,93,0.07);
+          background: rgba(138,96,73,0.07);
         }
 
         /* ── Logout ── */
         .pfp-logout-wrap {
           padding: clamp(16px, 4vw, 24px) clamp(20px, 5vw, 32px);
 
-          border-top: 1px solid rgba(140,106,93,0.07);
+          border-top: 1px solid rgba(138,96,73,0.07);
 
           display: flex;
           justify-content: center;
@@ -665,7 +665,7 @@ const ProfilePage: React.FC = () => {
               {isSpecialist ? (
                 <span className="pfp-badge specialist">
                   <span className="pfp-badge-dot" style={{ background: "#0d9488" }} />
-                  مختصة ذاتي
+                  مختصة أنا
                 </span>
               ) : isAdmin ? (
                 <span className="pfp-badge admin">
@@ -788,7 +788,7 @@ const ProfilePage: React.FC = () => {
                               style={{
                                 margin: 0,
                                 textAlign: "center",
-                                color: "#2d1f1a",
+                                color: "#664f40",
                                 fontSize: "1.2rem",
                                 fontWeight: 700,
                                 marginBottom: "10px",
@@ -801,7 +801,7 @@ const ProfilePage: React.FC = () => {
                               style={{
                                 margin: 0,
                                 textAlign: "center",
-                                color: "#a07060",
+                                color: "#9E7660",
                                 fontSize: "0.92rem",
                                 lineHeight: 1.7,
                               }}

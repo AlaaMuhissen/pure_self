@@ -163,10 +163,10 @@ const SpecialistSchedulePage: React.FC = () => {
 
         .ss-header {
        background: rgba(255,255,255,0.92);
-          border: 1px solid rgba(140,106,93,0.1);
+          border: 1px solid rgba(138,96,73,0.1);
           border-radius: 22px;
           overflow: hidden;
-          box-shadow: 0 2px 16px rgba(140,106,93,0.07);
+          box-shadow: 0 2px 16px rgba(138,96,73,0.07);
           margin-bottom: 22px;
         }
 
@@ -174,8 +174,8 @@ const SpecialistSchedulePage: React.FC = () => {
           height: 54px;
           background: linear-gradient(
           135deg,
-          #8C6A5D 0%,
-          #D9B8AE 60%,
+          #7e5646 0%,
+          #B89088 60%,
           #FFF7F2 100%
         );
           position: relative;
@@ -204,20 +204,20 @@ const SpecialistSchedulePage: React.FC = () => {
           font-weight: 700;
           letter-spacing: 0.28em;
           text-transform: uppercase;
-          color: #D9B8AE;
+          color: #B89088;
         }
 
         .ss-page-title {
           font-family: 'Amiri', serif;
           font-size: clamp(1.4rem, 5vw, 2rem);
           font-weight: 700;
-          color: #3A2A24;
+          color: #664f40;
           line-height: 1.1;
         }
 
         .ss-page-sub {
           font-size: 0.82rem;
-          color: #8C6A5D;
+          color: #7e5646;
           margin-top: 2px;
         }
 
@@ -246,10 +246,10 @@ const SpecialistSchedulePage: React.FC = () => {
           padding: 7px 14px;
           border-radius: 100px;
           background: rgba(255,255,255,0.85);
-          border: 1px solid rgba(140,106,93,0.12);
+          border: 1px solid rgba(138,96,73,0.12);
           font-size: 0.75rem;
           font-weight: 700;
-          color: #8C6A5D;
+          color: #7e5646;
           display: flex;
           align-items: center;
           gap: 5px;
@@ -258,7 +258,7 @@ const SpecialistSchedulePage: React.FC = () => {
         .ss-stat-pill strong {
           font-family: 'Amiri', serif;
           font-size: 1rem;
-          color: #8C6A5D;
+          color: #7e5646;
         }
 
         .ss-grid {
@@ -276,10 +276,10 @@ const SpecialistSchedulePage: React.FC = () => {
         .ss-form-card,
         .ss-schedule-card {
           background: rgba(255,255,255,0.92);
-          border: 1px solid rgba(140,106,93,0.09);
+          border: 1px solid rgba(138,96,73,0.09);
           border-radius: 22px;
           overflow: hidden;
-          box-shadow: 0 2px 14px rgba(140,106,93,0.06);
+          box-shadow: 0 2px 14px rgba(138,96,73,0.06);
         }
 
         .ss-form-head,
@@ -300,7 +300,7 @@ const SpecialistSchedulePage: React.FC = () => {
           font-family: 'Amiri', serif;
           font-size: 1rem;
           font-weight: 700;
-          color: #3A2A24;
+          color: #664f40;
         }
 
         .ss-schedule-title {
@@ -319,7 +319,7 @@ const SpecialistSchedulePage: React.FC = () => {
         .ss-mode-toggle {
           display: flex;
           background: rgba(255,247,242,0.7);
-          border: 1px solid rgba(140,106,93,0.1);
+          border: 1px solid rgba(138,96,73,0.1);
           border-radius: 14px;
           padding: 4px;
           gap: 4px;
@@ -335,7 +335,7 @@ const SpecialistSchedulePage: React.FC = () => {
           font-weight: 700;
           cursor: pointer;
           transition: all 0.2s ease;
-          color: #8C6A5D;
+          color: #7e5646;
           background: none;
           display: flex;
           align-items: center;
@@ -347,11 +347,11 @@ const SpecialistSchedulePage: React.FC = () => {
         .ss-mode-btn.active {
             background: linear-gradient(
             135deg,
-            #8C6A5D,
-            #D9B8AE
+            #7e5646,
+            #B89088
           );
           color: white;
-          box-shadow: 0 2px 8px rgba(140,106,93,0.2);
+          box-shadow: 0 2px 8px rgba(138,96,73,0.2);
         }
 
         .ss-field {
@@ -365,17 +365,17 @@ const SpecialistSchedulePage: React.FC = () => {
           font-weight: 700;
           letter-spacing: 0.2em;
           text-transform: uppercase;
-          color: #a07060;
+          color: #9E7660;
         }
 
         .ss-input {
           padding: 12px 14px;
           border-radius: 13px;
-          border: 1.5px solid rgba(140,106,93,0.12);
+          border: 1.5px solid rgba(138,96,73,0.12);
            background: rgba(255,247,242,0.5);
           font-family: 'Noto Naskh Arabic', serif;
           font-size: 0.88rem;
-          color: #3A2A24;
+          color: #664f40;
           outline: none;
           direction: rtl;
           -webkit-appearance: none;
@@ -383,13 +383,13 @@ const SpecialistSchedulePage: React.FC = () => {
         }
 
         .ss-input:focus {
-          border-color: #8C6A5D;
+          border-color: #7e5646;
           background: white;
-          box-shadow: 0 0 0 3px rgba(140,106,93,0.07);
+          box-shadow: 0 0 0 3px rgba(138,96,73,0.07);
         }
 
         .ss-input::placeholder {
-           color: #D9B8AE;
+           color: #B89088;
         }
 
         .ss-input[type="datetime-local"],
@@ -403,15 +403,15 @@ const SpecialistSchedulePage: React.FC = () => {
           border-radius: 13px;
           background: linear-gradient(
             135deg,
-            #8C6A5D 0%,
-            #D9B8AE 100%
+            #7e5646 0%,
+            #B89088 100%
           );
           border: none;
           font-family: 'Noto Naskh Arabic', serif;
           font-size: 0.9rem;
           font-weight: 700;
           cursor: pointer;
-          box-shadow: 0 4px 14px rgba(140,106,93,0.25);
+          box-shadow: 0 4px 14px rgba(138,96,73,0.25);
           transition: all 0.22s ease;
           display: flex;
           align-items: center;
@@ -430,7 +430,7 @@ const SpecialistSchedulePage: React.FC = () => {
         }
 
         .ss-save-btn:hover:not(:disabled) {
-          box-shadow: 0 6px 20px rgba(140,106,93,0.35);
+          box-shadow: 0 6px 20px rgba(138,96,73,0.35);
           transform: translateY(-1px);
         }
 
@@ -467,7 +467,7 @@ const SpecialistSchedulePage: React.FC = () => {
         .ss-quick-label {
           font-size: 0.78rem;
           font-weight: 700;
-          color: #8C6A5D;
+          color: #7e5646;
           display: flex;
           align-items: center;
           gap: 6px;
@@ -478,13 +478,13 @@ const SpecialistSchedulePage: React.FC = () => {
           font-weight: 700;
           padding: 3px 10px;
           border-radius: 100px;
-          background: rgba(140,106,93,0.08);
-          color: #8C6A5D;
-          border: 1px solid rgba(140,106,93,0.12);
+          background: rgba(138,96,73,0.08);
+          color: #7e5646;
+          border: 1px solid rgba(138,96,73,0.12);
         }
 
         .ss-day-group {
-          border-top: 1px solid rgba(140,106,93,0.06);
+          border-top: 1px solid rgba(138,96,73,0.06);
         }
 
         .ss-day-group:first-child {
@@ -494,7 +494,7 @@ const SpecialistSchedulePage: React.FC = () => {
         .ss-day-header {
           padding: 11px 20px;
           background: rgba(253,249,244,0.5);
-          border-bottom: 1px solid rgba(140,106,93,0.06);
+          border-bottom: 1px solid rgba(138,96,73,0.06);
           display: flex;
           align-items: center;
           gap: 10px;
@@ -504,7 +504,7 @@ const SpecialistSchedulePage: React.FC = () => {
           font-family: 'Amiri', serif;
           font-size: 0.9rem;
           font-weight: 700;
-          color: #8C6A5D;
+          color: #7e5646;
         }
 
         .ss-day-count-badge {
@@ -512,14 +512,14 @@ const SpecialistSchedulePage: React.FC = () => {
           font-weight: 800;
           padding: 2px 8px;
           border-radius: 100px;
-          background: rgba(140,106,93,0.1);
-          color: #8C6A5D;
-          border: 1px solid rgba(140,106,93,0.15);
+          background: rgba(138,96,73,0.1);
+          color: #7e5646;
+          border: 1px solid rgba(138,96,73,0.15);
         }
 
         .ss-block-row {
           padding: 13px 20px;
-          border-top: 1px solid rgba(140,106,93,0.05);
+          border-top: 1px solid rgba(138,96,73,0.05);
           display: flex;
           align-items: center;
           gap: 12px;
@@ -547,8 +547,8 @@ const SpecialistSchedulePage: React.FC = () => {
         }
 
         .ss-block-type-icon.manual {
-          background: rgba(140,106,93,0.08);
-          border: 1px solid rgba(140,106,93,0.15);
+          background: rgba(138,96,73,0.08);
+          border: 1px solid rgba(138,96,73,0.15);
         }
 
         .ss-block-info {
@@ -576,20 +576,20 @@ const SpecialistSchedulePage: React.FC = () => {
         }
 
         .ss-block-type-badge.manual {
-            background: rgba(140,106,93,0.08);
-            color: #8C6A5D;
-            border: 1px solid rgba(140,106,93,0.15);
+            background: rgba(138,96,73,0.08);
+            color: #7e5646;
+            border: 1px solid rgba(138,96,73,0.15);
         }
 
         .ss-block-time {
           font-size: 0.78rem;
-          color: #D9B8AE;
+          color: #B89088;
           font-weight: 600;
         }
 
         .ss-block-note {
           font-size: 0.75rem;
-          color: #3A2A24;
+          color: #664f40;
           font-weight: 600;
           display: -webkit-box;
           -webkit-line-clamp: 1;
@@ -627,9 +627,9 @@ const SpecialistSchedulePage: React.FC = () => {
           border-radius: 10px;
            background: linear-gradient(
             90deg,
-            rgba(140,106,93,0.06) 25%,
-            rgba(140,106,93,0.1) 50%,
-            rgba(140,106,93,0.06) 75%
+            rgba(138,96,73,0.06) 25%,
+            rgba(138,96,73,0.1) 50%,
+            rgba(138,96,73,0.06) 75%
           );
           background-size: 200% 100%;
           animation: ss-shimmer 1.4s infinite;
@@ -657,13 +657,13 @@ const SpecialistSchedulePage: React.FC = () => {
           font-family: 'Amiri', serif;
           font-size: 1rem;
           font-weight: 700;
-          color: #3A2A24;
+          color: #664f40;
           opacity: 0.4;
         }
 
         .ss-empty-sub {
           font-size: 0.8rem;
-          color: #D9B8AE;
+          color: #B89088;
           opacity: 0.6;
           max-width: 28ch;
           line-height: 1.6;

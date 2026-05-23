@@ -98,7 +98,7 @@ const AdminDashboard: React.FC = () => {
   const stats = useMemo(() => [
     { label: 'المشتركات',     value: String(subscribers),     icon: '👥', bg: 'rgba(255,255,255,0.92)',   color: '#4a2c1a' },
     { label: 'المحتوى النشط', value: String(library.length), icon: '📚', bg: 'rgba(255,255,255,0.92)',  color: '#7b4a2d' },
-    { label: 'جلسات اليوم',   value: String(todaySessions),   icon: '🗓', bg: 'rgba(255,255,255,0.92)', color: '#a07060' },
+    { label: 'جلسات اليوم',   value: String(todaySessions),   icon: '🗓', bg: 'rgba(255,255,255,0.92)', color: '#9E7660' },
   ], [library.length, subscribers, todaySessions]);
 
   const handleDelete = async (id: string) => {
@@ -211,14 +211,14 @@ const AdminDashboard: React.FC = () => {
         .ad-header-card {
           background: rgba(255,255,255,0.92);
 
-          border: 1px solid rgba(140,106,93,0.11);
+          border: 1px solid rgba(138,96,73,0.11);
           border-radius: 22px; overflow: hidden;
-          box-shadow:  0 2px 16px rgba(140,106,93,0.07);
+          box-shadow:  0 2px 16px rgba(138,96,73,0.07);
           margin-bottom: 22px;
         }
         .ad-header-cover {
           height: 54px;
-          background: linear-gradient(135deg, #8C6A5D 0%, #D9B8AE 55%, #FFF7F2 100%);
+          background: linear-gradient(135deg, #7e5646 0%, #B89088 55%, #FFF7F2 100%);
           position: relative;
         }
         .ad-header-cover::before {
@@ -234,23 +234,23 @@ const AdminDashboard: React.FC = () => {
           flex-wrap: wrap;
         }
         .ad-header-text {}
-        .ad-eyebrow { font-size: 9px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: #D9B8AE; }
-        .ad-title { font-family: 'Amiri', serif; font-size: clamp(1.4rem,5vw,2rem); font-weight: 700;  color: #2d1a0e; line-height: 1.1;  }
-        .ad-subtitle { font-size: 0.82rem; color: #8C6A5D; margin-top: 2px; }
+        .ad-eyebrow { font-size: 9px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: #B89088; }
+        .ad-title { font-family: 'Amiri', serif; font-size: clamp(1.4rem,5vw,2rem); font-weight: 700;  color: #664f40; line-height: 1.1;  }
+        .ad-subtitle { font-size: 0.82rem; color: #7e5646; margin-top: 2px; }
 
         /* ── Add button ── */
         .ad-btn-add {
           display: inline-flex; align-items: center; gap: 7px;
           padding: 11px 20px; border-radius: 13px;
-          background: linear-gradient(135deg, #8C6A5D, #D9B8AE);
+          background: linear-gradient(135deg, #7e5646, #B89088);
           color: white; border: none;
           font-family: 'Noto Naskh Arabic', serif;
           font-size: 0.85rem; font-weight: 700; cursor: pointer;
-          box-shadow: 0 3px 12px rgba(140,106,93,0.22);
+          box-shadow: 0 3px 12px rgba(138,96,73,0.22);
           transition: all 0.2s ease; white-space: nowrap;
           flex-shrink: 0;
         }
-        .ad-btn-add:hover { box-shadow: 0 5px 18px rgba(140,106,93,0.32); transform: translateY(-1px); }
+        .ad-btn-add:hover { box-shadow: 0 5px 18px rgba(138,96,73,0.32); transform: translateY(-1px); }
 
         /* ── Error ── */
         .ad-error {
@@ -266,8 +266,8 @@ const AdminDashboard: React.FC = () => {
 
         .ad-stat-card {
           border-radius: 18px; padding: 18px 16px;
-          border: 1px solid rgba(140,106,93,0.08);
-          box-shadow: 0 2px 10px rgba(140,106,93,0.05);
+          border: 1px solid rgba(138,96,73,0.08);
+          box-shadow: 0 2px 10px rgba(138,96,73,0.05);
           display: flex; flex-direction: column; gap: 7px;
         }
         .ad-stat-icon  { font-size: 1.4rem; line-height: 1; }
@@ -290,9 +290,9 @@ const AdminDashboard: React.FC = () => {
           max-height: calc(100dvh - 40px);
           overflow-y: auto; overflow-x: hidden; box-sizing: border-box;
           background: rgba(255,255,255,0.97);
-          border: 1px solid rgba(140,106,93,0.12);
+          border: 1px solid rgba(138,96,73,0.12);
           border-radius: 24px; padding: clamp(20px,5vw,36px);
-          box-shadow:  0 20px 60px rgba(140,106,93,0.18);
+          box-shadow:  0 20px 60px rgba(138,96,73,0.18);
           direction: rtl;
         }
         @media (max-width: 640px) {
@@ -311,26 +311,26 @@ const AdminDashboard: React.FC = () => {
           margin: calc(clamp(20px,5vw,36px) * -1);
           margin-bottom: 20px;
           padding: 16px clamp(20px,5vw,36px);
-          border-bottom: 1px solid rgba(140,106,93,0.08);
+          border-bottom: 1px solid rgba(138,96,73,0.08);
         }
         @media (max-width: 640px) {
           .ad-modal-header { margin: -18px -18px 18px; padding: 14px 18px; }
         }
 
         .ad-modal-title {
-          font-family: 'Amiri', serif; font-size: 1.15rem; font-weight: 700; color: #2d1a0e;
+          font-family: 'Amiri', serif; font-size: 1.15rem; font-weight: 700; color: #664f40;
           display: flex; align-items: center; gap: 8px;
         }
 
         .ad-modal-close {
           width: 36px; height: 36px; border-radius: 10px;
-          border: 1px solid rgba(140,106,93,0.14);
+          border: 1px solid rgba(138,96,73,0.14);
           background: rgba(255,247,242,0.9);
-          color: #8C6A5D; cursor: pointer; font-size: 1.1rem;
+          color: #7e5646; cursor: pointer; font-size: 1.1rem;
           display: flex; align-items: center; justify-content: center;
           transition: all 0.18s ease; flex-shrink: 0;
         }
-        .ad-modal-close:hover { background: rgba(140,106,93,0.08); }
+        .ad-modal-close:hover { background: rgba(138,96,73,0.08); }
 
         /* Form grid */
         .ad-form-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; }
@@ -339,22 +339,22 @@ const AdminDashboard: React.FC = () => {
         @media (max-width: 640px) { .ad-col-2 { grid-column: auto; } }
 
         .ad-field { display: flex; flex-direction: column; gap: 5px; }
-        .ad-label { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;  color: #D9B8AE; }
+        .ad-label { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;  color: #B89088; }
 
         .ad-input, .ad-select, .ad-textarea {
           width: 100%; padding: 12px 14px; border-radius: 13px;
-          border: 1.5px solid rgba(140,106,93,0.12);
+          border: 1.5px solid rgba(138,96,73,0.12);
           background: rgba(255,247,242,0.6);
           font-family: 'Noto Naskh Arabic', serif;
-          font-size: 0.88rem; color: #2d1a0e;
+          font-size: 0.88rem; color: #664f40;
           outline: none; direction: rtl; -webkit-appearance: none;
           transition: all 0.2s ease;
         }
         .ad-input:focus, .ad-select:focus, .ad-textarea:focus {
           border-color: rgba(140,106,93,0.45); background: white;
-          box-shadow: 0 0 0 3px rgba(140,106,93,0.07);
+          box-shadow: 0 0 0 3px rgba(138,96,73,0.07);
         }
-        .ad-input::placeholder, .ad-textarea::placeholder { color:  color: #D9B8AE; }
+        .ad-input::placeholder, .ad-textarea::placeholder { color:  color: #B89088; }
         .ad-textarea { resize: vertical; min-height: 90px; }
 
         .ad-checkbox-row { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -363,15 +363,15 @@ const AdminDashboard: React.FC = () => {
         .ad-checkbox-label {
           display: flex; align-items: center; gap: 8px;
           padding: 11px 14px; border-radius: 13px;
-          border: 1.5px solid rgba(140,106,93,0.12);
+          border: 1.5px solid rgba(138,96,73,0.12);
           background: rgba(255,247,242,0.6); cursor: pointer;
-          font-size: 0.85rem; font-weight: 600; color: #8C6A5D;
+          font-size: 0.85rem; font-weight: 600; color: #7e5646;
           transition: all 0.18s ease;
         }
-        .ad-checkbox-label:hover {  background: rgba(140,106,93,0.06); border-color: rgba(140,106,93,0.22); }
-        .ad-checkbox-label input {accent-color: #8C6A5D; width: 16px; height: 16px; }
+        .ad-checkbox-label:hover {  background: rgba(138,96,73,0.06); border-color: rgba(138,96,73,0.22); }
+        .ad-checkbox-label input {accent-color: #7e5646; width: 16px; height: 16px; }
 
-        .ad-hint { font-size: 0.7rem; color: #D9B8AE; margin-top: 3px; padding-right: 4px; }
+        .ad-hint { font-size: 0.7rem; color: #B89088; margin-top: 3px; padding-right: 4px; }
 
         /* Sticky form actions */
         .ad-form-actions {
@@ -382,7 +382,7 @@ const AdminDashboard: React.FC = () => {
           margin-right: calc(clamp(20px,5vw,36px) * -1);
           margin-bottom: calc(clamp(20px,5vw,36px) * -1);
           padding: 14px clamp(20px,5vw,36px) max(env(safe-area-inset-bottom),14px);
-          border-top: 1px solid rgba(140,106,93,0.08);
+          border-top: 1px solid rgba(138,96,73,0.08);
         }
         @media (max-width: 640px) {
           .ad-form-actions { margin-left: -18px; margin-right: -18px; margin-bottom: -18px; padding: 12px 18px max(env(safe-area-inset-bottom),12px); }
@@ -391,24 +391,24 @@ const AdminDashboard: React.FC = () => {
         .ad-btn-primary {
           flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
           padding: 13px; border-radius: 13px;
-          background: linear-gradient(135deg, #8C6A5D, #D9B8AE);
+          background: linear-gradient(135deg, #7e5646, #B89088);
           color: white; border: none;
           font-family: 'Noto Naskh Arabic', serif; font-size: 0.88rem; font-weight: 700;
           cursor: pointer; box-shadow: 0 3px 12px rgba(74,44,26,0.2);
           transition: all 0.2s ease;
         }
-        .ad-btn-primary:hover:not(:disabled) { box-shadow: 0 5px 18px rgba(140,106,93,0.3); transform: translateY(-1px); }
+        .ad-btn-primary:hover:not(:disabled) { box-shadow: 0 5px 18px rgba(138,96,73,0.3); transform: translateY(-1px); }
         .ad-btn-primary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
         .ad-btn-outline {
           flex: 1; display: flex; align-items: center; justify-content: center; gap: 7px;
           padding: 13px; border-radius: 13px;
-          background: rgba(255,247,242,0.8); color: #8C6A5D;
-          border: 1.5px solid rgba(140,106,93,0.15);
+          background: rgba(255,247,242,0.8); color: #7e5646;
+          border: 1.5px solid rgba(138,96,73,0.15);
           font-family: 'Noto Naskh Arabic', serif; font-size: 0.88rem; font-weight: 700;
           cursor: pointer; transition: all 0.2s ease;
         }
-        .ad-btn-outline:hover { background: rgba(140,106,93,0.07); border-color: rgba(140,106,93,0.28); }
+        .ad-btn-outline:hover { background: rgba(138,96,73,0.07); border-color: rgba(138,96,73,0.28); }
 
         /* Spinner */
         .ad-spinner {
@@ -421,19 +421,19 @@ const AdminDashboard: React.FC = () => {
         /* ═══════ CONTENT TABLE CARD ═══════ */
         .ad-table-card {
           background: rgba(255,255,255,0.92);
-          border: 1px solid rgba(140,106,93,0.09);
+          border: 1px solid rgba(138,96,73,0.09);
           border-radius: 22px; overflow: hidden;
-          box-shadow: 0 2px 14px rgba(140,106,93,0.06);
+          box-shadow: 0 2px 14px rgba(138,96,73,0.06);
         }
 
         .ad-table-head {
           padding: 15px 20px;
-          border-bottom: 1px solid rgba(140,106,93,0.07);
+          border-bottom: 1px solid rgba(138,96,73,0.07);
           display: flex; align-items: center; justify-content: space-between;
         }
 
         .ad-table-title {
-          font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #2d1a0e;
+          font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #664f40;
         }
 
         .ad-table-count {
@@ -441,8 +441,8 @@ const AdminDashboard: React.FC = () => {
           padding: 3px 10px; border-radius: 100px;
           // background: rgba(74,44,26,0.08);
            
-          color: #8C6A5D;
-          border: 1px solid rgba(140,106,93,0.12);
+          color: #7e5646;
+          border: 1px solid rgba(138,96,73,0.12);
         }
 
         /* Desktop table */
@@ -450,32 +450,32 @@ const AdminDashboard: React.FC = () => {
         @media (min-width: 768px) { .ad-table { display: table; } }
 
         .ad-table thead tr { background: rgba(255,247,242,0.6); }
-        .ad-table th { padding: 13px 18px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;  color: #D9B8AE; white-space: nowrap; }
-        .ad-table tbody tr { border-top: 1px solid rgba(140,106,93,0.05); transition: background 0.18s ease; }
+        .ad-table th { padding: 13px 18px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;  color: #B89088; white-space: nowrap; }
+        .ad-table tbody tr { border-top: 1px solid rgba(138,96,73,0.05); transition: background 0.18s ease; }
         .ad-table tbody tr:hover { background: rgba(255,247,242,0.6); }
         .ad-table td { padding: 14px 18px; vertical-align: middle; }
 
-        .ad-thumb { width: 54px; height: 40px; border-radius: 10px; object-fit: cover;  border: 1px solid rgba(140,106,93,0.1); flex-shrink: 0; }
+        .ad-thumb { width: 54px; height: 40px; border-radius: 10px; object-fit: cover;  border: 1px solid rgba(138,96,73,0.1); flex-shrink: 0; }
 
-        .ad-item-title { font-weight: 700; color: #2d1a0e; font-size: 0.88rem; max-width: 200px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+        .ad-item-title { font-weight: 700; color: #664f40; font-size: 0.88rem; max-width: 200px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 
         .ad-type-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 100px; font-size: 0.68rem; font-weight: 700; white-space: nowrap; }
 
         .ad-pub-badge { display: inline-block; padding: 3px 10px; border-radius: 100px; font-size: 0.68rem; font-weight: 700; }
         .ad-pub-badge.pub   { background: rgba(5,150,105,0.08);  color: #059669; border: 1px solid rgba(5,150,105,0.18); }
-        .ad-pub-badge.draft { background: rgba(217,184,174,0.08); color: #D9B8AE;  border: 1px solid rgba(217,184,174,0.15); }
+        .ad-pub-badge.draft { background: rgba(217,184,174,0.08); color: #B89088;  border: 1px solid rgba(217,184,174,0.15); }
 
-        .ad-price { font-weight: 700; color: #2d1a0e; font-size: 0.88rem; font-family: 'Amiri', serif; }
+        .ad-price { font-weight: 700; color: #664f40; font-size: 0.88rem; font-family: 'Amiri', serif; }
         .ad-price-free { color: #059669; }
 
         .ad-action-edit {
           background: rgba(255,255,255,0.92); 
-          border: 1px solid rgba(140,106,93,0.14);
-          color: #8C6A5D; padding: 6px 12px; border-radius: 9px;
+          border: 1px solid rgba(138,96,73,0.14);
+          color: #7e5646; padding: 6px 12px; border-radius: 9px;
           font-family: 'Noto Naskh Arabic', serif; font-size: 0.75rem; font-weight: 700;
           cursor: pointer; transition: all 0.18s ease;
         }
-        .ad-action-edit:hover { background: rgba(140,106,93,0.12); }
+        .ad-action-edit:hover { background: rgba(138,96,73,0.12); }
 
         .ad-action-del {
           background: rgba(239,68,68,0.06); border: 1px solid rgba(239,68,68,0.15);
@@ -489,17 +489,17 @@ const AdminDashboard: React.FC = () => {
         .ad-mobile-list { display: flex; flex-direction: column; }
         @media (min-width: 768px) { .ad-mobile-list { display: none; } }
 
-        .ad-mobile-row { padding: 14px 16px; border-top: 1px solid rgba(140,106,93,0.06); display: flex; gap: 12px; align-items: flex-start; }
+        .ad-mobile-row { padding: 14px 16px; border-top: 1px solid rgba(138,96,73,0.06); display: flex; gap: 12px; align-items: flex-start; }
         .ad-mobile-row:first-child { border-top: none; }
 
-        .ad-mobile-thumb { width: 60px; height: 46px; border-radius: 11px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(140,106,93,0.1); }
+        .ad-mobile-thumb { width: 60px; height: 46px; border-radius: 11px; object-fit: cover; flex-shrink: 0; border: 1px solid rgba(138,96,73,0.1); }
         .ad-mobile-info  { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-        .ad-mobile-title { font-weight: 700; color: #2d1a0e; font-size: 0.88rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.3; }
+        .ad-mobile-title { font-weight: 700; color: #664f40; font-size: 0.88rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.3; }
         .ad-mobile-meta  { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
         .ad-mobile-acts  { display: flex; gap: 6px; }
 
         /* Skeleton */
-        .ad-skel { border-radius: 10px; background: linear-gradient(90deg,rgba(140,106,93,0.05) 25%,rgba(140,106,93,0.09) 50%,rgba(140,106,93,0.05) 75%); background-size: 200% 100%; animation: ad-shim 1.4s infinite; }
+        .ad-skel { border-radius: 10px; background: linear-gradient(90deg,rgba(138,96,73,0.05) 25%,rgba(138,96,73,0.09) 50%,rgba(138,96,73,0.05) 75%); background-size: 200% 100%; animation: ad-shim 1.4s infinite; }
         @keyframes ad-shim { to { background-position: -200% 0; } }
       `}</style>
 
@@ -512,7 +512,7 @@ const AdminDashboard: React.FC = () => {
             <div className="ad-header-text">
               <div className="ad-eyebrow">لوحة الإدارة</div>
               <h1 className="ad-title">لوحة التحكم</h1>
-              <p className="ad-subtitle">تحليلات وإدارة منصة ذاتي</p>
+              <p className="ad-subtitle">تحليلات وإدارة منصة أنا</p>
             </div>
             <button className="ad-btn-add"
               onClick={() => { setEditingId(null); setNewItem(defaultNewItem); setShowAddForm(true); }}>

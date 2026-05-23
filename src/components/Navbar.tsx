@@ -29,7 +29,7 @@ function getTokens(isTeal: boolean) {
     linkColor:       '#7a5540',
     linkActive:      '#4a2c1a',
     pipShadow:       'rgba(74,44,26,0.5)',
-    avatarGrad:      'linear-gradient(135deg,#4a2c1a,#2d1a0e)',
+    avatarGrad:      'linear-gradient(135deg,#4a2c1a,#664f40)',
     indicatorGrad:   'linear-gradient(90deg,rgba(74,44,26,0.35),#4a2c1a,rgba(74,44,26,0.35))',
     indicatorShadow: 'rgba(74,44,26,0.45)',
     tabBg:           'rgba(251,246,240,0.94)',
@@ -43,7 +43,7 @@ function getTokens(isTeal: boolean) {
     pillHoverBg:     'rgba(74,44,26,0.07)',
     pillHoverBorder: 'rgba(74,44,26,0.32)',
     roleColor:       '#4a2c1a',
-    loginGrad:       'linear-gradient(135deg,#4a2c1a,#2d1a0e)',
+    loginGrad:       'linear-gradient(135deg,#4a2c1a,#664f40)',
     loginShadow:     'rgba(74,44,26,0.3)',
     iconBg:          'rgba(251,246,240,0.75)',
     iconBorder:      'rgba(74,44,26,0.13)',
@@ -54,7 +54,7 @@ function getTokens(isTeal: boolean) {
     paletteHover:    'rgba(74,44,26,0.07)',
     paletteBg:       'rgba(251,246,240,0.97)',
     sepColor:        'rgba(74,44,26,0.14)',
-    nameColor:       '#2d1a0e',
+    nameColor:       '#664f40',
   } : {
     // ☕ Warm latte — for regular patients
     primary:         '#7b4a2d',
@@ -65,7 +65,7 @@ function getTokens(isTeal: boolean) {
     bgScrolled:      'rgba(253,249,244,0.93)',
     borderFlat:      'rgba(123,74,45,0.09)',
     shadowScrolled:  'rgba(123,74,45,0.07)',
-    linkColor:       '#a07060',
+    linkColor:       '#9E7660',
     linkActive:      '#7b4a2d',
     pipShadow:       'rgba(123,74,45,0.55)',
     avatarGrad:      'linear-gradient(135deg,#7b4a2d,#5a3520)',
@@ -76,7 +76,7 @@ function getTokens(isTeal: boolean) {
     tabShadow:       'rgba(123,74,45,0.07)',
     tabActive:       'rgba(123,74,45,0.1)',
     tabLabel:        '#7b4a2d',
-    tabLabelMuted:   '#a07060',
+    tabLabelMuted:   '#9E7660',
     pillBorder:      'rgba(123,74,45,0.16)',
     pillBg:          'rgba(253,249,244,0.6)',
     pillHoverBg:     'rgba(123,74,45,0.06)',
@@ -88,12 +88,12 @@ function getTokens(isTeal: boolean) {
     iconBorder:      'rgba(123,74,45,0.12)',
     iconHoverBg:     'rgba(123,74,45,0.09)',
     iconHoverBorder: 'rgba(123,74,45,0.26)',
-    paletteLabel:    '#a07060',
+    paletteLabel:    '#9E7660',
     paletteSel:      'rgba(123,74,45,0.11)',
     paletteHover:    'rgba(123,74,45,0.07)',
     paletteBg:       'rgba(253,249,244,0.97)',
     sepColor:        'rgba(123,74,45,0.14)',
-    nameColor:       '#2d1a0e',
+    nameColor:       '#664f40',
   };
 }
 
@@ -292,7 +292,7 @@ const Navbar: React.FC<NavbarProps> = ({
         .nbx-bottom {
           display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
           direction: rtl; backdrop-filter: blur(28px) saturate(1.8);
-          padding-bottom: env(safe-area-inset-bottom);
+          padding-bottom: max(12px, env(safe-area-inset-bottom));
           transition: background 0.35s ease;
         }
         @media (min-width: 768px) { .nbx-bottom { display: none; } }

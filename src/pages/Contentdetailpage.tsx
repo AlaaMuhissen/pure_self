@@ -39,10 +39,10 @@ const formatPrice = (price: ContentItem["price"]) => {
 
 
 const TYPE_META: Record<string, { label: string; icon: string; color: string }> = {
-  video:   { label: "فيديو",      icon: "🎬", color: "#8C6A5D" },
-  book:    { label: "كتاب",       icon: "📖", color: "#D9B8AE" },
-  article: { label: "مقال",       icon: "📝", color: "#8C6A5D" },
-  session: { label: "جلسة خاصة", icon: "🧘‍♀️", color: "#8C6A5D" },
+  video:   { label: "فيديو",      icon: "🎬", color: "#7e5646" },
+  book:    { label: "كتاب",       icon: "📖", color: "#B89088" },
+  article: { label: "مقال",       icon: "📝", color: "#7e5646" },
+  session: { label: "جلسة خاصة", icon: "🧘‍♀️", color: "#7e5646" },
 };
 
 // ⬇️ Replace with the actual admin WhatsApp number (country code + number, no + or spaces)
@@ -207,7 +207,7 @@ const ContentDetailPage: React.FC = () => {
       <div style={{ direction: "rtl", fontFamily: "'Noto Naskh Arabic', serif", maxWidth: 1100, margin: "0 auto", padding: "clamp(20px,5vw,48px) clamp(16px,4vw,32px)" }}>
         {[1,2,3].map(i => (
           <div key={i} style={{ height: i === 2 ? 320 : 28, borderRadius: 18, marginBottom: 18,
-            background: "linear-gradient(90deg,rgba(140,106,93,0.06) 25%,rgba(140,106,93,0.1) 50%,rgba(140,106,93,0.06) 75%)",
+            background: "linear-gradient(90deg,rgba(138,96,73,0.06) 25%,rgba(138,96,73,0.1) 50%,rgba(138,96,73,0.06) 75%)",
             backgroundSize: "200% 100%", animation: "cdp-shimmer 1.4s infinite",
             width: i === 1 ? "40%" : "100%" }} />
         ))}
@@ -222,7 +222,7 @@ const ContentDetailPage: React.FC = () => {
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap');`}</style>
       <div style={{ direction: "rtl", fontFamily: "'Noto Naskh Arabic', serif", margin: "0 auto", padding: "clamp(20px,5vw,48px) clamp(16px,4vw,32px)" }}>
       
-        <div style={{ background: "white", borderRadius: 20, border: "1px solid rgba(140,106,93,0.1)", padding: 24, boxShadow: "0 2px 16px rgba(140,106,93,0.06)" }}>
+        <div style={{ background: "white", borderRadius: 20, border: "1px solid rgba(138,96,73,0.1)", padding: 24, boxShadow: "0 2px 16px rgba(138,96,73,0.06)" }}>
           <div style={{ fontFamily: "'Amiri',serif", fontSize: "1.2rem", fontWeight: 700, color: "#3D2218" }}>المحتوى غير متوفر</div>
           <div style={{ color: "#B89088", fontSize: "0.875rem", marginTop: 6 }}>{error}</div>
         </div>
@@ -255,13 +255,13 @@ const ContentDetailPage: React.FC = () => {
         .cdp-back {
           display: inline-flex; align-items: center; gap: 6px;
           padding: 8px 16px; border-radius: 100px;
-          border: 1.5px solid rgba(140,106,93,0.2);
+          border: 1.5px solid rgba(138,96,73,0.2);
           background: rgba(255,247,242,0.85); backdrop-filter: blur(10px);
-          color: #8C6A5D; font-size: 0.82rem; font-weight: 700;
+          color: #7e5646; font-size: 0.82rem; font-weight: 700;
           cursor: pointer; font-family: 'Noto Naskh Arabic', serif;
           transition: all 0.2s ease;
         }
-        .cdp-back:hover { background: rgba(140,106,93,0.08); border-color: rgba(140,106,93,0.4); transform: translateX(3px); }
+        .cdp-back:hover { background: rgba(138,96,73,0.08); border-color: rgba(138,96,73,0.4); transform: translateX(3px); }
 
         .cdp-admin-badge {
           font-size: 10px; font-weight: 700; letter-spacing: 0.12em;
@@ -273,11 +273,11 @@ const ContentDetailPage: React.FC = () => {
         /* ── Main card ── */
         .cdp-card {
           background: rgba(255,255,255,0.92);
-          border: 1px solid rgba(140,106,93,0.09);
+          border: 1px solid rgba(138,96,73,0.09);
           border-radius: 28px;
           overflow: hidden;
           box-shadow:
-            0 4px 32px rgba(140,106,93,0.07),
+            0 4px 32px rgba(138,96,73,0.07),
             0 1px 4px rgba(0,0,0,0.04);
           backdrop-filter: blur(16px);
           max-width: 1100px;
@@ -353,7 +353,7 @@ const ContentDetailPage: React.FC = () => {
         .cdp-lock-box {
           width: 100%; max-width: 440px;
           background: rgba(255,247,242,0.97);
-          border: 1px solid rgba(140,106,93,0.15);
+          border: 1px solid rgba(138,96,73,0.15);
           border-radius: 24px;
           padding: clamp(24px, 5vw, 40px);
           text-align: center;
@@ -362,8 +362,8 @@ const ContentDetailPage: React.FC = () => {
 
         .cdp-lock-icon {
           width: 64px; height: 64px; border-radius: 18px;
-          background: rgba(140,106,93,0.08);
-          border: 1px solid rgba(140,106,93,0.15);
+          background: rgba(138,96,73,0.08);
+          border: 1px solid rgba(138,96,73,0.15);
           display: flex; align-items: center; justify-content: center;
           font-size: 1.8rem; margin: 0 auto 16px;
         }
@@ -374,7 +374,7 @@ const ContentDetailPage: React.FC = () => {
           margin-bottom: 8px;
         }
 
-        .cdp-lock-sub { font-size: 0.875rem; color: #8C6A5D; line-height: 1.6; margin-bottom: 20px; }
+        .cdp-lock-sub { font-size: 0.875rem; color: #7e5646; line-height: 1.6; margin-bottom: 20px; }
 
         .cdp-lock-actions { display: flex; flex-direction: column; gap: 10px; }
 
@@ -387,13 +387,13 @@ const ContentDetailPage: React.FC = () => {
         .cdp-meta-chip {
           padding: 10px 16px; border-radius: 14px;
           background: rgba(255,247,242,0.7);
-          border: 1px solid rgba(140,106,93,0.1);
+          border: 1px solid rgba(138,96,73,0.1);
           display: flex; flex-direction: column; gap: 2px;
         }
 
         .cdp-meta-chip-label {
           font-size: 9px; font-weight: 700; letter-spacing: 0.12em;
-          text-transform: uppercase; color: #D9B8AE;
+          text-transform: uppercase; color: #B89088;
         }
 
         .cdp-meta-chip-value {
@@ -403,11 +403,11 @@ const ContentDetailPage: React.FC = () => {
         .cdp-primary-link {
           display: inline-flex; align-items: center; gap: 7px;
           padding: 11px 20px; border-radius: 14px;
-          background: linear-gradient(135deg, #8C6A5D 0%, #D9B8AE 100%);
+          background: linear-gradient(135deg, #7e5646 0%, #B89088 100%);
           color: white; font-weight: 700; font-size: 0.875rem;
           font-family: 'Noto Naskh Arabic', serif;
           text-decoration: none; border: none;
-          box-shadow: 0 4px 16px rgba(140,106,93,0.28);
+          box-shadow: 0 4px 16px rgba(138,96,73,0.28);
           transition: all 0.22s ease;
         }
         .cdp-primary-link:hover { box-shadow: 0 6px 24px rgba(140,106,93,0.38); transform: translateY(-1px); }
@@ -415,7 +415,7 @@ const ContentDetailPage: React.FC = () => {
         /* ── Section cards ── */
         .cdp-section {
           border-radius: 20px;
-          border: 1px solid rgba(140,106,93,0.09);
+          border: 1px solid rgba(138,96,73,0.09);
           overflow: hidden;
         }
 
@@ -423,7 +423,7 @@ const ContentDetailPage: React.FC = () => {
           display: flex; align-items: center; justify-content: space-between;
           padding: 16px 20px;
           background: rgba(255,247,242,0.5);
-          border-bottom: 1px solid rgba(140,106,93,0.07);
+          border-bottom: 1px solid rgba(138,96,73,0.07);
           gap: 10px; flex-wrap: wrap;
         }
 
@@ -438,9 +438,9 @@ const ContentDetailPage: React.FC = () => {
           font-size: 0.7rem; font-weight: 700;
         }
         .cdp-pill-free     { background: rgba(16,185,129,0.1);  color: #059669; border: 1px solid rgba(16,185,129,0.2); }
-        .cdp-pill-locked   { background: rgba(140,106,93,0.08); color: #8C6A5D; border: 1px solid rgba(140,106,93,0.15); }
+        .cdp-pill-locked   { background: rgba(138,96,73,0.08); color: #7e5646; border: 1px solid rgba(138,96,73,0.15); }
         .cdp-pill-open     { background: rgba(16,185,129,0.1);  color: #059669; border: 1px solid rgba(16,185,129,0.2); }
-        .cdp-pill-session  { background: rgba(140,106,93,0.08); color: #8C6A5D; border: 1px solid rgba(140,106,93,0.12); }
+        .cdp-pill-session  { background: rgba(138,96,73,0.08); color: #7e5646; border: 1px solid rgba(138,96,73,0.12); }
 
         .cdp-section-body { padding: 20px; }
 
@@ -453,12 +453,12 @@ const ContentDetailPage: React.FC = () => {
         .cdp-upgrade-box {
           border-radius: 16px;
           background: rgba(140,106,93,0.04);
-          border: 1px dashed rgba(140,106,93,0.2);
+          border: 1px dashed rgba(138,96,73,0.2);
           padding: 20px; text-align: center;
         }
 
         .cdp-upgrade-title { font-family: 'Amiri', serif; font-size: 1.1rem; font-weight: 700; color: #3D2218; margin-bottom: 6px; }
-        .cdp-upgrade-sub   { font-size: 0.85rem; color: #8C6A5D; line-height: 1.6; margin-bottom: 16px; }
+        .cdp-upgrade-sub   { font-size: 0.85rem; color: #7e5646; line-height: 1.6; margin-bottom: 16px; }
         .cdp-upgrade-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
 
         /* ── WhatsApp buy button ── */
@@ -484,12 +484,12 @@ const ContentDetailPage: React.FC = () => {
         .cdp-session-meta-card {
           padding: 16px 18px; border-radius: 16px;
           background: rgba(255,247,242,0.6);
-          border: 1px solid rgba(140,106,93,0.1);
+          border: 1px solid rgba(138,96,73,0.1);
         }
 
         .cdp-session-meta-label {
           font-size: 9px; font-weight: 700; letter-spacing: 0.15em;
-          text-transform: uppercase; color: #D9B8AE; margin-bottom: 5px;
+          text-transform: uppercase; color: #B89088; margin-bottom: 5px;
         }
 
         .cdp-session-meta-val {
@@ -500,7 +500,7 @@ const ContentDetailPage: React.FC = () => {
         .cdp-session-about {
           border-radius: 16px;
           background: rgba(255,247,242,0.5);
-          border: 1px solid rgba(140,106,93,0.08);
+          border: 1px solid rgba(138,96,73,0.08);
           padding: 18px;
         }
 
@@ -510,12 +510,12 @@ const ContentDetailPage: React.FC = () => {
         .cdp-book-cta {
           border-radius: 20px;
           background: linear-gradient(135deg, rgba(255,247,242,0.9) 0%, rgba(255,255,255,0.6) 100%);
-          border: 1px solid rgba(140,106,93,0.12);
+          border: 1px solid rgba(138,96,73,0.12);
           padding: clamp(24px, 5vw, 36px);
           text-align: center;
           display: flex; flex-direction: column;
           align-items: center; gap: 14px;
-          box-shadow: 0 2px 16px rgba(140,106,93,0.06);
+          box-shadow: 0 2px 16px rgba(138,96,73,0.06);
         }
 
         .cdp-book-icon {
@@ -527,32 +527,32 @@ const ContentDetailPage: React.FC = () => {
         }
 
         .cdp-book-title { font-family: 'Amiri', serif; font-size: 1.3rem; font-weight: 700; color: #3D2218; }
-        .cdp-book-sub   { font-size: 0.875rem; color: #8C6A5D; line-height: 1.6; max-width: 32ch; }
+        .cdp-book-sub   { font-size: 0.875rem; color: #7e5646; line-height: 1.6; max-width: 32ch; }
 
         /* ── Shared buttons ── */
         .cdp-btn-primary {
           display: inline-flex; align-items: center; justify-content: center; gap: 8px;
           padding: 14px 28px; border-radius: 16px;
-          background: linear-gradient(135deg, #8C6A5D 0%, #D9B8AE 100%);
+          background: linear-gradient(135deg, #7e5646 0%, #B89088 100%);
           color: white; border: none; font-family: 'Noto Naskh Arabic', serif;
           font-size: 0.95rem; font-weight: 700; cursor: pointer;
-          box-shadow: 0 4px 20px rgba(140,106,93,0.3);
+          box-shadow: 0 4px 20px rgba(138,96,73,0.3);
           transition: all 0.22s ease; width: 100%; max-width: 320px;
         }
         .cdp-btn-primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg,rgba(255,255,255,0.12) 0%,transparent 60%); pointer-events: none; border-radius: inherit; }
         .cdp-btn-primary { position: relative; overflow: hidden; }
-        .cdp-btn-primary:hover { box-shadow: 0 6px 28px rgba(140,106,93,0.4); transform: translateY(-1px); }
+        .cdp-btn-primary:hover { box-shadow: 0 6px 28px rgba(138,96,73,0.4); transform: translateY(-1px); }
 
         .cdp-btn-outline {
           display: inline-flex; align-items: center; justify-content: center; gap: 8px;
           padding: 13px 24px; border-radius: 16px;
           background: rgba(255,247,242,0.8);
-          color: #3D2218; border: 1.5px solid rgba(140,106,93,0.18);
+          color: #3D2218; border: 1.5px solid rgba(138,96,73,0.18);
           font-family: 'Noto Naskh Arabic', serif;
           font-size: 0.9rem; font-weight: 700; cursor: pointer;
           transition: all 0.2s ease;
         }
-        .cdp-btn-outline:hover { background: rgba(140,106,93,0.06); border-color: rgba(140,106,93,0.32); }
+        .cdp-btn-outline:hover { background: rgba(138,96,73,0.06); border-color: rgba(138,96,73,0.32); }
 
         @media (max-width: 600px) {
           .cdp-root {
@@ -801,7 +801,7 @@ const ContentDetailPage: React.FC = () => {
                   </div>
                   <div className="cdp-session-meta-card">
                     <div className="cdp-session-meta-label">التكلفة</div>
-                    <div className="cdp-session-meta-val" style={{ color: "#8C6A5D" }}>{sessionPriceLabel}</div>
+                    <div className="cdp-session-meta-val" style={{ color: "#7e5646" }}>{sessionPriceLabel}</div>
                   </div>
                 </div>
 

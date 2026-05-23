@@ -231,14 +231,14 @@ const BookingPage: React.FC = () => {
         .bp-back {
           display: inline-flex; align-items: center; gap: 6px;
           padding: 8px 16px; border-radius: 100px;
-          border: 1.5px solid rgba(140,106,93,0.2);
+          border: 1.5px solid rgba(138,96,73,0.2);
           background: rgba(255,247,242,0.8); backdrop-filter: blur(10px);
-          color: #8C6A5D; font-size: 0.82rem; font-weight: 700;
+          color: #7e5646; font-size: 0.82rem; font-weight: 700;
           cursor: pointer; margin-bottom: 20px;
           transition: all 0.2s ease;
           font-family: 'Noto Naskh Arabic', serif;
         }
-        .bp-back:hover { background: rgba(140,106,93,0.08); border-color: rgba(140,106,93,0.4); transform: translateX(3px); }
+        .bp-back:hover { background: rgba(138,96,73,0.08); border-color: rgba(138,96,73,0.4); transform: translateX(3px); }
 
         /* ── Error ── */
         .bp-error {
@@ -251,9 +251,9 @@ const BookingPage: React.FC = () => {
         /* ── Main card ── */
         .bp-card {
           background: rgba(255,255,255,0.9);
-          border: 1px solid rgba(140,106,93,0.1);
+          border: 1px solid rgba(138,96,73,0.1);
           border-radius: 28px;
-          box-shadow: 0 4px 32px rgba(140,106,93,0.08), 0 1px 4px rgba(0,0,0,0.04);
+          box-shadow: 0 4px 32px rgba(138,96,73,0.08), 0 1px 4px rgba(0,0,0,0.04);
           backdrop-filter: blur(16px);
           overflow: hidden;
         }
@@ -262,15 +262,15 @@ const BookingPage: React.FC = () => {
         .bp-therapist-strip {
           display: flex; align-items: center; gap: 16px;
           padding: 24px 24px 20px;
-          border-bottom: 1px solid rgba(140,106,93,0.07);
+          border-bottom: 1px solid rgba(138,96,73,0.07);
           background: linear-gradient(135deg, rgba(255,247,242,0.8) 0%, rgba(255,255,255,0.5) 100%);
         }
 
         .bp-therapist-avatar {
           width: 64px; height: 64px; border-radius: 18px;
           object-fit: cover; flex-shrink: 0;
-          border: 2px solid rgba(140,106,93,0.15);
-          box-shadow: 0 4px 16px rgba(140,106,93,0.15);
+          border: 2px solid rgba(138,96,73,0.15);
+          box-shadow: 0 4px 16px rgba(138,96,73,0.15);
         }
 
         .bp-therapist-name {
@@ -279,7 +279,7 @@ const BookingPage: React.FC = () => {
         }
 
         .bp-therapist-specialty {
-          font-size: 0.8rem; font-weight: 600; color: #8C6A5D; margin-top: 4px;
+          font-size: 0.8rem; font-weight: 600; color: #7e5646; margin-top: 4px;
           display: flex; align-items: center; gap: 5px;
         }
 
@@ -290,8 +290,8 @@ const BookingPage: React.FC = () => {
         .bp-session-duration {
           font-size: 0.72rem; font-weight: 700;
           padding: 5px 12px; border-radius: 100px;
-          background: rgba(140,106,93,0.08); color: #8C6A5D;
-          border: 1px solid rgba(140,106,93,0.15);
+          background: rgba(138,96,73,0.08); color: #7e5646;
+          border: 1px solid rgba(138,96,73,0.15);
           white-space: nowrap;
         }
 
@@ -306,10 +306,10 @@ const BookingPage: React.FC = () => {
 
         .bp-step-pill {
           width: 26px; height: 26px; border-radius: 50%;
-          background: linear-gradient(135deg, #8C6A5D 0%, #D9B8AE 100%);
+          background: linear-gradient(135deg, #7e5646 0%, #B89088 100%);
           color: white; font-size: 0.72rem; font-weight: 700;
           display: flex; align-items: center; justify-content: center;
-          flex-shrink: 0; box-shadow: 0 2px 8px rgba(140,106,93,0.3);
+          flex-shrink: 0; box-shadow: 0 2px 8px rgba(138,96,73,0.3);
         }
 
         .bp-section-title {
@@ -340,17 +340,17 @@ const BookingPage: React.FC = () => {
 
         .bp-date-btn.available {
           background: rgba(255,247,242,0.7);
-          border-color: rgba(140,106,93,0.12);
+          border-color: rgba(138,96,73,0.12);
           color: #3D2218;
         }
         .bp-date-btn.available:hover {
-          border-color: rgba(140,106,93,0.35);
-          background: rgba(140,106,93,0.05);
+          border-color: rgba(138,96,73,0.35);
+          background: rgba(138,96,73,0.05);
         }
         .bp-date-btn.selected {
-          background: linear-gradient(135deg, #8C6A5D 0%, #D9B8AE 100%);
+          background: linear-gradient(135deg, #7e5646 0%, #B89088 100%);
           border-color: transparent; color: white;
-          box-shadow: 0 4px 16px rgba(140,106,93,0.35);
+          box-shadow: 0 4px 16px rgba(138,96,73,0.35);
         }
         .bp-date-btn.unavailable {
           background: rgba(0,0,0,0.03);
@@ -364,7 +364,7 @@ const BookingPage: React.FC = () => {
         .bp-date-month { font-size: 9px; font-weight: 600; opacity: 0.75; }
 
         /* ── Divider ── */
-        .bp-divider { height: 1px; background: rgba(140,106,93,0.07); margin: 0 24px; }
+        .bp-divider { height: 1px; background: rgba(138,96,73,0.07); margin: 0 24px; }
 
         /* ── Slots grid ── */
         .bp-slots-grid {
@@ -391,12 +391,12 @@ const BookingPage: React.FC = () => {
 
         .bp-slot-btn.available {
           background: rgba(255,247,242,0.7);
-          border-color: rgba(140,106,93,0.12);
+          border-color: rgba(138,96,73,0.12);
           color: #3D2218;
         }
         .bp-slot-btn.available:hover {
-          border-color: rgba(140,106,93,0.35);
-          background: rgba(140,106,93,0.05);
+          border-color: rgba(138,96,73,0.35);
+          background: rgba(138,96,73,0.05);
         }
         .bp-slot-btn.selected {
           background: #3D2218; border-color: #3D2218; color: white;
@@ -424,7 +424,7 @@ const BookingPage: React.FC = () => {
 
         .bp-slot-skel {
           height: 58px; border-radius: 16px;
-          background: linear-gradient(90deg, rgba(140,106,93,0.06) 25%, rgba(140,106,93,0.1) 50%, rgba(140,106,93,0.06) 75%);
+          background: linear-gradient(90deg, rgba(138,96,73,0.06) 25%, rgba(138,96,73,0.1) 50%, rgba(138,96,73,0.06) 75%);
           background-size: 200% 100%;
           animation: bp-shimmer 1.4s infinite;
         }
@@ -434,8 +434,8 @@ const BookingPage: React.FC = () => {
         .bp-summary {
           margin: 0 24px; padding: 14px 18px;
           border-radius: 16px;
-          background: rgba(140,106,93,0.06);
-          border: 1px solid rgba(140,106,93,0.12);
+          background: rgba(138,96,73,0.06);
+          border: 1px solid rgba(138,96,73,0.12);
           display: flex; align-items: center; gap: 12px;
           margin-bottom: 16px;
         }
@@ -444,18 +444,18 @@ const BookingPage: React.FC = () => {
 
         .bp-summary-text { flex: 1; }
         .bp-summary-date { font-size: 0.8rem; font-weight: 700; color: #3D2218; }
-        .bp-summary-time { font-size: 0.72rem; color: #8C6A5D; font-weight: 600; margin-top: 2px; }
+        .bp-summary-time { font-size: 0.72rem; color: #7e5646; font-weight: 600; margin-top: 2px; }
 
         /* ── Confirm button ── */
         .bp-confirm-wrap { padding: 0 24px 24px; }
 
         .bp-confirm-btn {
           width: 100%; padding: 17px;
-          background: linear-gradient(135deg, #8C6A5D 0%, #D9B8AE 100%);
+          background: linear-gradient(135deg, #7e5646 0%, #B89088 100%);
           color: white; border: none; border-radius: 18px;
           font-family: 'Noto Naskh Arabic', serif;
           font-size: 1rem; font-weight: 700; cursor: pointer;
-          box-shadow: 0 6px 24px rgba(140,106,93,0.32);
+          box-shadow: 0 6px 24px rgba(138,96,73,0.32);
           transition: all 0.22s ease;
           display: flex; align-items: center; justify-content: center; gap: 8px;
           position: relative; overflow: hidden;
@@ -475,13 +475,13 @@ const BookingPage: React.FC = () => {
         .bp-confirm-btn:active:not(:disabled) { transform: scale(0.98); }
 
         .bp-confirm-btn:disabled {
-          background: linear-gradient(135deg, #D9B8AE 0%, #c8a89e 100%);
+          background: linear-gradient(135deg, #B89088 0%, #c8a89e 100%);
           box-shadow: none; cursor: not-allowed; transform: none;
         }
 
         .bp-confirm-hint {
           text-align: center; font-size: 9px;
-          letter-spacing: 0.1em; color: #D9B8AE; margin-top: 10px;
+          letter-spacing: 0.1em; color: #B89088; margin-top: 10px;
           text-transform: uppercase; font-weight: 700;
         }
 
@@ -534,7 +534,7 @@ const BookingPage: React.FC = () => {
         .bp-dot-row { display: flex; gap: 6px; justify-content: center; }
         .bp-dot {
           width: 8px; height: 8px; border-radius: 50%;
-          background: linear-gradient(135deg, #8C6A5D, #D9B8AE);
+          background: linear-gradient(135deg, #7e5646, #B89088);
         }
       `}</style>
 

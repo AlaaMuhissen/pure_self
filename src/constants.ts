@@ -3,7 +3,7 @@ import { type ColorPalette,type PatientRecord } from "./types";
 
 
 export const UI_STRINGS = {
-  appName: 'ذاتي',
+  appName: 'أنا',
   tagline: 'مساحة آمنة لاكتشاف ذاتكِ والنمو بهدوء',
   startJourney: 'ابدئي رحلتكِ الآن',
   browseContent: 'تصفحي المكتبة',
@@ -99,7 +99,7 @@ export const MOCK_PATIENTS: PatientRecord[] = [
 //     id: 't1',
 //     name: 'د. حصة العتيبي',
 //     specialty: 'مختصة في العلاج السلوكي والمعرفي',
-//     bio: 'خبيرة في مساعدة النساء على تجاوز صدمات الماضي وبناء تقدير ذاتي قوي.',
+//     bio: 'خبيرة في مساعدة النساء على تجاوز صدمات الماضي وبناء تقدير أنا قوي.',
 //     rating: 4.9,
 //     image_url: 'https://i.pravatar.cc/150?u=hessa',
 //     sessionPrice: 350

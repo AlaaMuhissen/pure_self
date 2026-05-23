@@ -169,7 +169,7 @@ const PatientReportsPage: React.FC = () => {
           font-weight: 700;
           letter-spacing: 0.28em;
           text-transform: uppercase;
-          color: #8C6A5D;
+          color: #7e5646;
           opacity: 0.7;
           margin-bottom: 6px;
         }
@@ -178,13 +178,13 @@ const PatientReportsPage: React.FC = () => {
           font-family: 'Amiri', serif;
           font-size: clamp(1.7rem, 6vw, 2.6rem);
           font-weight: 700;
-          color: #2d1f1a;
+          color: #664f40;
           line-height: 1.1;
         }
 
         .pr-subtitle {
           font-size: 0.875rem;
-          color: #D9B8AE;
+          color: #B89088;
           margin-top: 6px;
           line-height: 1.6;
         }
@@ -203,12 +203,12 @@ const PatientReportsPage: React.FC = () => {
 
           background: rgba(255,255,255,0.8);
 
-          border: 1px solid rgba(140,106,93,0.1);
+          border: 1px solid rgba(138,96,73,0.1);
 
           font-size: 0.78rem;
           font-weight: 700;
 
-          color: #8C6A5D;
+          color: #7e5646;
 
           display: flex;
           align-items: center;
@@ -218,7 +218,7 @@ const PatientReportsPage: React.FC = () => {
         .pr-stat-pill strong {
           font-family: 'Amiri', serif;
           font-size: 1rem;
-          color: #8C6A5D;
+          color: #7e5646;
         }
 
         /* ── Error ── */
@@ -245,7 +245,7 @@ const PatientReportsPage: React.FC = () => {
         .pr-link-banner {
           background: rgba(255,255,255,0.88);
 
-          border: 1px solid rgba(140,106,93,0.1);
+          border: 1px solid rgba(138,96,73,0.1);
 
           border-radius: 18px;
           padding: 16px 20px;
@@ -257,7 +257,7 @@ const PatientReportsPage: React.FC = () => {
           gap: 10px;
 
           box-shadow:
-            0 2px 12px rgba(140,106,93,0.05);
+            0 2px 12px rgba(138,96,73,0.05);
         }
 
         @media (min-width: 520px) {
@@ -274,7 +274,7 @@ const PatientReportsPage: React.FC = () => {
           letter-spacing: 0.18em;
           text-transform: uppercase;
 
-          color: #D9B8AE;
+          color: #B89088;
 
           margin-bottom: 4px;
         }
@@ -282,7 +282,7 @@ const PatientReportsPage: React.FC = () => {
         .pr-link-url {
           font-size: 0.82rem;
           font-weight: 600;
-          color: #2d1f1a;
+          color: #664f40;
           word-break: break-all;
         }
 
@@ -297,8 +297,8 @@ const PatientReportsPage: React.FC = () => {
           background:
             linear-gradient(
               135deg,
-              #8C6A5D 0%,
-              #D9B8AE 100%
+              #7e5646 0%,
+              #B89088 100%
             );
 
           color: white;
@@ -313,14 +313,14 @@ const PatientReportsPage: React.FC = () => {
           flex-shrink: 0;
 
           box-shadow:
-            0 3px 12px rgba(140,106,93,0.25);
+            0 3px 12px rgba(138,96,73,0.25);
 
           transition: all 0.2s ease;
         }
 
         .pr-link-btn:hover {
           box-shadow:
-            0 5px 18px rgba(140,106,93,0.35);
+            0 5px 18px rgba(138,96,73,0.35);
 
           transform: translateY(-1px);
         }
@@ -329,20 +329,20 @@ const PatientReportsPage: React.FC = () => {
         .pr-card {
           background: rgba(255,255,255,0.92);
 
-          border: 1px solid rgba(140,106,93,0.08);
+          border: 1px solid rgba(138,96,73,0.08);
 
           border-radius: 24px;
           overflow: hidden;
 
           box-shadow:
-            0 2px 16px rgba(140,106,93,0.06);
+            0 2px 16px rgba(138,96,73,0.06);
         }
 
         /* ── Search bar ── */
         .pr-search-row {
           padding: 16px 20px;
 
-          border-bottom: 1px solid rgba(140,106,93,0.07);
+          border-bottom: 1px solid rgba(138,96,73,0.07);
 
           display: flex;
           align-items: center;
@@ -356,7 +356,7 @@ const PatientReportsPage: React.FC = () => {
           font-family: 'Amiri', serif;
           font-size: 1.05rem;
           font-weight: 700;
-          color: #2d1f1a;
+          color: #664f40;
           white-space: nowrap;
         }
 
@@ -372,13 +372,13 @@ const PatientReportsPage: React.FC = () => {
 
           border-radius: 14px;
 
-          border: 1.5px solid rgba(140,106,93,0.12);
+          border: 1.5px solid rgba(138,96,73,0.12);
 
           background: rgba(255,247,242,0.6);
 
           font-family: 'Noto Naskh Arabic', serif;
           font-size: 0.85rem;
-          color: #2d1f1a;
+          color: #664f40;
 
           outline: none;
           direction: rtl;
@@ -388,16 +388,16 @@ const PatientReportsPage: React.FC = () => {
         }
 
         .pr-search:focus {
-          border-color: rgba(140,106,93,0.4);
+          border-color: rgba(138,96,73,0.4);
 
           background: white;
 
           box-shadow:
-            0 0 0 3px rgba(140,106,93,0.07);
+            0 0 0 3px rgba(138,96,73,0.07);
         }
 
         .pr-search::placeholder {
-          color: #D9B8AE;
+          color: #B89088;
         }
 
         .pr-search-icon {
@@ -406,7 +406,7 @@ const PatientReportsPage: React.FC = () => {
           top: 50%;
           transform: translateY(-50%);
 
-          color: #8C6A5D;
+          color: #7e5646;
 
           opacity: 0.45;
           pointer-events: none;
@@ -425,7 +425,7 @@ const PatientReportsPage: React.FC = () => {
 
           padding: 16px 20px;
 
-          border-top: 1px solid rgba(140,106,93,0.06);
+          border-top: 1px solid rgba(138,96,73,0.06);
 
           cursor: pointer;
 
@@ -458,9 +458,9 @@ const PatientReportsPage: React.FC = () => {
           width: 76px;
           text-align: center;
 
-          background: rgba(140,106,93,0.07);
+          background: rgba(138,96,73,0.07);
 
-          border: 1px solid rgba(140,106,93,0.1);
+          border: 1px solid rgba(138,96,73,0.1);
 
           border-radius: 14px;
           padding: 8px 6px;
@@ -474,20 +474,20 @@ const PatientReportsPage: React.FC = () => {
           font-family: 'Amiri', serif;
           font-size: 1.3rem;
           font-weight: 700;
-          color: #8C6A5D;
+          color: #7e5646;
           line-height: 1;
         }
 
         .pr-date-month {
           font-size: 0.68rem;
           font-weight: 700;
-          color: #D9B8AE;
+          color: #B89088;
         }
 
         .pr-date-time {
           font-size: 0.62rem;
           font-weight: 600;
-          color: #D9B8AE;
+          color: #B89088;
           margin-top: 2px;
         }
 
@@ -514,13 +514,13 @@ const PatientReportsPage: React.FC = () => {
           object-fit: cover;
           flex-shrink: 0;
 
-          border: 1px solid rgba(140,106,93,0.12);
+          border: 1px solid rgba(138,96,73,0.12);
         }
 
         .pr-specialist-name {
           font-size: 0.88rem;
           font-weight: 700;
-          color: #2d1f1a;
+          color: #664f40;
 
           white-space: nowrap;
           overflow: hidden;
@@ -529,7 +529,7 @@ const PatientReportsPage: React.FC = () => {
 
         .pr-row-preview {
           font-size: 0.75rem;
-          color: #D9B8AE;
+          color: #B89088;
           line-height: 1.4;
 
           display: -webkit-box;
@@ -557,14 +557,14 @@ const PatientReportsPage: React.FC = () => {
         }
 
         .pr-rec-badge.has-rec {
-          background: rgba(140,106,93,0.1);
-          color: #8C6A5D;
-          border: 1px solid rgba(140,106,93,0.2);
+          background: rgba(138,96,73,0.1);
+          color: #7e5646;
+          border: 1px solid rgba(138,96,73,0.2);
         }
 
         .pr-rec-badge.no-rec {
           background: rgba(217,184,174,0.08);
-          color: #D9B8AE;
+          color: #B89088;
           border: 1px solid rgba(217,184,174,0.1);
         }
 
@@ -573,22 +573,22 @@ const PatientReportsPage: React.FC = () => {
           height: 28px;
           border-radius: 8px;
 
-          background: rgba(140,106,93,0.08);
+          background: rgba(138,96,73,0.08);
 
-          border: 1px solid rgba(140,106,93,0.12);
+          border: 1px solid rgba(138,96,73,0.12);
 
           display: flex;
           align-items: center;
           justify-content: center;
 
-          color: #8C6A5D;
+          color: #7e5646;
           font-size: 0.9rem;
 
           transition: background 0.2s ease;
         }
 
         .pr-row:hover .pr-open-arrow {
-          background: rgba(140,106,93,0.14);
+          background: rgba(138,96,73,0.14);
         }
 
         /* ── Skeletons ── */
@@ -598,9 +598,9 @@ const PatientReportsPage: React.FC = () => {
           background:
             linear-gradient(
               90deg,
-              rgba(140,106,93,0.06) 25%,
-              rgba(140,106,93,0.1) 50%,
-              rgba(140,106,93,0.06) 75%
+              rgba(138,96,73,0.06) 25%,
+              rgba(138,96,73,0.1) 50%,
+              rgba(138,96,73,0.06) 75%
             );
 
           background-size: 200% 100%;
@@ -635,13 +635,13 @@ const PatientReportsPage: React.FC = () => {
           font-family: 'Amiri', serif;
           font-size: 1.1rem;
           font-weight: 700;
-          color: #2d1f1a;
+          color: #664f40;
           opacity: 0.45;
         }
 
         .pr-empty-sub {
           font-size: 0.82rem;
-          color: #D9B8AE;
+          color: #B89088;
           opacity: 0.6;
         }
 
@@ -696,7 +696,7 @@ const PatientReportsPage: React.FC = () => {
         .pr-drawer-header {
           padding: 20px 24px 16px;
 
-          border-bottom: 1px solid rgba(140,106,93,0.08);
+          border-bottom: 1px solid rgba(138,96,73,0.08);
 
           display: flex;
           align-items: center;
@@ -717,14 +717,14 @@ const PatientReportsPage: React.FC = () => {
           font-weight: 700;
           letter-spacing: 0.2em;
           text-transform: uppercase;
-          color: #D9B8AE;
+          color: #B89088;
         }
 
         .pr-drawer-title {
           font-family: 'Amiri', serif;
           font-size: 1.2rem;
           font-weight: 700;
-          color: #2d1f1a;
+          color: #664f40;
           margin-top: 2px;
         }
 
@@ -733,16 +733,16 @@ const PatientReportsPage: React.FC = () => {
           height: 36px;
           border-radius: 12px;
 
-          background: rgba(140,106,93,0.07);
+          background: rgba(138,96,73,0.07);
 
-          border: 1px solid rgba(140,106,93,0.12);
+          border: 1px solid rgba(138,96,73,0.12);
 
           display: flex;
           align-items: center;
           justify-content: center;
 
           font-size: 0.9rem;
-          color: #8C6A5D;
+          color: #7e5646;
 
           cursor: pointer;
 
@@ -752,7 +752,7 @@ const PatientReportsPage: React.FC = () => {
         }
 
         .pr-drawer-close:hover {
-          background: rgba(140,106,93,0.14);
+          background: rgba(138,96,73,0.14);
         }
 
         .pr-drawer-body {
@@ -768,7 +768,7 @@ const PatientReportsPage: React.FC = () => {
           height: 4px;
           border-radius: 100px;
 
-          background: rgba(140,106,93,0.2);
+          background: rgba(138,96,73,0.2);
 
           margin: 10px auto 0;
 
@@ -792,10 +792,10 @@ const PatientReportsPage: React.FC = () => {
 
           background: rgba(255,255,255,0.9);
 
-          border: 1px solid rgba(140,106,93,0.1);
+          border: 1px solid rgba(138,96,73,0.1);
 
           box-shadow:
-            0 2px 10px rgba(140,106,93,0.05);
+            0 2px 10px rgba(138,96,73,0.05);
         }
 
         .pr-drawer-avatar {
@@ -806,23 +806,23 @@ const PatientReportsPage: React.FC = () => {
           object-fit: cover;
           flex-shrink: 0;
 
-          border: 1.5px solid rgba(140,106,93,0.15);
+          border: 1.5px solid rgba(138,96,73,0.15);
 
           box-shadow:
-            0 2px 10px rgba(140,106,93,0.12);
+            0 2px 10px rgba(138,96,73,0.12);
         }
 
         .pr-drawer-spec-name {
           font-family: 'Amiri', serif;
           font-size: 1.05rem;
           font-weight: 700;
-          color: #2d1f1a;
+          color: #664f40;
         }
 
         .pr-drawer-spec-label {
           font-size: 0.72rem;
           font-weight: 700;
-          color: #8C6A5D;
+          color: #7e5646;
           letter-spacing: 0.06em;
           margin-top: 2px;
         }
@@ -830,7 +830,7 @@ const PatientReportsPage: React.FC = () => {
         .pr-drawer-rec {
           background: rgba(255,255,255,0.88);
 
-          border: 1px solid rgba(140,106,93,0.09);
+          border: 1px solid rgba(138,96,73,0.09);
 
           border-radius: 18px;
           padding: 18px 20px;
@@ -848,7 +848,7 @@ const PatientReportsPage: React.FC = () => {
           font-family: 'Amiri', serif;
           font-size: 1rem;
           font-weight: 700;
-          color: #2d1f1a;
+          color: #664f40;
         }
 
         .pr-drawer-rec-body {
@@ -860,7 +860,7 @@ const PatientReportsPage: React.FC = () => {
 
         .pr-drawer-meta {
           font-size: 0.7rem;
-          color: #D9B8AE;
+          color: #B89088;
           font-weight: 600;
           letter-spacing: 0.04em;
         }
@@ -1064,7 +1064,7 @@ const PatientReportsPage: React.FC = () => {
                     ))}
                   </div>
                 ) : !details ? (
-                  <div style={{ padding: "48px 24px", textAlign: "center", color: "#a07060", fontSize: "0.875rem" }}>
+                  <div style={{ padding: "48px 24px", textAlign: "center", color: "#9E7660", fontSize: "0.875rem" }}>
                     لا يوجد تفاصيل.
                   </div>
                 ) : (
