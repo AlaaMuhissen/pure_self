@@ -234,7 +234,7 @@ const AdminDashboard: React.FC = () => {
           flex-wrap: wrap;
         }
         .ad-header-text {}
-        .ad-eyebrow { font-size: 9px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: #B89088; }
+        .ad-eyebrow { font-size: 9px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #B89088; }
         .ad-title { font-family: 'Amiri', serif; font-size: clamp(1.4rem,5vw,2rem); font-weight: 700;  color: #664f40; line-height: 1.1;  }
         .ad-subtitle { font-size: 0.82rem; color: #7e5646; margin-top: 2px; }
 

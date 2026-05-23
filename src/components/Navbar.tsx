@@ -292,7 +292,7 @@ const Navbar: React.FC<NavbarProps> = ({
         .nbx-bottom {
           display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
           direction: rtl; backdrop-filter: blur(28px) saturate(1.8);
-          padding-bottom: max(12px, env(safe-area-inset-bottom));
+          padding-bottom: env(safe-area-inset-bottom);
           transition: background 0.35s ease;
         }
         @media (min-width: 768px) { .nbx-bottom { display: none; } }

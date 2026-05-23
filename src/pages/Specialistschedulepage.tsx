@@ -202,7 +202,7 @@ const SpecialistSchedulePage: React.FC = () => {
         .ss-eyebrow {
           font-size: 9px;
           font-weight: 700;
-          letter-spacing: 0.28em;
+          letter-spacing: 0.15em;
           text-transform: uppercase;
           color: #B89088;
         }

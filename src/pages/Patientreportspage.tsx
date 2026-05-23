@@ -167,7 +167,7 @@ const PatientReportsPage: React.FC = () => {
         .pr-eyebrow {
           font-size: 10px;
           font-weight: 700;
-          letter-spacing: 0.28em;
+          letter-spacing: 0.15em;
           text-transform: uppercase;
           color: #7e5646;
           opacity: 0.7;

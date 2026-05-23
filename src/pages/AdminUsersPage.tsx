@@ -193,7 +193,7 @@ const toggleContentAccess = async (userId: string, contentId: string) => {
 
         .au-root {
           direction: rtl; font-family: 'Noto Naskh Arabic', serif;
-          min-height: 100dvh; background: #FFF7F2;
+          min-height: 100dvh; background : #FFF7F2
           padding: clamp(18px,4vw,40px) clamp(14px,3vw,24px);
           padding-top: clamp(80px,12vw,96px);
           padding-bottom: max(env(safe-area-inset-bottom,0px), 100px);
@@ -228,7 +228,7 @@ const toggleContentAccess = async (userId: string, contentId: string) => {
           background-position: 0 0, 22px 18px;
         }
         .au-header-body { padding: 16px 22px 20px; display: flex; flex-direction: column; gap: 3px; }
-        .au-eyebrow { font-size: 9px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: #B89088; }
+        .au-eyebrow { font-size: 9px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #B89088; }
         .au-title { font-family: 'Amiri', serif; font-size: clamp(1.4rem,5vw,2rem); font-weight: 700; color: #664f40; line-height: 1.1; }
         .au-sub { font-size: 0.82rem; color: #7e5646; margin-top: 2px; }
 

@@ -194,6 +194,8 @@ const HomePage: React.FC = () => {
           font-family: 'Noto Naskh Arabic', serif;
           min-height: 100dvh;
           overflow-x: hidden;
+          background : var(--cream);
+          
         }
 
         /* ── Page wrapper ── */
@@ -217,7 +219,7 @@ const HomePage: React.FC = () => {
         .hp-hero-eyebrow {
           font-size: 10px;
           font-weight: 700;
-          letter-spacing: 0.28em;
+          letter-spacing: 0.15em;
           text-transform: uppercase;
           color: var (--text-soft);
           opacity: 0.7;

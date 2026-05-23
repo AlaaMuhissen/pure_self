@@ -286,7 +286,7 @@ const loadReports = useCallback(async (patientId: string) => {
         .sr-header-body { padding: 16px 22px 18px; display: flex; flex-direction: column; gap: 3px; }
  
         .sr-page-eyebrow {
-          font-size: 9px; font-weight: 700; letter-spacing: 0.28em;
+          font-size: 9px; font-weight: 700; letter-spacing: 0.15em;
           text-transform: uppercase;  color: #B89088;
         }
  
