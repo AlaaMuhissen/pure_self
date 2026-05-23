@@ -108,9 +108,9 @@ const LandingPage: React.FC = () => {
           background: rgba(138,96,73,0.08);
           border: 1px solid rgba(138,96,73,0.2);
           border-radius: 100px;
-          font-size: 11px;
+          font-size: clamp(10px, 3.2vw, 15px);
           font-weight: 700;
-          letter-spacing: 0.18em;
+          letter-spacing: 0.1em;
           color: var(--rose);
           text-transform: uppercase;
           backdrop-filter: blur(10px);
@@ -161,16 +161,18 @@ const LandingPage: React.FC = () => {
           color: white;
           border: none;
           border-radius: 100px;
-          font-size: clamp(1rem, 4vw, 1.15rem);
+          font-size: clamp(0.5rem, 4vw, 1.15rem);
           font-family: 'Amiri', 'Noto Naskh Arabic', serif;
           font-weight: 700;
+          
           cursor: pointer;
           box-shadow: 0 8px 30px rgba(138,96,73,0.35), 0 2px 8px rgba(138,96,73,0.2);
           transition: box-shadow 0.3s ease, transform 0.2s ease;
           position: relative;
           overflow: hidden;
         }
-
+        
+        
         .dhati-btn-primary::after {
           content: '';
           position: absolute;
@@ -191,7 +193,7 @@ const LandingPage: React.FC = () => {
           color: var(--rose);
           border: 1.5px solid rgba(138,96,73,0.25);
           border-radius: 100px;
-          font-size: clamp(1rem, 4vw, 1.15rem);
+          font-size: clamp(0.5rem, 4vw, 1.15rem);
           font-family: 'Amiri', 'Noto Naskh Arabic', serif;
           font-weight: 700;
           cursor: pointer;
@@ -394,8 +396,25 @@ const LandingPage: React.FC = () => {
           .dhati-features-grid {
             grid-template-columns: 1fr 1fr;
           }
+          .dhati-btn-primary .dhati-btn-secondary {
+           padding: 1px 3px;
+            }
+           
         }
 
+
+         @media (max-width: 600px) {
+          .dhati-btn-primary {
+           padding: 10px 20px;
+            }
+           .dhati-btn-secondary {
+           padding: 10px 20px;
+            }
+          .dhati-badge {
+          
+          }
+           
+        }
         @media (min-width: 900px) {
           .dhati-features-grid {
             grid-template-columns: repeat(3, 1fr);
