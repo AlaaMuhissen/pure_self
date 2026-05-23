@@ -96,7 +96,7 @@ const LandingPage: React.FC = () => {
           background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
           pointer-events: none;
           z-index: 999;
-          // opacity: 0.4;
+          opacity: 0.4;
         }
 
         /* Badge */
@@ -531,7 +531,7 @@ const LandingPage: React.FC = () => {
               flexDirection: "column",
               alignItems: "center",
               justifyContent: "center",
-              padding: "clamp(80px, 15vw, 120px) clamp(20px, 6vw, 48px) 60px",
+              padding: "clamp(10px, 15vw, 120px) clamp(20px, 6vw, 48px) 60px",
               textAlign: "center",
               zIndex: 10,
             }}

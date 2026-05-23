@@ -84,9 +84,9 @@ const ProfilePage: React.FC = () => {
           font-family: 'Noto Naskh Arabic', serif;
           min-height: 100dvh;
           background: #FFF7F2;
-          padding: clamp(20px, 5vw, 44px) clamp(16px, 4vw, 24px);
+          padding: clamp(20px, 5vw, 90px) clamp(16px, 4vw, 24px);
           padding-bottom: max(env(safe-area-inset-bottom, 0px), 100px);
-          padding-top: 90px;
+         
           margin: 0 auto;
         }
 
