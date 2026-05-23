@@ -348,8 +348,8 @@ const EditProfilePage: React.FC = () => {
             radial-gradient(circle at 10% 35%, rgba(217,184,174,0.24), transparent 34%),
             #FFF7F2;
 
-          padding: clamp(18px, 5vw, 40px) clamp(14px, 4vw, 24px);
-          padding-top: 88px;
+          padding: clamp(18px, 8vw, 100px) clamp(14px, 4vw, 24px);
+          
           padding-bottom: max(env(safe-area-inset-bottom, 0px), 110px);
           margin: 0 auto;
         }

@@ -114,9 +114,9 @@ const SpecialistSessionsPage: React.FC = () => {
           direction: rtl;
           font-family: 'Noto Naskh Arabic', serif;
           min-height: 100dvh; background: #FFF7F2;
-          padding: clamp(18px,4vw,40px) clamp(14px,3vw,24px);
+          padding: clamp(18px,8vw,100px) clamp(14px,3vw,24px);
           padding-bottom: max(env(safe-area-inset-bottom,0px), 100px);
-          padding-top: 64px;
+        
         }
        @media (max-width: 860px) {
           .sr-root {

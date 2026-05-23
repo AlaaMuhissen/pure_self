@@ -193,8 +193,9 @@ const toggleContentAccess = async (userId: string, contentId: string) => {
 
         .au-root {
           direction: rtl; font-family: 'Noto Naskh Arabic', serif;
-          min-height: 100dvh; background : #FFF7F2
-          padding: clamp(18px,4vw,40px) clamp(14px,3vw,24px);
+          min-height: 100dvh; 
+          background : #FFF7F2;
+          padding: clamp(18px, 4vw, 40px) clamp(14px, 3vw, 24px);
           padding-top: clamp(80px,12vw,96px);
           padding-bottom: max(env(safe-area-inset-bottom,0px), 100px);
           margin: 0 auto;

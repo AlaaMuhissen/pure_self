@@ -203,9 +203,9 @@ const HomePage: React.FC = () => {
           max-width: 1280px;
           background : var(--cream);
           margin: 0 auto;
-          padding: clamp(10px, 5vw, 48px) clamp(16px, 4vw, 32px);
+          padding: clamp(10px, 8vw, 100px) clamp(16px, 4vw, 32px);
           padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)); /* space for mobile tab bar */
-          padding-top: 64px; /* space for navbar */
+          
         }
 
         /* ── Hero header ── */

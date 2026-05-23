@@ -313,9 +313,9 @@ const openReportDetails = async (reportId: string) => {
           font-family: 'Noto Naskh Arabic', serif;
           min-height: 100dvh;
           background: var(--rose-pale);
-          padding: clamp(18px,4vw,40px) clamp(14px,3vw,24px);
+          padding: clamp(18px,8vw,100px) clamp(14px,3vw,24px);
           padding-bottom: max(env(safe-area-inset-bottom,0px), 100px);
-          padding-top: 90px;
+         
         }
          @media (max-width: 860px) {
           .sd-root {
