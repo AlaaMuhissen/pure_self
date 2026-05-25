@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "@clerk/clerk-react";
 import { useSession } from "../hooks/useSession";
 import { UI_STRINGS } from "../constants";
+import type { TrustItem } from "../types";
 
 type SpecialistRow = {
   user_id: string;
@@ -42,13 +43,8 @@ const toNumber = (v: number | string | null | undefined) => {
   return Number.isFinite(n) ? n : 0;
 };
 
-const TRUST_ITEMS = [
-  { icon: "🔒", title: "خصوصية تامة",      desc: "تشفير كامل لكافة الاتصالات والبيانات." },
-  { icon: "👩‍⚕️", title: "خبيرات معتمدات",  desc: "نعمل فقط مع مختصات ذوات كفاءة عالية." },
-  { icon: "🤝", title: "دعم مستمر",         desc: "فريقنا متاح دائماً لمساعدتكِ في أي وقت." },
-];
-
 const PrivateSectionPage: React.FC = () => {
+  const API_BASE = (import.meta).env?.VITE_API_BASE_URL ?? "http://localhost:8080";
   const { appUser: user } = useSession();
   const navigate = useNavigate();
   const { getToken } = useAuth();
@@ -58,6 +54,29 @@ const PrivateSectionPage: React.FC = () => {
   const [err,     setErr]     = useState<string | null>(null);
 
   const onBook = (specialistUserId: string) => navigate(`/booking/${specialistUserId}`);
+  const [trustItems, setTrustItems] = useState<TrustItem[]>([]);
+  const [, setLoadingTrust] = useState(true);
+
+  useEffect(() => {
+    const fetchTrustItems = async () => {
+      try {
+        const res = await fetch(
+          `${API_BASE}/why-choose-us`
+        );
+
+        const data = await res.json();
+
+        setTrustItems(data.items || []);
+      } catch (err) {
+        console.error("Failed to fetch trust items", err);
+      } finally {
+        setLoadingTrust(false);
+      }
+    };
+
+    fetchTrustItems();
+  }, []);
+
 
   useEffect(() => {
     let mounted = true;
@@ -823,16 +842,16 @@ const PrivateSectionPage: React.FC = () => {
                       </div>
 
                       <div className="ps-profile-info">
-                        <div className="ps-name">{sp.name ?? "مختصة"}</div>
+                        <div className="ps-name">{sp.name ?? "مستشارة"}</div>
                         <div className="ps-specialty">
-                          {sp.tags?.slice(0, 2)?.join(" • ") || "جلسات استشارة خاصة"}
+                          {sp.tags?.slice(0, 3)?.join(" • ") || "جلسات استشارة خاصة"}
                         </div>
-                        <span className="ps-expert-badge">★ مختصة معتمدة</span>
+                        <span className="ps-expert-badge">★ مستشارة معتمدة</span>
                       </div>
                     </div>
 
                     {/* Bio */}
-                    <p className="ps-bio">{sp.bio ?? "وصف المختصة غير متوفر حالياً."}</p>
+                    <p className="ps-bio">{sp.bio ?? "وصف المستشارة غير متوفر حالياً."}</p>
 
                     {/* Tags */}
                     {sp.tags && sp.tags.length > 0 && (
@@ -882,7 +901,7 @@ const PrivateSectionPage: React.FC = () => {
         >
           <h3 className="ps-trust-title">لماذا تختارين "أنا" للاستشارة؟</h3>
           <div className="ps-trust-grid">
-            {TRUST_ITEMS.map((item, i) => (
+            {trustItems.map((item, i) => (
               <motion.div
                 key={i}
                 className="ps-trust-item"
@@ -893,7 +912,7 @@ const PrivateSectionPage: React.FC = () => {
               >
                 <div className="ps-trust-icon">{item.icon}</div>
                 <div className="ps-trust-item-title">{item.title}</div>
-                <p className="ps-trust-item-desc">{item.desc}</p>
+                <p className="ps-trust-item-desc">{item.description}</p>
               </motion.div>
             ))}
           </div>

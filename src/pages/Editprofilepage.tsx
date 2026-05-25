@@ -50,8 +50,9 @@ const EditProfilePage: React.FC = () => {
   const [name, setName] = useState(appUser?.name || clerkUser?.fullName || "");
   const [username, setUsername] = useState(clerkUser?.username || "");
   
+
   const [profileImage, setProfileImage] = useState(
-    appUser?.avatar_url || clerkUser?.imageUrl || ""
+    appUser?.profile_image || clerkUser?.imageUrl || ""
   );
   const [avatarFile, setAvatarFile] = useState<File | null>(null);
 
@@ -109,33 +110,39 @@ const EditProfilePage: React.FC = () => {
     reader.readAsDataURL(file);
   };
 
-  const saveProfileInfo = async () => {
-    setIsSavingProfile(true);
-    setError("");
+ const saveProfileInfo = async () => {
+  setIsSavingProfile(true);
+  setError("");
 
-    try {
-      let avatarUrlToSave = profileImage || null;
+  try {
+    let avatarUrlToSave = profileImage || null;
 
-      if (avatarFile && clerkUser) {
-        await clerkUser.setProfileImage({ file: avatarFile });
-        await clerkUser.reload();
-        avatarUrlToSave = clerkUser.imageUrl || avatarUrlToSave;
-      }
-
-      await updateMe(getToken, {
-        name,
-        username,
-        profile_image: avatarUrlToSave,
-      });
-  
-      await refreshUser();
-      showMessage("تم حفظ معلومات الحساب بنجاح");
-    } catch (err: unknown) {
-      showError(err);
-    } finally {
-      setIsSavingProfile(false);
+    if (avatarFile && clerkUser) {
+      await clerkUser.setProfileImage({ file: avatarFile });
+      await clerkUser.reload();
+      // Wait a tick for Clerk to settle, then grab the fresh URL
+      await new Promise((res) => setTimeout(res, 500));
+      await clerkUser.reload(); // reload again after the delay
+      avatarUrlToSave = clerkUser.imageUrl || avatarUrlToSave;
+      // Also update the local preview to the Clerk URL
+      setProfileImage(clerkUser.imageUrl || avatarUrlToSave || "");
+      setAvatarFile(null); // clear the file so we don't re-upload
     }
-  };
+
+    await updateMe(getToken, {
+      name,
+      username,
+      profile_image: avatarUrlToSave,
+    });
+
+    await refreshUser();
+    showMessage("تم حفظ معلومات الحساب بنجاح");
+  } catch (err: unknown) {
+    showError(err);
+  } finally {
+    setIsSavingProfile(false);
+  }
+};
 
 // const sendEmailVerification = async () => {
 //   if (!clerkUser) return;

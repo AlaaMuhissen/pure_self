@@ -48,7 +48,7 @@ export type AppUser = {
   role?: Role;
   subscription_active?: boolean;
   theme?: string | null;
-  avatar_url?: string | null;
+  profile_image?: string | null;
   created_at?: string;
 };
 
@@ -91,6 +91,14 @@ export interface Therapist {
   sessionPrice: number;
 }
 
+export interface TrustItem {
+  id: string;
+  icon: string;
+  title: string;
+  description: string;
+  sort_order: number;
+}
+
 export interface SessionReport {
   id: string;
   date: string;
@@ -107,6 +115,14 @@ export interface PatientRecord {
   notes: string;
   sessionLink: string;
   reports: SessionReport[];
+}
+
+export interface FeatureItem {
+  id: string;
+  icon: string;
+  title: string;
+  description: string;
+  sort_order: number;
 }
 
 export interface ContentItem {

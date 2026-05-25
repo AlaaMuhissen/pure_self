@@ -18,6 +18,10 @@ import EditProfilePage from "../../pages/Editprofilepage";
 import SpecialistReportsTabPage from "../../pages/Specialistreportstabpage";
 import SpecialistSchedulePage from "../../pages/Specialistschedulepage";
 import AdminUsersPage from "../../pages/AdminUsersPage";
+import ContentReviewsPage from "../../pages/Contentreviewspage";
+import AdminReviewsPage from "../../pages/Adminreviewspage";
+import SpecialistProfilePage from "../../pages/Specialistprofilepage";
+import AdminLandingPage from "../../pages/AdminLandingPage";
 
 export function AppRouter() {
   return (
@@ -28,9 +32,12 @@ export function AppRouter() {
         <Route path="/" element={<LandingPage />} />
         <Route path="/home" element={<HomePage />} />
         <Route path="/content/:id" element={<ContentDetailPage />} />
+        <Route path="/content/:id/reviews" element={<ContentReviewsPage />} />
         <Route path="/specialist" element={<SpecialistDashboard />} />
         <Route path="/admin" element={<AdminDashboard />} />
         <Route path="/admin/users" element={<AdminUsersPage />} />
+        <Route path="/admin/landing" element={<AdminLandingPage />} />
+        <Route path="/admin/reviews" element={<AdminReviewsPage />} />
         <Route path="/private-section" element={<PrivateSectionPage />} />
         <Route path="/my-reports" element={<PatientReportsPage />} />
         <Route path="/my-bookings" element={<MyBookingsPage />} />
@@ -41,6 +48,7 @@ export function AppRouter() {
         <Route path="/my-journey" element={<MyJourneyPage />} />
         <Route path="/edit-profile" element={<EditProfilePage />} />
         <Route path="/specialist/reports" element={<SpecialistReportsTabPage />} />
+        <Route path="/specialist/profile" element={<SpecialistProfilePage />} />
         <Route path="/specialist/schedule" element={<SpecialistSchedulePage />} />
         <Route path="/specialist-dashboard" element={<SpecialistDashboard />} />
         

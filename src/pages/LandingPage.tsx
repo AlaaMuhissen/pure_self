@@ -1,8 +1,11 @@
 import { motion, type Variants,  } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { UI_STRINGS } from "../constants";
+import type { FeatureItem } from "../types";
+import { useEffect, useState } from "react";
 
 const LandingPage: React.FC = () => {
+  const API_BASE = (import.meta).env?.VITE_API_BASE_URL ?? "http://localhost:8080";
   const navigate = useNavigate();
 
   const onStart = () => navigate("/auth");
@@ -39,26 +42,28 @@ const LandingPage: React.FC = () => {
     { top: "15%", left: "50%", size: 3,  delay: 9,   dur: 13 },
   ];
 
-  const features = [
-    {
-      icon: "🌿",
-      title: "هدوء نفسي",
-      desc: "محتوى مخصص لتهدئة العقل وتخفيف ضغوطات الحياة اليومية.",
-      accent: "#B89088",
-    },
-    {
-      icon: "👩‍🏫",
-      title: "خبيرات عربيات",
-      desc: "دعم من نخبة المختصات اللواتي يفهمن هويتنا وثقافتنا.",
-      accent: "#B89088",
-    },
-    {
-      icon: "🔒",
-      title: "خصوصية تامة",
-      desc: "مساحة آمنة تماماً للتعبير عن ذاتكِ بكل صدق وحرية.",
-      accent: "#7e5646",
-    },
-  ];
+  const [features, setFeatures] = useState<FeatureItem[]>([]);
+  const [, setLoadingFeatures] = useState(true);
+
+  useEffect(() => {
+    const fetchFeatures = async () => {
+      try {
+        const res = await fetch(
+          `${API_BASE}/landing/why`
+        );
+
+        const data = await res.json();
+
+        setFeatures(data.items || []);
+      } catch (err) {
+        console.error("Failed to fetch landing features", err);
+      } finally {
+        setLoadingFeatures(false);
+      }
+    };
+
+    fetchFeatures();
+  }, []);
 
   return (
     <>
@@ -904,13 +909,12 @@ const LandingPage: React.FC = () => {
                   transition={{ delay: i * 0.12, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
                   whileHover={{ y: -6 }}
                   className="dhati-feature-card"
-                  style={{ "--card-accent": feature.accent } as React.CSSProperties}
                 >
                   <div className="dhati-feature-icon">
                     <span role="img">{feature.icon}</span>
                   </div>
                   <div className="dhati-feature-title">{feature.title}</div>
-                  <p className="dhati-feature-desc">{feature.desc}</p>
+                  <p className="dhati-feature-desc">{feature.description}</p>
                 </motion.div>
               ))}
             </div>

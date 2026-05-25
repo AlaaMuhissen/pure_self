@@ -1,11 +1,11 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useClerk } from "@clerk/clerk-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { UI_STRINGS } from "../constants";
 import { useSession } from "../hooks/useSession";
 
-type Accent = "rose" | "teal";
+
 
 const ProfilePage: React.FC = () => {
   const navigate = useNavigate();
@@ -13,15 +13,21 @@ const ProfilePage: React.FC = () => {
   const [showCancelPopup, setShowCancelPopup] = useState(false);
   const { clerkUser, refreshUser, isAdmin, isSpecialist, appUser } = useSession();
 
+  useEffect(() => {
+    if (!clerkUser) {
+      navigate("/auth", { replace: true });
+    }
+  }, [clerkUser, navigate]);
+
   if (!clerkUser) {
-    navigate("/auth", { replace: true });
     return null;
   }
 
 
-  const accent: Accent = "rose"
 
   const handleEditProfile = () => navigate("/edit-profile");
+  const handleEditSpecialistProfile = () => navigate("/specialist/profile");
+  const handleEditLandingPageContent = () => navigate("/admin/landing")
   const handleLogout = async () => {
     await signOut();
     await refreshUser();
@@ -69,11 +75,10 @@ const ProfilePage: React.FC = () => {
 
     
     const quickLinks = [
-      { label: "تعديل الملف الشخصي", icon: "✏️", onClick: handleEditProfile },
-      // { label: "المحتوى المفضل",      icon: "❤️", onClick: () => {} },
-      // { label: "تاريخ المدفوعات",     icon: "💳", onClick: () => {} },
-      { label: "تواصل مع الدعم",      icon: "💬", onClick: handleContactSupport },
-    ];
+      { label: "تعديل الملف الشخصي", icon: "✏️", onClick: handleEditProfile  },
+      { label: "تعديل الملف المهني", icon: "🪞", condition: isSpecialist, onClick: handleEditSpecialistProfile},
+      { label: "تعديل الصفحة الرئيسية", icon: "🎨", condition: isAdmin, onClick: handleEditLandingPageContent },
+      { label: "تواصل مع الدعم", icon: "💬", onClick: handleContactSupport }]
   return (
     <>
       <style>{`
@@ -107,10 +112,11 @@ const ProfilePage: React.FC = () => {
         }
 
         /* ── Cover + avatar hero ── */
-        .pfp-cover {
+       .pfp-cover {
           position: relative;
           height: clamp(90px, 15vw, 120px);
-          overflow: hidden;
+          overflow: visible;
+          z-index: 2;
         }
 
         .pfp-cover-bg {
@@ -156,12 +162,16 @@ const ProfilePage: React.FC = () => {
           position: absolute;
           bottom: -36px;
           right: clamp(20px, 5vw, 32px);
+          z-index: 5;
+          
         }
-
+       
         .pfp-avatar {
           width: 76px;
           height: 76px;
-
+    
+          position: relative;
+          z-index: 6;
           border-radius: 22px;
 
           border: 3px solid white;
@@ -182,6 +192,7 @@ const ProfilePage: React.FC = () => {
           font-weight: 700;
 
           color: #7e5646;
+         
         }
 
         .pfp-avatar.teal {
@@ -209,6 +220,7 @@ const ProfilePage: React.FC = () => {
           font-weight: 700;
           color: #664f40;
           line-height: 1.1;
+          right: clamp(20px, 5vw, 32px);
         }
 
         .pfp-email {
@@ -646,12 +658,12 @@ const ProfilePage: React.FC = () => {
 
           {/* ── Cover + Avatar ── */}
           <div className="pfp-cover">
-            <div className={`pfp-cover-bg ${accent}`} />
+            <div className={`pfp-cover-bg `} />
             <div className="pfp-cover-dots" />
             <div className="pfp-avatar-wrap">
               <div className={`pfp-avatar`}>
-                {appUser?.avatar_url
-                  ? <img src={appUser.avatar_url} alt={appUser.name || "مستخدم"} />
+                {appUser?.profile_image
+                  ? <img src={appUser.profile_image} alt={appUser.name || "مستخدم"} />
                   : appUser?.name?.charAt(0) ?? "؟"}
               </div>
             </div>
@@ -847,7 +859,9 @@ const ProfilePage: React.FC = () => {
                 </div>
                 <div className="pfp-section-body" style={{ padding: "10px 10px" }}>
                   <div className="pfp-links-list">
-                    {quickLinks.map((link, i) => (
+                    {quickLinks
+                      .filter((link) => link.condition === undefined || link.condition)
+                      .map((link, i) => (
                       <React.Fragment key={i}>
                         <motion.button
                           className="pfp-link-row"

@@ -7,6 +7,8 @@ import { UI_STRINGS } from "../constants";
 import { useAuth } from "@clerk/clerk-react";
 import { apiFetch } from "../lib/api";
 
+/* ─── Rating data per content item ─── */
+type RatingSummary = { avg_rating: number | null; review_count: number };
 
 const HomePage: React.FC = () => {
   const navigate = useNavigate();
@@ -14,7 +16,8 @@ const HomePage: React.FC = () => {
 
   const [activeFilter, setActiveFilter] = useState<ContentType | "ALL">("ALL");
   const [searchQuery, setSearchQuery] = useState("");
-
+  const [libraryLoading, setLibraryLoading] = useState(true);
+  const [ratingsLoading, setRatingsLoading] = useState(true);
   const filters: { label: string; value: ContentType | "ALL"; icon: string }[] = [
     { label: "الكل",              value: "ALL",     icon: "✦"  },
     { label: UI_STRINGS.sessions, value: "session", icon: "🧘‍♀️" },
@@ -37,55 +40,72 @@ const HomePage: React.FC = () => {
 
   const iconPath    = "M48 48L0 48L48 0L48 48Z";
   const safePath    = iconPath ?? "M0 0";
-//   const isSubscribed = !!appUser && (appUser.subscription_active || appUser.role === "admin");
-//   const isAdmin      = appUser?.role === "admin";
-//   const isSpecialist = appUser?.role === "specialist";
   const hasGlobalAccess =
-  !!appUser && (appUser.subscription_active || appUser.role === "admin" || appUser.role === "specialist");
+    !!appUser && (appUser.subscription_active || appUser.role === "admin" || appUser.role === "specialist");
   const isSessionFilter = activeFilter === "session";
   const [contentAccess, setContentAccess] = useState<Record<string, boolean>>({});
+
+  /* ─── Ratings map: contentId → { avg_rating, review_count } ─── */
+  const [ratingsMap, setRatingsMap] = useState<Record<string, RatingSummary>>({});
 
   const typeLabel = (type: ContentType) =>
     filters.find((f) => f.value === type)?.label ?? type;
   const { getToken } = useAuth();
 
+  /* fetch access per item */
+  useEffect(() => {
+    let cancelled = false;
+    async function loadAccess() {
+      if (!appUser || library.length === 0) return;
+      const token = await getToken().catch(() => null);
+      if (!token) return;
+      const entries = await Promise.all(
+        library.map(async (item) => {
+          try {
+            const res = await apiFetch<{ access?: boolean }>(`/content/${item.id}`, {
+              headers: { Authorization: `Bearer ${token}` },
+            });
+            return [item.id, res.access === true] as const;
+          } catch {
+            return [item.id, false] as const;
+          }
+        })
+      );
+      if (!cancelled) setContentAccess(Object.fromEntries(entries));
+    }
+    loadAccess();
+    return () => { cancelled = true; };
+  }, [appUser, library, getToken]);
 
-      useEffect(() => {
-      let cancelled = false;
 
-      async function loadAccess() {
-        if (!appUser || library.length === 0) return;
+  useEffect(() => {
+    if (library.length > 0) setLibraryLoading(false);
+  }, [library]);
 
-        const token = await getToken().catch(() => null);
-        if (!token) return;
-
-        const entries = await Promise.all(
-          library.map(async (item) => {
-            try {
-              const res = await apiFetch<{ access?: boolean }>(`/content/${item.id}`, {
-                headers: {
-                  Authorization: `Bearer ${token}`,
-                },
-              });
-
-              return [item.id, res.access === true] as const;
-            } catch {
-              return [item.id, false] as const;
-            }
-          })
-        );
-
-        if (!cancelled) {
-          setContentAccess(Object.fromEntries(entries));
-        }
+  /* fetch ratings for all items in one sweep */
+  useEffect(() => {
+    if (library.length === 0) return;
+    let cancelled = false;
+    async function loadRatings() {
+      const entries = await Promise.all(
+        library.map(async (item) => {
+          try {
+            const res = await apiFetch<{ stats: RatingSummary }>(`/content/${item.id}/reviews`);
+            return [item.id, res?.stats ?? { avg_rating: null, review_count: 0 }] as const;
+          } catch {
+            return [item.id, { avg_rating: null, review_count: 0 }] as const;
+          }
+        })
+      );
+      if (!cancelled) {
+        setRatingsMap(Object.fromEntries(entries));
+        setRatingsLoading(false);
       }
+    }
+    loadRatings();
+    return () => { cancelled = true; };
+  }, [library]);
 
-      loadAccess();
-
-      return () => {
-        cancelled = true;
-      };
-    }, [appUser, library, getToken]);
   const renderTypeEffect = (type: ContentType) => {
     switch (type) {
       case "video":
@@ -174,6 +194,52 @@ const HomePage: React.FC = () => {
     }
   };
 
+  /* ─── Mini star display ─── */
+  // const MiniStars = ({ avg, count }: { avg: number; count: number }) => {
+  //   const full    = Math.floor(avg);
+  //   const partial = avg - full;           // 0–1 fraction for the partial star
+  //   return (
+  //     <div style={{
+  //       display: "flex", alignItems: "center", gap: 5,
+  //       background: "rgba(255,247,242,0.92)",
+  //       border: "1px solid rgba(245,158,11,0.25)",
+  //       borderRadius: 100,
+  //       padding: "4px 10px",
+  //       backdropFilter: "blur(8px)",
+  //       boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
+  //     }}>
+  //       {/* Stars row */}
+  //       <div style={{ display: "flex", gap: 1.5, alignItems: "center" }}>
+  //         {[1,2,3,4,5].map(n => {
+  //           let color: string;
+  //           if (n <= full) {
+  //             color = "#F59E0B";                               // full
+  //           } else if (n === full + 1 && partial >= 0.25) {
+  //             color = `rgba(245,158,11,${0.3 + partial * 0.7})`; // partial
+  //           } else {
+  //             color = "rgba(245,158,11,0.15)";                 // empty
+  //           }
+  //           return (
+  //             <span key={n} style={{ fontSize: "0.6rem", color, lineHeight: 1, userSelect: "none" }}>★</span>
+  //           );
+  //         })}
+  //       </div>
+  //       {/* Number */}
+  //       <span style={{
+  //         fontSize: "0.68rem", fontWeight: 800,
+  //         color: "#92400E", fontFamily: "'Amiri', serif",
+  //         lineHeight: 1,
+  //       }}>
+  //         {avg.toFixed(1)}
+  //       </span>
+  //       {/* Count */}
+  //       <span style={{ fontSize: "0.6rem", color: "#B89088", lineHeight: 1 }}>
+  //         ({count})
+  //       </span>
+  //     </div>
+  //   );
+  // };
+
   return (
     <>
       <style>{`
@@ -183,7 +249,7 @@ const HomePage: React.FC = () => {
           --rose-light: #D7B8A3;
           --rose-pale:  #FAF4EE;
           --rose-mid:   #EDD8D0;
-          --cream:       #FFF7F2; /* #FFF7F2 */
+          --cream:       #FFF7F2;
           --sand: #FAF4EE;
           --text-dark:  #664f40;
           --text-mid:   #7e5646;
@@ -195,24 +261,19 @@ const HomePage: React.FC = () => {
           min-height: 100dvh;
           overflow-x: hidden;
           background : var(--cream);
-          
         }
 
-        /* ── Page wrapper ── */
         .hp-page {
           max-width: 1280px;
           background : var(--cream);
           margin: 0 auto;
           padding: clamp(10px, 8vw, 100px) clamp(16px, 4vw, 32px);
-          padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)); /* space for mobile tab bar */
-          
+          padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
         }
 
-        /* ── Hero header ── */
         .hp-hero {
           display: flex;
           flex-direction: column;
-          // gap: 6px;
           margin-bottom: 28px;
         }
 
@@ -221,7 +282,7 @@ const HomePage: React.FC = () => {
           font-weight: 700;
           letter-spacing: 0.15em;
           text-transform: uppercase;
-          color: var (--text-soft);
+          color: var(--text-soft);
           opacity: 0.7;
         }
 
@@ -233,17 +294,14 @@ const HomePage: React.FC = () => {
           line-height: 0.5;
           letter-spacing: 0.01em;
         }
-
         .dark .hp-hero-title { color: #FFF7F2; }
 
         .hp-hero-sub {
           font-size: clamp(0.9rem, 3vw, 1.05rem);
           color: #B89088;
           line-height: 0.7;
-          // margin-top: 4px;
         }
 
-        /* ── Search bar ── */
         .hp-search-wrap {
           position: relative;
           margin-bottom: 24px;
@@ -253,7 +311,6 @@ const HomePage: React.FC = () => {
           width: 90%;
           padding: 16px 52px 16px 22px;
           font-size: 1rem;
-          // min-height: 52px;
           border-radius: 20px;
           border: 1.5px solid rgba(138,96,73,0.15);
           background: rgba(255,255,255,0.85);
@@ -265,18 +322,15 @@ const HomePage: React.FC = () => {
           transition: border-color 0.25s ease, box-shadow 0.25s ease;
           direction: rtl;
         }
-
         .dark .hp-search {
           background: rgba(30,18,14,0.7);
           color: #FFF7F2;
           border-color: rgba(255,255,255,0.07);
         }
-
         .hp-search:focus {
           border-color: rgba(140,106,93,0.45);
           box-shadow: 0 0 0 4px rgba(138,96,73,0.08), 0 2px 16px rgba(138,96,73,0.08);
         }
-
         .hp-search::placeholder { color: #B89088; }
 
         .hp-search-icon {
@@ -284,19 +338,17 @@ const HomePage: React.FC = () => {
           right: 18px;
           top: 50%;
           transform: translateY(-50%);
-          color: var (--text-soft);
+          color: var(--text-soft);
           opacity: 0.45;
           pointer-events: none;
           transition: opacity 0.2s ease;
         }
-
         .hp-search-wrap:focus-within .hp-search-icon { opacity: 0.9; }
 
-        /* ── Filter chips ── */
         .hp-filters-scroll {
           display: flex;
           gap: 12px;
-          padding-inline: 4px; /* space from edges */
+          padding-inline: 4px;
           overflow-x: auto;
           padding-bottom: 4px;
           margin-bottom: 32px;
@@ -304,16 +356,14 @@ const HomePage: React.FC = () => {
           -ms-overflow-style: none;
           scroll-snap-type: x mandatory;
         }
-
         .hp-filters-scroll::-webkit-scrollbar { display: none; }
 
         .hp-chip {
           display: inline-flex;
           align-items: center;
           gap: 6px;
-          padding: 12px 18px;              /* taller */
-          font-size: 0.9rem;               /* slightly bigger */
-          min-height: 44px;                /* 👈 mobile touch target */
+          padding: 12px 18px;
+          min-height: 44px;
           border-radius: 999px;
           font-size: 0.82rem;
           font-weight: 700;
@@ -325,35 +375,29 @@ const HomePage: React.FC = () => {
           flex-shrink: 0;
           scroll-snap-align: start;
         }
-
         .hp-chip.inactive {
           background: rgba(255,255,255,0.7);
           border-color: rgba(138,96,73,0.12);
           color: #B89088;
         }
-
         .dark .hp-chip.inactive {
           background: rgba(255,255,255,0.05);
           border-color: rgba(255,255,255,0.07);
           color: #B89088;
         }
-
         .hp-chip.inactive:hover {
           background: rgba(138,96,73,0.07);
           border-color: rgba(138,96,73,0.25);
-          color: var (--text-soft);
+          color: var(--text-soft);
         }
-
         .hp-chip.active {
           background: linear-gradient(135deg, #7e5646 0%, #B89088 100%);
           border-color: transparent;
           color: white;
           box-shadow: 0 4px 16px rgba(138,96,73,0.3);
         }
-
         .hp-chip-icon { font-size: 0.9rem; line-height: 1; }
 
-        /* ── Results count bar ── */
         .hp-results-bar {
           display: flex;
           align-items: center;
@@ -361,7 +405,6 @@ const HomePage: React.FC = () => {
           margin-bottom: 20px;
           padding: 0 2px;
         }
-
         .hp-results-count {
           font-size: 0.8rem;
           font-weight: 600;
@@ -370,67 +413,52 @@ const HomePage: React.FC = () => {
           align-items: center;
           gap: 6px;
         }
-
         .hp-results-count strong {
           font-size: 1.05rem;
           font-weight: 800;
-          color: var (--text-soft);
+          color: var(--text-soft);
           font-family: 'Amiri', serif;
         }
+        .hp-skel {
+          border-radius: 10px;
+          background: linear-gradient(
+            90deg,
+            rgba(138,96,73,0.05) 25%,
+            rgba(138,96,73,0.10) 50%,
+            rgba(138,96,73,0.05) 75%
+          );
+          background-size: 200% 100%;
+          animation: hp-shim 1.4s infinite;
+        }
+        @keyframes hp-shim { to { background-position: -200% 0; } }
 
-        /* ── Grid ── */
+        .hp-card-skel {
+          background: rgba(255,255,255,0.92);
+          border: 1px solid rgba(138,96,73,0.08);
+          border-radius: 24px;
+          overflow: hidden;
+          box-shadow: 0 2px 12px rgba(138,96,73,0.05);
+        }
         .hp-grid {
           display: grid;
           grid-template-columns: 1fr;
           gap: 18px;
         }
+        @media (min-width: 520px)  { .hp-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; } }
+        @media (min-width: 900px)  { .hp-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+        @media (min-width: 1200px) { .hp-grid { grid-template-columns: repeat(4, 1fr); } }
 
-        @media (min-width: 520px) {
-          .hp-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
-        }
-
-        @media (min-width: 900px) {
-          .hp-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
-        }
-
-        @media (min-width: 1200px) {
-          .hp-grid { grid-template-columns: repeat(4, 1fr); }
-        }
         @media (max-width: 600px) {
-          .hp-chip {
-             padding: 9px 13px;
-             font-size: 0.7rem;
-  
-          }
-          .hp-filters-scroll{
-             margin-bottom: 18px;
-          }
-
-          .hp-results-count{
-            font-size: 0.7rem;
-          }
-          .hp-results-count strong{
-            font-size: 0.85rem;
-          }
-          .hp-search-wrap{
-            width: 85%;
-          }
-        }
-        @media (max-width: 600px) {
-          .hp-page {
-            padding: 10px 14px 120px;
-          }
-
-          .hp-hero-title {
-            font-size: 2.4rem;
-          }
-
-          .hp-hero-sub {
-            font-size: 0.95rem;
-          }
+          .hp-chip { padding: 9px 13px; font-size: 0.7rem; }
+          .hp-filters-scroll { margin-bottom: 18px; }
+          .hp-results-count { font-size: 0.7rem; }
+          .hp-results-count strong { font-size: 0.85rem; }
+          .hp-search-wrap { width: 85%; }
+          .hp-page { padding: 10px 14px 120px; }
+          .hp-hero-title { font-size: 2.4rem; }
+          .hp-hero-sub { font-size: 0.95rem; }
         }
 
-        /* ── Card ── */
         .hp-card {
           background: rgba(255,255,255,0.92);
           border: 1px solid rgba(138,96,73,0.08);
@@ -444,36 +472,30 @@ const HomePage: React.FC = () => {
           backdrop-filter: blur(8px);
           position: relative;
         }
-
         .dark .hp-card {
           background: rgba(35,20,15,0.85);
           border-color: rgba(255,255,255,0.05);
         }
-
         .hp-card:hover {
           box-shadow: 0 16px 48px rgba(140,106,93,0.13), 0 4px 16px rgba(0,0,0,0.07);
           border-color: rgba(138,96,73,0.2);
         }
 
-        /* ── Card image ── */
         .hp-card-img-wrap {
           position: relative;
           aspect-ratio: 16 / 8;
           overflow: hidden;
           background: rgba(138,96,73,0.08);
         }
-
         .hp-card-img {
           width: 100%;
           height: 100%;
           object-fit: cover;
           transition: transform 0.9s ease;
         }
-
         .hp-card:hover .hp-card-img { transform: scale(1.07); }
 
-        /* ── Type badge ── */
-        .hp-type-badge {
+.hp-type-badge {
           position: absolute;
           top: 12px;
           right: 12px;
@@ -486,26 +508,29 @@ const HomePage: React.FC = () => {
           letter-spacing: 0.06em;
           text-transform: uppercase;
           background: rgba(255,247,242,0.92);
-          color: var (--text-soft);
+          color: var(--text-soft);
           border: 1px solid rgba(138,96,73,0.2);
           backdrop-filter: blur(12px);
           box-shadow: 0 2px 8px rgba(0,0,0,0.08);
         }
-
         .dark .hp-type-badge {
           background: rgba(20,10,6,0.85);
           border-color: rgba(255,255,255,0.1);
         }
 
-        /* ── Card body ── */
         .hp-card-body {
           padding: 18px 18px 16px;
           display: flex;
           flex-direction: column;
-          // gap: 8px;
           flex: 1;
         }
 
+        .hp-card-top{
+          display:flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 15px;
+        }
         .hp-card-title {
           font-family: 'Amiri', serif;
           font-size: 1.1rem;
@@ -518,9 +543,29 @@ const HomePage: React.FC = () => {
           overflow: hidden;
           transition: color 0.2s ease;
         }
+       .hp-card-rate {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          background: rgba(250,244,238,0.9);
+          border: 1px solid rgba(215,184,163,0.6);
+          padding: 10px 14px;
+          border-radius: 999px;
+          flex-shrink: 0;
+          transition: all 0.3s ease;
+          // box-shadow: 0 2px 8px rgba(138,96,73,0.08);
+          // display: inline-flex;
+          // align-items: center;
+          // gap: 5px;
+          // margin: 6px 0 4px;
+          // background: linear-gradient(135deg, #8A6049 0%, #D7B8A3 100%);
+          // padding: 10px 20px;
+          // border-radius: 20px;
+          max-height: 25px;
+        }
 
         .dark .hp-card-title { color: #FFF7F2; }
-        .hp-card:hover .hp-card-title { color: var (--text-soft); }
+        .hp-card:hover .hp-card-title { color: var(--text-soft); }
 
         .hp-card-desc {
           font-size: 0.82rem;
@@ -532,10 +577,8 @@ const HomePage: React.FC = () => {
           overflow: hidden;
           flex: 1;
         }
+        .dark .hp-card-desc { color: var(--text-soft); }
 
-        .dark .hp-card-desc { color: var (--text-soft); }
-
-        /* ── Card footer ── */
         .hp-card-footer {
           display: flex;
           align-items: flex-end;
@@ -544,7 +587,6 @@ const HomePage: React.FC = () => {
           border-top: 1px solid rgba(138,96,73,0.07);
           margin-top: auto;
         }
-
         .dark .hp-card-footer { border-color: rgba(255,255,255,0.05); }
 
         .hp-price-label {
@@ -555,26 +597,18 @@ const HomePage: React.FC = () => {
           color: #B89088;
           margin-bottom: 3px;
         }
-
         .hp-price-value {
           font-size: 0.9rem;
           font-weight: 800;
-          color: var (--text-soft);
+          color: var(--text-soft);
           font-family: 'Amiri', serif;
           display: flex;
           align-items: center;
           gap: 5px;
         }
+        .hp-price-free    { color: #16a34a; }
+        .hp-price-session { color: var(--text-soft); }
 
-        .hp-price-free {
-          color: #16a34a;
-        }
-
-        .hp-price-session {
-          color: var (--text-soft);
-        }
-
-        /* ── Arrow CTA ── */
         .hp-card-arrow {
           width: 40px;
           height: 40px;
@@ -589,13 +623,11 @@ const HomePage: React.FC = () => {
           transition: background 0.2s ease, transform 0.2s ease;
           flex-shrink: 0;
         }
-
         .hp-card:hover .hp-card-arrow {
           background: rgba(138,96,73,0.14);
           transform: translateX(-3px);
         }
 
-        /* ── Empty state ── */
         .hp-empty {
           grid-column: 1 / -1;
           display: flex;
@@ -606,12 +638,7 @@ const HomePage: React.FC = () => {
           padding: 80px 24px;
           text-align: center;
         }
-
-        .hp-empty-icon {
-          font-size: 3.5rem;
-          opacity: 0.35;
-        }
-
+        .hp-empty-icon  { font-size: 3.5rem; opacity: 0.35; }
         .hp-empty-title {
           font-family: 'Amiri', serif;
           font-size: 1.4rem;
@@ -619,9 +646,7 @@ const HomePage: React.FC = () => {
           color: #3D2218;
           opacity: 0.5;
         }
-
         .dark .hp-empty-title { color: #FFF7F2; }
-
         .hp-empty-sub {
           font-size: 0.875rem;
           color: #B89088;
@@ -634,7 +659,7 @@ const HomePage: React.FC = () => {
       <div className="hp-root">
         <div className="hp-page">
 
-          {/* ── Hero Header ── */}
+          {/* ── Hero ── */}
           <motion.div
             className="hp-hero"
             initial={{ opacity: 0, y: 18 }}
@@ -703,26 +728,53 @@ const HomePage: React.FC = () => {
 
           {/* ── Cards grid ── */}
           <div className="hp-grid">
-            <AnimatePresence mode="popLayout">
-              {filteredLibrary.length === 0 ? (
-                <motion.div
-                  key="empty"
-                  className="hp-empty"
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0 }}
-                >
-                  <div className="hp-empty-icon">🔍</div>
-                  <div className="hp-empty-title">لا توجد نتائج</div>
-                  <p className="hp-empty-sub">جربي كلمة بحث مختلفة أو اختاري فئة أخرى</p>
-                </motion.div>
+            {libraryLoading ? (
+                /* ── Card skeletons ── */
+                Array.from({ length: 8 }).map((_, i) => (
+                  <div key={i} className="hp-card-skel" style={{ animationDelay: `${i * 0.06}s` }}>
+                    {/* Image area */}
+                    <div className="hp-skel" style={{ aspectRatio: "16/8", width: "100%" }} />
+                    {/* Body */}
+                    <div style={{ padding: "18px 18px 16px", display: "flex", flexDirection: "column", gap: 10 }}>
+                      <div className="hp-skel" style={{ width: "75%", height: 20 }} />
+                      <div className="hp-skel" style={{ width: "90%", height: 14, animationDelay: `${i * 0.06 + 0.1}s` }} />
+                      <div className="hp-skel" style={{ width: "55%", height: 14, animationDelay: `${i * 0.06 + 0.15}s` }} />
+                    </div>
+                    {/* Footer */}
+                    <div style={{ padding: "12px 18px 16px", borderTop: "1px solid rgba(138,96,73,0.07)", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                      <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                        <div className="hp-skel" style={{ width: 40, height: 9 }} />
+                        <div className="hp-skel" style={{ width: 70, height: 16 }} />
+                      </div>
+                      <div className="hp-skel" style={{ width: 40, height: 40, borderRadius: 12 }} />
+                    </div>
+                  </div>
+                ))
               ) : (
-                filteredLibrary.map((item, idx) => {
-                  const hasItemAccess =
-                    hasGlobalAccess ||
-                    contentAccess[item.id] === true ||
-                    item.is_free === true;
-                    return(
+              <AnimatePresence mode="popLayout">
+                {filteredLibrary.length === 0 ? (
+                  <motion.div
+                    key="empty"
+                    className="hp-empty"
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                  >
+                    <div className="hp-empty-icon">🔍</div>
+                    <div className="hp-empty-title">لا توجد نتائج</div>
+                    <p className="hp-empty-sub">جربي كلمة بحث مختلفة أو اختاري فئة أخرى</p>
+                  </motion.div>
+                ) : (
+                  filteredLibrary.map((item, idx) => {
+                    const hasItemAccess =
+                      hasGlobalAccess ||
+                      contentAccess[item.id] === true ||
+                      item.is_free === true;
+
+                    const rating = ratingsMap[item.id];
+                    const hasRating = rating && rating.avg_rating != null && rating.review_count > 0;
+
+                    return (
                       <motion.div
                         layout
                         key={item.id}
@@ -752,13 +804,46 @@ const HomePage: React.FC = () => {
                           <div className="hp-type-badge">
                             {typeLabel(item.type)}
                           </div>
+
                         </div>
 
                         {/* Body */}
                         <div className="hp-card-body">
+
+                          <div className="hp-card-top">
                           <h3 className="hp-card-title">{item.title}</h3>
-                          <p className="hp-card-desc">{item.description}</p>
-                        </div>
+                            {ratingsLoading ? (
+                              <div
+                                className="hp-skel"
+                                style={{ width: 110, height: 32, borderRadius: 20, margin: "6px 0 4px" }}
+                              />
+                            ) : hasRating ? (
+                              <div className="hp-card-rate">
+                                <div style={{ display: "flex", gap: 1.5 }}>
+                                  {[1,2,3,4,5].map(n => {
+                                    const avg = rating.avg_rating!;
+                                    const full = Math.floor(avg);
+                                    const partial = avg - full;
+                                    let color: string;
+                                    if (n <= full) color = "#F59E0B";
+                                    else if (n === full + 1 && partial >= 0.25) color = `rgba(245,158,11,${0.3 + partial * 0.7})`;
+                                    else color = "rgba(148, 148, 148, 0.18)";
+                                    return <span key={n} style={{ fontSize: "0.72rem", color, lineHeight: 1 }}>★</span>;
+                                  })}
+                                </div>
+                                <span style={{ fontSize: "0.78rem", fontWeight: 800, color: "#8A6049", fontFamily: "'Amiri', serif", lineHeight: 1 }}>
+                                  {rating.avg_rating!.toFixed(1)}
+                                </span>
+                                <span style={{ fontSize: "0.7rem", color: "#f59e0b", lineHeight: 1 }}>
+                                  ({rating.review_count})
+                                </span>
+                              </div>
+                            ) : null}
+                          </div>
+                            <p className="hp-card-desc">{item.description}</p>
+                          </div>
+                          {/* ── Rating: below title, above description ── */}
+                      
 
                         {/* Footer */}
                         <div className="hp-card-footer">
@@ -767,7 +852,7 @@ const HomePage: React.FC = () => {
                               {isSessionFilter ? "تكلفة الجلسة" : "السعر"}
                             </div>
                             <div className="hp-price-value">
-                             {(hasItemAccess && item.type !== "session") || item.is_free ? (
+                              {(hasItemAccess && item.type !== "session") || item.is_free ? (
                                 <span className="hp-price-free">متاح ✓</span>
                               ) : item.type === "session" ? (
                                 <span className="hp-price-session">احجزي الآن ←</span>
@@ -776,14 +861,14 @@ const HomePage: React.FC = () => {
                               )}
                             </div>
                           </div>
-
                           <div className="hp-card-arrow">←</div>
                         </div>
                       </motion.div>
-                    )
-                })
-              )}
-            </AnimatePresence>
+                    );
+                  })
+                )}
+              </AnimatePresence>
+            )}
           </div>
 
         </div>

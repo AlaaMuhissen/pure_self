@@ -129,6 +129,7 @@ const Navbar: React.FC<NavbarProps> = ({
     { id: 'home',                 label: 'المكتبة',       icon: '📚' },
     { id: 'my-bookings',          label: 'جلساتي',        icon: '🗓', condition: !!appUser?.subscription_active && !isSpecialist && !isAdmin },
     { id: 'admin',                label: 'الإدارة',       icon: '⚙️',  condition: isAdmin },
+    { id: 'admin/reviews',       label: "التقييمات", icon: '⭐', condition: isAdmin },
     { id: 'specialist-dashboard', label: 'الجلسات',       icon: '🗂',  condition: isSpecialist },
     { id: 'specialist/reports',   label: 'التقارير',      icon: '📋',  condition: isSpecialist },
     { id: 'specialist/schedule',  label: 'جدول المواعيد', icon: '📅',  condition: isSpecialist },
@@ -347,7 +348,10 @@ const Navbar: React.FC<NavbarProps> = ({
           transition: border 0.2s;
         }
 
-        .nbx-login-tab-icon { font-size: 1.2rem; opacity: 0.4; filter: grayscale(0.5); }
+        .nbx-login-tab-icon {   
+          font-size: 1.2rem;
+          opacity: 1;
+          filter: none; }
       `}</style>
 
       <div className="nbx">
@@ -496,8 +500,8 @@ const Navbar: React.FC<NavbarProps> = ({
                   <div className="nbx-profile-role" style={{ color: C.roleColor }}>{userRole}</div>
                 </div>
                 <div className="nbx-avatar" style={{ background: C.avatarGrad }}>
-                  {appUser?.avatar_url
-                    ? <img src={appUser.avatar_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  {appUser?.profile_image
+                    ? <img src={appUser.profile_image} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                     : userInitial}
                 </div>
               </button>
@@ -558,8 +562,8 @@ const Navbar: React.FC<NavbarProps> = ({
                           ...(active ? { border: `1.5px solid ${C.primary}`, boxShadow: `0 0 6px ${C.primaryBorder}` } : {}),
                         }}
                       >
-                        {appUser.avatar_url
-                          ? <img src={appUser.avatar_url} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt="" />
+                        {appUser.profile_image
+                          ? <img src={appUser.profile_image} style={{ width: '100%', height: '100%', objectFit: 'cover' }} alt="" />
                           : userInitial}
                       </div>
                     ) : (
@@ -575,11 +579,15 @@ const Navbar: React.FC<NavbarProps> = ({
             })}
 
             {!clerkUser && (
-              <button className="nbx-tab" onClick={() => navigate('auth')} aria-label="دخول">
+              <button
+                  className={`nbx-tab${isActive('auth') ? ' active' : ''}`}
+                  onClick={() => navigate('auth')}
+                  aria-label="دخول"
+                >
                 <div className="nbx-tab-icon-wrap">
                   <span className="nbx-login-tab-icon">🔐</span>
                 </div>
-                <span className="nbx-tab-label" style={{ color: C.tabLabelMuted, opacity: 0.6 }}>دخول</span>
+                <span className="nbx-tab-label" style={{ color: isActive('auth') ? C.tabLabel : C.tabLabelMuted }}>دخول</span>
               </button>
             )}
           </div>

@@ -21,7 +21,7 @@ export async function syncUserToSupabase(
     clerk_user_id: clerkUser.id,
     email,
     name: clerkUser.name ?? null,
-    avatar_url: clerkUser.imageUrl ?? null,
+    profile_image: clerkUser.imageUrl ?? null,
     role,
     subscription_active: role === "admin",
   };
