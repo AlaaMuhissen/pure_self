@@ -1,0 +1,367 @@
+/**
+ * detail.module.css — features/content/detail
+ *
+ * Styles specific to ContentDetailPage.
+ * Common styles (buttons, stars, review cards, forms)
+ * come from shared/content.module.css — don't duplicate them here.
+ */
+
+/* ─────────────────────────────────────────
+   Top bar
+───────────────────────────────────────── */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 12px;
+}
+
+.adminBadge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 5px 12px;
+  border-radius: 100px;
+  background: rgba(0, 0, 0, 0.05);
+  color: #3d2218;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* ─────────────────────────────────────────
+   Main card
+───────────────────────────────────────── */
+
+.card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(140, 106, 93, 0.09);
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 4px 32px rgba(140, 106, 93, 0.07), 0 1px 4px rgba(0, 0, 0, 0.04);
+  max-width: 1100px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+/* ─────────────────────────────────────────
+   Hero image area
+───────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: linear-gradient(135deg, #fff7f2 0%, #fff7f2 100%);
+}
+
+.heroImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.hero:hover .heroImg { transform: scale(1.03); }
+
+.heroPlaceholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 5rem;
+  opacity: 0.25;
+}
+
+/* Bottom-to-top shade for text legibility over the image */
+.heroShade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20, 8, 4, 0.72) 0%, rgba(0, 0, 0, 0.15) 50%, transparent 100%);
+}
+
+.heroContent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: clamp(20px, 4vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.heroBadges { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* Small pill badges on the hero */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  white-space: nowrap;
+}
+
+.badgeType  { background: rgba(255, 255, 255, 0.92); color: #3d2218; }
+.badgeFree  { background: rgba(16, 185, 129, 0.18); color: #ecfdf5; border-color: rgba(52, 211, 153, 0.3); }
+.badgePrice { background: rgba(255, 255, 255, 0.85); color: #3d2218; }
+
+.heroTitle {
+  font-family: 'Amiri', serif;
+  font-size: clamp(1.4rem, 5vw, 2.6rem);
+  font-weight: 700;
+  color: white;
+  line-height: 1.2;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.heroDesc {
+  font-size: clamp(0.82rem, 2.5vw, 1rem);
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.7;
+  max-width: 60ch;
+}
+
+/* ─────────────────────────────────────────
+   Lock overlay
+───────────────────────────────────────── */
+
+.lockOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 4vw, 32px);
+  background: rgba(20, 8, 4, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+.lockBox {
+  width: 100%;
+  max-width: 440px;
+  background: rgba(255, 247, 242, 0.97);
+  border: 1px solid rgba(140, 106, 93, 0.15);
+  border-radius: 24px;
+  padding: clamp(24px, 5vw, 40px);
+  text-align: center;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
+}
+
+.lockIcon {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: rgba(140, 106, 93, 0.08);
+  border: 1px solid rgba(140, 106, 93, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  margin: 0 auto 16px;
+}
+
+.lockTitle {
+  font-family: 'Amiri', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #3d2218;
+  margin-bottom: 8px;
+}
+
+.lockSub     { font-size: 0.875rem; color: #8c6a5d; line-height: 1.6; margin-bottom: 20px; }
+.lockActions { display: flex; flex-direction: column; gap: 10px; }
+
+/* ─────────────────────────────────────────
+   Card body
+───────────────────────────────────────── */
+
+.body {
+  padding: clamp(20px, 5vw, 36px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ─────────────────────────────────────────
+   Meta chips row
+───────────────────────────────────────── */
+
+.metaRow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+.metaChip {
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(255, 247, 242, 0.7);
+  border: 1px solid rgba(140, 106, 93, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.metaChipLabel {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d9b8ae;
+}
+
+.metaChipValue { font-size: 0.82rem; font-weight: 700; color: #3d2218; }
+
+/* ─────────────────────────────────────────
+   Content sections
+───────────────────────────────────────── */
+
+.section {
+  border-radius: 20px;
+  border: 1px solid rgba(140, 106, 93, 0.09);
+  overflow: hidden;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: rgba(255, 247, 242, 0.5);
+  border-bottom: 1px solid rgba(140, 106, 93, 0.07);
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sectionTitle {
+  font-family: 'Amiri', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #3d2218;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Access status pills */
+.statusPill  { padding: 4px 12px; border-radius: 100px; font-size: 0.7rem; font-weight: 700; }
+.pillFree    { background: rgba(16, 185, 129, 0.1);  color: #059669; border: 1px solid rgba(16, 185, 129, 0.2); }
+.pillLocked  { background: rgba(140, 106, 93, 0.08); color: #8c6a5d; border: 1px solid rgba(140, 106, 93, 0.15); }
+.pillOpen    { background: rgba(16, 185, 129, 0.1);  color: #059669; border: 1px solid rgba(16, 185, 129, 0.2); }
+
+.sectionBody { padding: 20px; }
+
+.prose { color: #3d2218; line-height: 1.9; font-size: 0.95rem; white-space: pre-wrap; }
+
+/* ─────────────────────────────────────────
+   Upgrade CTA (inside locked full-content section)
+───────────────────────────────────────── */
+
+.upgradeBox {
+  border-radius: 16px;
+  background: rgba(140, 106, 93, 0.04);
+  border: 1px dashed rgba(140, 106, 93, 0.2);
+  padding: 20px;
+  text-align: center;
+}
+
+.upgradeTitle   { font-family: 'Amiri', serif; font-size: 1.1rem; font-weight: 700; color: #3d2218; margin-bottom: 6px; }
+.upgradeSub     { font-size: 0.85rem; color: #8c6a5d; line-height: 1.6; margin-bottom: 16px; }
+.upgradeActions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+/* ─────────────────────────────────────────
+   Session layout
+───────────────────────────────────────── */
+
+.sessionGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 480px) {
+  .sessionGrid { grid-template-columns: 1fr 1fr; }
+}
+
+.sessionMetaCard {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: rgba(255, 247, 242, 0.6);
+  border: 1px solid rgba(140, 106, 93, 0.1);
+}
+
+.sessionMetaLabel {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #d9b8ae;
+  margin-bottom: 5px;
+}
+
+.sessionMetaValue { font-family: 'Amiri', serif; font-size: 1.1rem; font-weight: 700; color: #3d2218; }
+
+.sessionAbout {
+  border-radius: 16px;
+  background: rgba(255, 247, 242, 0.5);
+  border: 1px solid rgba(140, 106, 93, 0.08);
+  padding: 18px;
+}
+
+.sessionAboutTitle { font-family: 'Amiri', serif; font-weight: 700; color: #3d2218; margin-bottom: 8px; }
+
+/* Booking CTA card */
+.bookCta {
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(255, 247, 242, 0.9) 0%, rgba(255, 255, 255, 0.6) 100%);
+  border: 1px solid rgba(140, 106, 93, 0.12);
+  padding: clamp(24px, 5vw, 36px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 2px 16px rgba(140, 106, 93, 0.06);
+}
+
+.bookIcon  { width: 64px; height: 64px; border-radius: 18px; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.2); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; }
+.bookTitle { font-family: 'Amiri', serif; font-size: 1.3rem; font-weight: 700; color: #3d2218; }
+.bookSub   { font-size: 0.875rem; color: #8c6a5d; line-height: 1.6; max-width: 32ch; }
+
+/* ─────────────────────────────────────────
+   View all reviews button
+───────────────────────────────────────── */
+
+.viewAllBtn {
+  background: none;
+  border: 1.5px solid rgba(140, 106, 93, 0.2);
+  border-radius: 100px;
+  padding: 6px 16px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #8c6a5d;
+  font-family: 'Noto Naskh Arabic', serif;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.viewAllBtn:hover { background: rgba(140, 106, 93, 0.07); }
+
+/* ─────────────────────────────────────────
+   Responsive
+───────────────────────────────────────── */
+
+@media (max-width: 600px) {
+  .lockBox { display: none; }
+
+  /* Remove blur on mobile — performance and UX */
+  .lockOverlay {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

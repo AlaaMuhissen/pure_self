@@ -1,0 +1,273 @@
+/**
+ * patient-reports.module.css — features/user/patient-reports
+ *
+ * Styles specific to PatientReportsPage and ReportDrawer.
+ * Common styles (skeleton, alertError) come from
+ * features/user/shared/styles/user.module.css.
+ */
+
+/* ─────────────────────────────────────────
+   Root
+───────────────────────────────────────── */
+
+.root {
+  direction: rtl;
+  font-family: 'Noto Naskh Arabic', serif;
+  min-height: 100dvh;
+  background: #fff7f2;
+  padding: clamp(20px, 5vw, 44px) clamp(16px, 4vw, 28px);
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 100px);
+  margin: 0 auto;
+}
+
+@media (max-width: 480px) { .root { padding: 30px 14px 120px; } }
+
+/* ─────────────────────────────────────────
+   Page header
+───────────────────────────────────────── */
+
+.header   { margin-bottom: 28px; }
+.eyebrow  { font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #7e5646; opacity: 0.7; margin-bottom: 6px; }
+.title    { font-family: 'Amiri', serif; font-size: clamp(1.7rem, 6vw, 2.6rem); font-weight: 700; color: #664f40; line-height: 1.1; }
+.subtitle { font-size: 0.875rem; color: #b89088; margin-top: 6px; line-height: 1.6; }
+
+/* ─────────────────────────────────────────
+   Stats pills strip
+───────────────────────────────────────── */
+
+.statsStrip { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+
+.statPill {
+  padding: 8px 16px; border-radius: 100px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(138, 96, 73, 0.1);
+  font-size: 0.78rem; font-weight: 700; color: #7e5646;
+  display: flex; align-items: center; gap: 6px;
+}
+
+.statPill strong { font-family: 'Amiri', serif; font-size: 1rem; color: #7e5646; }
+
+/* ─────────────────────────────────────────
+   Main reports card (search + list)
+───────────────────────────────────────── */
+
+.card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(138, 96, 73, 0.08);
+  border-radius: 24px; overflow: hidden;
+  box-shadow: 0 2px 16px rgba(138, 96, 73, 0.06);
+}
+
+/* ─────────────────────────────────────────
+   Search bar inside card
+───────────────────────────────────────── */
+
+.searchRow {
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(138, 96, 73, 0.07);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px; flex-wrap: wrap;
+}
+
+.listTitle { font-family: 'Amiri', serif; font-size: 1.05rem; font-weight: 700; color: #664f40; white-space: nowrap; }
+
+.searchWrap { position: relative; flex: 1; min-width: 180px; }
+
+.searchInput {
+  width: 100%; padding: 11px 42px 11px 16px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(138, 96, 73, 0.12);
+  background: rgba(255, 247, 242, 0.6);
+  font-family: 'Noto Naskh Arabic', serif; font-size: 0.85rem; color: #664f40;
+  outline: none; direction: rtl; -webkit-appearance: none;
+  transition: all 0.22s ease;
+  box-sizing: border-box;
+}
+
+.searchInput:focus {
+  border-color: rgba(138, 96, 73, 0.4);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(138, 96, 73, 0.07);
+}
+
+.searchInput::placeholder { color: #b89088; }
+
+.searchIcon {
+  position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+  color: #7e5646; opacity: 0.45; pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.searchWrap:focus-within .searchIcon { opacity: 0.9; }
+
+/* ─────────────────────────────────────────
+   Report rows
+───────────────────────────────────────── */
+
+.row {
+  width: 100%; text-align: right;
+  padding: 16px 20px;
+  border-top: 1px solid rgba(138, 96, 73, 0.06);
+  cursor: pointer;
+  background: none; border-right: none; border-left: none; border-bottom: none;
+  font-family: 'Noto Naskh Arabic', serif;
+  display: flex; align-items: center; gap: 14px;
+  transition: background 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.row:first-child { border-top: none; }
+.row:hover       { background: rgba(140, 106, 93, 0.03); }
+
+/* Date block */
+.rowDate {
+  flex-shrink: 0; width: 76px; text-align: center;
+  background: rgba(138, 96, 73, 0.07);
+  border: 1px solid rgba(138, 96, 73, 0.1);
+  border-radius: 14px; padding: 8px 6px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+
+.dateDay   { font-family: 'Amiri', serif; font-size: 1.3rem; font-weight: 700; color: #7e5646; line-height: 1; }
+.dateMonth { font-size: 0.68rem; font-weight: 700; color: #b89088; }
+.dateTime  { font-size: 0.62rem; font-weight: 600; color: #b89088; margin-top: 2px; }
+
+/* Info column */
+.rowInfo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+
+.rowSpecialist { display: flex; align-items: center; gap: 8px; }
+
+.specialistAvatar {
+  width: 28px; height: 28px; border-radius: 8px;
+  object-fit: cover; flex-shrink: 0;
+  border: 1px solid rgba(138, 96, 73, 0.12);
+}
+
+.specialistName {
+  font-size: 0.88rem; font-weight: 700; color: #664f40;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.rowPreview {
+  font-size: 0.75rem; color: #b89088; line-height: 1.4;
+  display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* Right column */
+.rowRight { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+
+.recBadge { padding: 3px 10px; border-radius: 100px; font-size: 0.65rem; font-weight: 700; white-space: nowrap; }
+.recBadgeHas { background: rgba(138, 96, 73, 0.1); color: #7e5646; border: 1px solid rgba(138, 96, 73, 0.2); }
+.recBadgeNone { background: rgba(217, 184, 174, 0.08); color: #b89088; border: 1px solid rgba(217, 184, 174, 0.1); }
+
+.openArrow {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: rgba(138, 96, 73, 0.08); border: 1px solid rgba(138, 96, 73, 0.12);
+  display: flex; align-items: center; justify-content: center;
+  color: #7e5646; font-size: 0.9rem;
+  transition: background 0.2s ease;
+}
+.row:hover .openArrow { background: rgba(138, 96, 73, 0.14); }
+
+/* ─────────────────────────────────────────
+   Empty state
+───────────────────────────────────────── */
+
+.empty { padding: clamp(48px, 8vw, 64px) 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.emptyIcon  { font-size: 2.8rem; opacity: 0.28; }
+.emptyTitle { font-family: 'Amiri', serif; font-size: 1.1rem; font-weight: 700; color: #664f40; opacity: 0.45; }
+.emptySub   { font-size: 0.82rem; color: #b89088; opacity: 0.6; }
+
+/* ─────────────────────────────────────────
+   Drawer
+───────────────────────────────────────── */
+
+.backdrop {
+  position: fixed; inset: 0;
+  background: rgba(20, 8, 4, 0.5);
+  z-index: 50; backdrop-filter: blur(3px);
+}
+
+.drawer {
+  position: fixed; top: 0; left: 0; bottom: 0;
+  width: min(560px, 100vw);
+  background: #fff7f2;
+  z-index: 51; overflow-y: auto;
+  display: flex; flex-direction: column;
+  box-shadow: 4px 0 32px rgba(0, 0, 0, 0.15);
+}
+
+/* Mobile bottom sheet */
+@media (max-width: 600px) {
+  .drawer {
+    top: auto; left: 0; right: 0; bottom: 0;
+    width: 100%; height: 85dvh;
+    border-radius: 24px 24px 0 0;
+  }
+}
+
+/* Drag handle — mobile only */
+.dragHandle {
+  width: 40px; height: 4px; border-radius: 100px;
+  background: rgba(138, 96, 73, 0.2);
+  margin: 10px auto 0;
+  display: none;
+}
+
+@media (max-width: 600px) { .dragHandle { display: block; } }
+
+/* Sticky header */
+.drawerHeader {
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid rgba(138, 96, 73, 0.08);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  position: sticky; top: 0;
+  background: #fff7f2; z-index: 1;
+}
+
+.drawerEyebrow { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #b89088; }
+.drawerTitle   { font-family: 'Amiri', serif; font-size: 1.2rem; font-weight: 700; color: #664f40; margin-top: 2px; }
+
+.drawerClose {
+  width: 36px; height: 36px; border-radius: 12px;
+  background: rgba(138, 96, 73, 0.07); border: 1px solid rgba(138, 96, 73, 0.12);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; color: #7e5646; cursor: pointer;
+  transition: all 0.18s ease; flex-shrink: 0;
+}
+.drawerClose:hover { background: rgba(138, 96, 73, 0.14); }
+
+/* Loading skeletons inside drawer */
+.drawerLoadingWrap { display: flex; flex-direction: column; gap: 14px; padding: 20px 24px; }
+
+/* Body */
+.drawerBody { padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+
+.drawerSpecialist {
+  display: flex; align-items: center; gap: 14px;
+  padding: 16px 18px; border-radius: 18px;
+  background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(138, 96, 73, 0.1);
+  box-shadow: 0 2px 10px rgba(138, 96, 73, 0.05);
+}
+
+.drawerAvatar {
+  width: 52px; height: 52px; border-radius: 15px;
+  object-fit: cover; flex-shrink: 0;
+  border: 1.5px solid rgba(138, 96, 73, 0.15);
+  box-shadow: 0 2px 10px rgba(138, 96, 73, 0.12);
+}
+
+.drawerSpecName  { font-family: 'Amiri', serif; font-size: 1.05rem; font-weight: 700; color: #664f40; }
+.drawerSpecLabel { font-size: 0.72rem; font-weight: 700; color: #7e5646; letter-spacing: 0.06em; margin-top: 2px; }
+
+.drawerRec {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(138, 96, 73, 0.09);
+  border-radius: 18px; padding: 18px 20px;
+}
+
+.drawerRecHead  { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.drawerRecTitle { font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #664f40; }
+.drawerRecBody  { font-size: 0.9rem; color: #4a2e22; line-height: 1.85; white-space: pre-wrap; }
+
+.drawerMeta { font-size: 0.7rem; color: #b89088; font-weight: 600; letter-spacing: 0.04em; }

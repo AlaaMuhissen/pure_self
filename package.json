@@ -12,6 +12,7 @@
   "dependencies": {
     "@clerk/clerk-react": "^5.61.6",
     "@clerk/shared": "^4.8.6",
+    "@clerk/types": "^4.101.25",
     "@supabase/supabase-js": "^2.104.0",
     "framer-motion": "^12.38.0",
     "googleapis": "^171.4.0",

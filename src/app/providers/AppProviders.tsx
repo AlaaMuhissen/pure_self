@@ -1,11 +1,8 @@
-import type { ReactNode } from "react";
 import { ClerkProvider } from "@clerk/clerk-react";
 import { BrowserRouter } from "react-router-dom";
 import { SessionProvider } from "./SessionProvider";
+import type { AppProvidersProps } from "../../types";
 
-type AppProvidersProps = {
-  children: ReactNode;
-};
 
 const clerkPublishableKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 

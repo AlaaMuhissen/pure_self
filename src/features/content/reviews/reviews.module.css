@@ -1,0 +1,258 @@
+/**
+ * reviews.module.css — features/content/reviews
+ *
+ * Styles specific to ContentReviewsPage.
+ * Common styles (buttons, stars, review cards, forms)
+ * come from shared/content.module.css — don't duplicate them here.
+ */
+
+/* ─────────────────────────────────────────
+   Top bar
+───────────────────────────────────────── */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 100px;
+  border: 1.5px solid rgba(140, 106, 93, 0.22);
+  background: rgba(255, 247, 242, 0.9);
+  color: #8c6a5d;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Noto Naskh Arabic', serif;
+  transition: all 0.2s ease;
+}
+
+.backBtn:hover {
+  background: rgba(140, 106, 93, 0.08);
+  transform: translateX(3px);
+}
+
+.breadcrumb {
+  font-size: 0.8rem;
+  color: #b89088;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.breadcrumbLink {
+  color: #8c6a5d;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.breadcrumbLink:hover { text-decoration: underline; }
+
+/* ─────────────────────────────────────────
+   Two-column layout
+───────────────────────────────────────── */
+
+.layout {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 720px) {
+  .layout { grid-template-columns: 320px 1fr; align-items: start; }
+}
+
+/* ─────────────────────────────────────────
+   Left panel
+───────────────────────────────────────── */
+
+.panel { display: flex; flex-direction: column; gap: 16px; }
+
+/* Content mini card — thumbnail + title */
+.contentCard {
+  background: white;
+  border-radius: 20px;
+  border: 1px solid rgba(140, 106, 93, 0.1);
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(140, 106, 93, 0.06);
+  cursor: pointer;
+}
+
+.contentImg {
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  object-fit: cover;
+  display: block;
+}
+
+.contentImgPlaceholder {
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  background: rgba(140, 106, 93, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  opacity: 0.35;
+}
+
+.contentInfo { padding: 14px 16px; }
+
+.contentType {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #d9b8ae;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.contentTitle {
+  font-family: 'Amiri', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #3d2218;
+  line-height: 1.3;
+}
+
+/* ─────────────────────────────────────────
+   Stats card
+───────────────────────────────────────── */
+
+.statsCard {
+  background: white;
+  border-radius: 20px;
+  border: 1px solid rgba(140, 106, 93, 0.1);
+  padding: 20px;
+  box-shadow: 0 2px 16px rgba(140, 106, 93, 0.06);
+}
+
+.statsTop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.avgBig {
+  font-family: 'Amiri', serif;
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: #3d2218;
+  line-height: 1;
+}
+
+.avgLabel { font-size: 0.78rem; color: #b89088; margin-top: 4px; }
+.bars     { display: flex; flex-direction: column; gap: 5px; flex: 1; }
+
+/* ─────────────────────────────────────────
+   Form card (left panel)
+───────────────────────────────────────── */
+
+.formCard {
+  background: white;
+  border-radius: 20px;
+  border: 1px solid rgba(140, 106, 93, 0.1);
+  padding: 20px;
+  box-shadow: 0 2px 16px rgba(140, 106, 93, 0.06);
+}
+
+/* Current review display (when not in edit mode) */
+.myReview {
+  background: rgba(255, 247, 242, 0.7);
+  border: 1.5px solid rgba(140, 106, 93, 0.18);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.myReviewLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #d9b8ae;
+  margin-bottom: 8px;
+}
+
+.myReviewComment {
+  font-size: 0.875rem;
+  color: #3d2218;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  margin-top: 6px;
+}
+
+.myReviewActions { display: flex; gap: 6px; margin-top: 10px; }
+
+/* ─────────────────────────────────────────
+   Right panel — reviews list
+───────────────────────────────────────── */
+
+.listPanel { display: flex; flex-direction: column; gap: 14px; }
+
+.listHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.listTitle {
+  font-family: 'Amiri', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #3d2218;
+}
+
+/* Sort buttons */
+.sortRow { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.sortBtn {
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: 'Noto Naskh Arabic', serif;
+  transition: all 0.18s ease;
+  border: 1.5px solid rgba(140, 106, 93, 0.18);
+}
+
+.sortBtnActive {
+  background: linear-gradient(135deg, #8c6a5d, #d9b8ae);
+  color: white;
+  border-color: transparent;
+}
+
+.sortBtnInactive {
+  background: white;
+  color: #8c6a5d;
+}
+
+.sortBtnInactive:hover { background: rgba(140, 106, 93, 0.06); }
+
+/* Empty state */
+.empty {
+  text-align: center;
+  padding: 48px 20px;
+  background: white;
+  border-radius: 20px;
+  border: 1px dashed rgba(140, 106, 93, 0.18);
+  color: #b89088;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.emptyIcon { font-size: 2.5rem; margin-bottom: 8px; }

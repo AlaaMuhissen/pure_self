@@ -27,26 +27,24 @@ export const SessionProvider = ({ children }: { children: React.ReactNode }) => 
   const [contentLibrary, setContentLibrary] = useState<ContentItem[]>([]);
   const [isLoadingContent, setIsLoadingContent] = useState(false);
   const [contentError, setContentError] = useState<string | null>(null);
-  console.log("SessionProvider - Clerk user:", clerkUser);
 
 
   const refreshUser = useCallback(async () => {
-    console.log("Refreshing user session...");
+
     if (!isLoaded) return;
-    console.log("User loaded. Signed in:", isSignedIn);     
+   
     if (!isSignedIn) {
       setAppUser(null);
       setUserError(null);
       return;
     }
-    console.log("User is signed in, fetching app user data...");
+  
 
     setIsLoadingUser(true);
     setUserError(null);
 
     try {
       const token = await getToken();
-      console.log("Obtained token for user:", token);
       if (!token) {
         throw new Error("Missing Clerk token");
       }
@@ -56,7 +54,6 @@ export const SessionProvider = ({ children }: { children: React.ReactNode }) => 
           Authorization: `Bearer ${token}`,
         },
       });
-        console.log("Fetched user data:", res);
 
       if (!res.success || !res.data) {
         throw new Error(res.error || "Failed to fetch user");
@@ -67,7 +64,6 @@ export const SessionProvider = ({ children }: { children: React.ReactNode }) => 
         role: (res.data.role ?? "user").toLowerCase() as AppUser["role"],
         subscription_active: Boolean(res.data.subscription_active),
       };
-      console.log("Fetched user data:", normalizedUser);
 
       setAppUser(normalizedUser);
     } catch (error: unknown) {

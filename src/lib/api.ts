@@ -1,4 +1,5 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8080";
+import { API_BASE } from "../constants";
+
 
 export async function apiFetch<T>(
   path: string,
@@ -17,5 +18,22 @@ export async function apiFetch<T>(
     throw new Error(text || `Request failed: ${res.status}`);
   }
 
+  return res.json() as Promise<T>;
+}
+
+
+export async function apiFetchWithToken<T>(path: string, token: string, init?: RequestInit): Promise<T> {
+  const res = await fetch(`${API_BASE}${path}`, {
+    ...init,
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+      ...(init?.headers ?? {}),
+    },
+  });
+  if (!res.ok) {
+    const msg = await res.text().catch(() => "");
+    throw new Error(msg || `Request failed: ${res.status}`);
+  }
   return res.json() as Promise<T>;
 }

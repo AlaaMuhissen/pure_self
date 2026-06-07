@@ -1,0 +1,523 @@
+/**
+ * admin.module.css — shared/styles
+ *
+ * Single source of truth for every admin page's visual language.
+ * All three admin pages (Landing, Users, Reviews) import from here.
+ *
+ * Rule: if a style appears in more than one admin page → it lives here.
+ * If it's truly specific to one page → it stays in that page's own module.
+ *
+ * Sections:
+ *   1. Fonts
+ *   2. Root layout
+ *   3. Header card
+ *   4. Buttons
+ *   5. Error banner
+ *   6. Skeleton loader
+ *   7. Toast notification
+ *   8. Section card
+ *   9. Form inputs
+ *   10. Modal
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap');
+
+/* ─────────────────────────────────────────
+   1. Root layout
+───────────────────────────────────────── */
+
+.root {
+  direction: rtl;
+  font-family: 'Noto Naskh Arabic', serif;
+  min-height: 100dvh;
+  background: #fff7f2;
+  padding: clamp(18px, 4vw, 40px) clamp(14px, 3vw, 24px);
+  padding-top: clamp(80px, 12vw, 96px);
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 100px);
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+@media (max-width: 860px) {
+  .root { padding-top: 40px; }
+}
+
+@media (max-width: 600px) {
+  .root { padding: 20px 14px 80px; }
+}
+
+/* ─────────────────────────────────────────
+   2. Header card
+   Used by every admin page — same cover gradient,
+   same eyebrow / title / subtitle pattern.
+───────────────────────────────────────── */
+
+.headerCard {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(138, 96, 73, 0.11);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(138, 96, 73, 0.07);
+  margin-bottom: 22px;
+}
+
+.headerCover {
+  height: 54px;
+  background: linear-gradient(135deg, #7e5646 0%, #b89088 55%, #fff7f2 100%);
+  position: relative;
+}
+
+/* Decorative leaf pattern overlay on the cover */
+.headerCover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='16' viewBox='0 0 20 16'%3E%3Cpath d='M10 8 C8 4 2 0 1 3 C0 6 6 8 10 8 C14 8 20 6 19 3 C18 0 12 4 10 8Z' fill='white' opacity='0.9'/%3E%3Cpath d='M10 8 C8 11 2 16 1 13 C0 10 6 8 10 8 C14 8 20 10 19 13 C18 16 12 11 10 8Z' fill='white' opacity='0.6'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 20 16'%3E%3Cpath d='M10 8 C8 4 2 0 1 3 C0 6 6 8 10 8 C14 8 20 6 19 3 C18 0 12 4 10 8Z' fill='white' opacity='0.9'/%3E%3Cpath d='M10 8 C8 11 2 16 1 13 C0 10 6 8 10 8 C14 8 20 10 19 13 C18 16 12 11 10 8Z' fill='white' opacity='0.6'/%3E%3C/svg%3E");
+  background-size: 28px 28px, 44px 44px;
+}
+
+.headerBody {
+  padding: 16px 22px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* Small uppercase label above the page title */
+.eyebrow {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #b89088;
+}
+
+.pageTitle {
+  font-family: 'Amiri', serif;
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  font-weight: 700;
+  color: #664f40;
+  line-height: 1.1;
+}
+
+.pageSubtitle {
+  font-size: 0.82rem;
+  color: #7e5646;
+  margin-top: 2px;
+}
+
+/* ─────────────────────────────────────────
+   3. Buttons
+───────────────────────────────────────── */
+
+/* Primary gradient button — add, save, confirm actions */
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #7e5646, #b89088);
+  color: white;
+  border: none;
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(138, 96, 73, 0.22);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btnPrimary:hover:not(:disabled) {
+  box-shadow: 0 5px 18px rgba(138, 96, 73, 0.32);
+  transform: translateY(-1px);
+}
+
+.btnPrimary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Outline button — secondary / cancel actions */
+.btnOutline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 20px;
+  border-radius: 13px;
+  background: rgba(255, 247, 242, 0.8);
+  color: #7e5646;
+  border: 1.5px solid rgba(138, 96, 73, 0.15);
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btnOutline:hover {
+  background: rgba(138, 96, 73, 0.07);
+  border-color: rgba(138, 96, 73, 0.28);
+}
+
+/* Destructive button — delete confirm */
+.btnDanger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: #dc2626;
+  color: white;
+  border: none;
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.btnDanger:hover { background: #b91c1c; }
+.btnDanger:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Soft delete trigger — shown before confirmation */
+.btnDelete {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.07);
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.15);
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.btnDelete:hover { background: rgba(239, 68, 68, 0.13); }
+.btnDelete:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Edit button */
+.btnEdit {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: rgba(138, 96, 73, 0.07);
+  color: #7e5646;
+  border: 1px solid rgba(138, 96, 73, 0.15);
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.btnEdit:hover { background: rgba(138, 96, 73, 0.14); }
+.btnEdit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ─────────────────────────────────────────
+   4. Spinner
+───────────────────────────────────────── */
+
+/* White spinner — used inside primary/danger buttons */
+.spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+/* Colored spinner — used inside outline buttons */
+.spinnerDark {
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(138, 96, 73, 0.15);
+  border-top-color: #7e5646;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ─────────────────────────────────────────
+   5. Error banner
+───────────────────────────────────────── */
+
+.errorBanner {
+  padding: 11px 15px;
+  border-radius: 13px;
+  margin-bottom: 18px;
+  background: rgba(239, 68, 68, 0.06);
+  border: 1px solid rgba(239, 68, 68, 0.15);
+  color: #dc2626;
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* ─────────────────────────────────────────
+   6. Skeleton loader
+   Shimmer animation for loading states.
+   Apply to any placeholder element.
+───────────────────────────────────────── */
+
+.skeleton {
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    rgba(138, 96, 73, 0.05) 25%,
+    rgba(138, 96, 73, 0.10) 50%,
+    rgba(138, 96, 73, 0.05) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+/* ─────────────────────────────────────────
+   7. Toast notification
+   Fixed at screen bottom. Use .toastOk or
+   .toastError to set the color.
+───────────────────────────────────────── */
+
+.toast {
+  position: fixed;
+  bottom: max(env(safe-area-inset-bottom, 0px), 28px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 24px;
+  border-radius: 100px;
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  z-index: 9999;
+  white-space: nowrap;
+  direction: rtl;
+}
+
+.toastOk    { background: #3d2218; color: white; }
+.toastError { background: #dc2626; color: white; }
+
+/* ─────────────────────────────────────────
+   8. Section card
+   White card used to group a logical section
+   on the page (e.g. "Quote", "Why Cards").
+───────────────────────────────────────── */
+
+.sectionCard {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(138, 96, 73, 0.08);
+  border-radius: 20px;
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 12px rgba(138, 96, 73, 0.05);
+}
+
+@media (max-width: 600px) {
+  .sectionCard { padding: 16px; }
+}
+
+.sectionTitle {
+  font-family: 'Amiri', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #664f40;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sectionSubtitle {
+  font-size: 0.78rem;
+  color: #b89088;
+  margin-bottom: 18px;
+}
+
+/* ─────────────────────────────────────────
+   9. Form inputs
+───────────────────────────────────────── */
+
+.label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #b89088;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(138, 96, 73, 0.12);
+  background: rgba(255, 247, 242, 0.5);
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 0.88rem;
+  color: #3d2218;
+  direction: rtl;
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: rgba(140, 106, 93, 0.45);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(138, 96, 73, 0.07);
+}
+
+.input::placeholder,
+.textarea::placeholder { color: #c4a898; }
+
+.textarea {
+  resize: vertical;
+  min-height: 100px;
+  line-height: 1.8;
+}
+
+/* Character counter below a textarea */
+.charCount {
+  font-size: 0.68rem;
+  color: #c4a898;
+  text-align: left;
+  margin-top: 5px;
+}
+
+.charCount.warn { color: #f59e0b; }
+
+/* Hint text below a field */
+.hint {
+  font-size: 0.7rem;
+  color: #b89088;
+  margin-top: 3px;
+  padding-right: 4px;
+}
+
+/* ─────────────────────────────────────────
+   10. Modal
+───────────────────────────────────────── */
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(20, 8, 4, 0.5);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+@media (max-width: 640px) {
+  .modalBackdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+}
+
+.modal {
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(138, 96, 73, 0.12);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 20px 60px rgba(138, 96, 73, 0.18);
+  direction: rtl;
+}
+
+@media (max-width: 640px) {
+  .modal {
+    width: 100vw;
+    max-height: 92dvh;
+    border-radius: 22px 22px 0 0;
+  }
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.modalTitle {
+  font-family: 'Amiri', serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #664f40;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modalClose {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid rgba(138, 96, 73, 0.14);
+  background: rgba(255, 247, 242, 0.9);
+  color: #7e5646;
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s ease;
+}
+
+.modalClose:hover { background: rgba(138, 96, 73, 0.08); }
+
+/* ─────────────────────────────────────────
+   11. Unsaved changes warning bar
+───────────────────────────────────────── */
+
+.dirtyBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 11px;
+  background: rgba(245, 158, 11, 0.07);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  font-size: 0.75rem;
+  color: #92400e;
+  font-weight: 600;
+  margin-bottom: 14px;
+}

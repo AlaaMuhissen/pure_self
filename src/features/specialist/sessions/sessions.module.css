@@ -1,0 +1,235 @@
+/**
+ * sessions.module.css — features/specialist/sessions
+ *
+ * Styles specific to SpecialistSessionsPage.
+ * Common styles (header, error, skeleton, spinner, stats strip)
+ * come from shared/styles/specialist.module.css.
+ */
+
+/* ─────────────────────────────────────────
+   Filter chips row
+───────────────────────────────────────── */
+
+.filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 20px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.filters::-webkit-scrollbar { display: none; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 16px;
+  border-radius: 100px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-family: 'Noto Naskh Arabic', serif;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: all 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chipInactive {
+  background: rgba(255, 255, 255, 0.7);
+  color: #b89088;
+  border-color: rgba(138, 96, 73, 0.12);
+}
+
+.chipInactive:hover {
+  background: rgba(255, 247, 242, 0.9);
+  border-color: rgba(138, 96, 73, 0.3);
+  color: #7e5646;
+}
+
+.chipActive {
+  background: linear-gradient(135deg, #7e5646 0%, #7e5646 100%);
+  color: white;
+  box-shadow: 0 3px 12px rgba(138, 96, 73, 0.28);
+}
+
+/* ─────────────────────────────────────────
+   Sessions list
+───────────────────────────────────────── */
+
+.list { display: flex; flex-direction: column; gap: 12px; }
+
+/* ─────────────────────────────────────────
+   Session card
+───────────────────────────────────────── */
+
+.card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(138, 96, 73, 0.08);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(138, 96, 73, 0.05);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 8px 28px rgba(138, 96, 73, 0.1);
+  border-color: rgba(138, 96, 73, 0.15);
+}
+
+/* Card top: avatar + info + status */
+.cardTop {
+  padding: 16px 18px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.patientAvatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(138, 96, 73, 0.12);
+  box-shadow: 0 2px 10px rgba(138, 96, 73, 0.1);
+}
+
+.infoTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+
+.patientName {
+  font-family: 'Amiri', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #664f40;
+  line-height: 1.2;
+}
+
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.statusDot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+
+.datetime {
+  font-size: 0.78rem;
+  color: #b89088;
+  font-weight: 600;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+
+.datetimeSep { opacity: 0.4; }
+
+.bookingId {
+  font-size: 0.65rem;
+  color: #b89088;
+  font-weight: 600;
+  margin-top: 3px;
+}
+
+/* Pending info hint */
+.pendingHint {
+  margin: 10px 18px 0;
+  padding: 9px 13px;
+  border-radius: 12px;
+  background: rgba(245, 158, 11, 0.07);
+  border: 1px solid rgba(245, 158, 11, 0.18);
+  font-size: 0.75rem;
+  color: #92400e;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  line-height: 1.5;
+}
+
+.cardDivider { height: 1px; background: rgba(138, 96, 73, 0.06); margin: 12px 0 0; }
+
+/* Action buttons */
+.actions {
+  padding: 10px 18px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.actionBtn {
+  padding: 8px 16px;
+  border-radius: 11px;
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.actionBtn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.btnConfirm {
+  background: linear-gradient(135deg, #7e5646, #7e5646);
+  color: white;
+  box-shadow: 0 3px 10px rgba(138, 96, 73, 0.22);
+}
+
+.btnConfirm:hover:not(:disabled) {
+  box-shadow: 0 5px 16px rgba(138, 96, 73, 0.32);
+  transform: translateY(-1px);
+}
+
+.btnCancel {
+  background: rgba(239, 68, 68, 0.06);
+  border: 1.5px solid rgba(239, 68, 68, 0.18) !important;
+  color: #ef4444;
+}
+
+.btnCancel:hover:not(:disabled) { background: rgba(239, 68, 68, 0.1); }
+
+.btnComplete {
+  background: linear-gradient(135deg, #7e5646, #1d4ed8);
+  color: white;
+  box-shadow: 0 3px 10px rgba(138, 96, 73, 0.22);
+}
+
+.btnComplete:hover:not(:disabled) {
+  box-shadow: 0 5px 16px rgba(138, 96, 73, 0.32);
+  transform: translateY(-1px);
+}
+
+/* Skeleton card */
+.skelCard {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(138, 96, 73, 0.07);
+  border-radius: 20px;
+  padding: 16px 18px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}

@@ -412,78 +412,7 @@ const Navbar: React.FC<NavbarProps> = ({
           </div>
 
           <div className="nbx-right">
-
-            {/* Palette */}
-            {/* <div style={{ position: 'relative' }} ref={paletteRef}>
-              <button
-                className="nbx-icon-btn"
-                style={{ background: C.iconBg, border: `1px solid ${C.iconBorder}` }}
-                aria-expanded={showPaletteMenu}
-                aria-haspopup="true"
-                onClick={() => setShowPaletteMenu(v => !v)}
-                title="تغيير مظهر الألوان"
-                onMouseEnter={e => hoverIn(e.currentTarget as HTMLElement, C.iconHoverBg, C.iconHoverBorder)}
-                onMouseLeave={e => hoverOut(e.currentTarget as HTMLElement, C.iconBg, C.iconBorder)}
-              >
-                🎨
-              </button> */}
-
-              {/* <AnimatePresence> */}
-                {/* {showPaletteMenu && (
-                  <>
-                    <div style={{ position: 'fixed', inset: 0, zIndex: 55 }} onClick={() => setShowPaletteMenu(false)} />
-                    <motion.div
-                      className="nbx-palette-panel"
-                      style={{ background: C.paletteBg, border: `1px solid ${C.iconBorder}`, zIndex: 60 }}
-                      initial={{ opacity: 0, y: 8, scale: 0.96 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: 8, scale: 0.96 }}
-                      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                      role="menu"
-                    >
-                      <span className="nbx-palette-label" style={{ color: C.paletteLabel }}>اختري طابعكِ</span>
-                      {PALETTES.map(p => (
-                        <button
-                          key={p.id}
-                          role="menuitem"
-                          className="nbx-palette-item"
-                          style={{ background: currentPaletteId === p.id ? C.paletteSel : 'none' }}
-                          onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = C.paletteHover; }}
-                          onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = currentPaletteId === p.id ? C.paletteSel : 'none'; }}
-                          onClick={() => { onPaletteChange(p.id); setShowPaletteMenu(false); }}
-                        >
-                          <span className="nbx-palette-item-name" style={{ color: C.nameColor }}>{p.name}</span>
-                          <div className="nbx-palette-dots">
-                            <div className="nbx-palette-dot" style={{ backgroundColor: p.primary }} />
-                            <div className="nbx-palette-dot" style={{ backgroundColor: p.accent }} />
-                          </div>
-                        </button>
-                      ))}
-                    </motion.div>
-                  </>
-                )}
-              </AnimatePresence>
-            </div> */}
-
-            {/* Theme toggle */}
-            {/* <button
-              className="nbx-icon-btn"
-              style={{ background: C.iconBg, border: `1px solid ${C.iconBorder}` }}
-              onClick={toggleDarkMode}
-              aria-label={isDarkMode ? 'التحويل للوضع النهاري' : 'التحويل للوضع الليلي'}
-              onMouseEnter={e => hoverIn(e.currentTarget as HTMLElement, C.iconHoverBg)}
-              onMouseLeave={e => hoverOut(e.currentTarget as HTMLElement, C.iconBg)}
-            >
-              <motion.span
-                key={isDarkMode ? 'sun' : 'moon'}
-                initial={{ rotate: -30, opacity: 0, scale: 0.7 }}
-                animate={{ rotate: 0, opacity: 1, scale: 1 }}
-                transition={{ duration: 0.25 }}
-              >
-                {isDarkMode ? '☀️' : '🌙'}
-              </motion.span>
-            </button> */}
-
+            
             <div className="nbx-sep" style={{ background: C.sepColor }} />
 
             {clerkUser ? (

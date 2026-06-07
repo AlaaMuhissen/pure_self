@@ -1,0 +1,322 @@
+/**
+ * reviews.module.css — features/reviews
+ *
+ * Styles specific to the admin reviews page.
+ * Common styles come from shared/styles/admin.module.css.
+ */
+
+/* ─────────────────────────────────────────
+   KPI cards grid
+───────────────────────────────────────── */
+
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+@media (max-width: 600px) {
+  .kpiGrid { grid-template-columns: 1fr 1fr; }
+}
+
+.kpiCard {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 18px;
+  padding: 18px 16px;
+  border: 1px solid rgba(138, 96, 73, 0.08);
+  box-shadow: 0 2px 10px rgba(138, 96, 73, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #4a2c1a;
+}
+
+.kpiLabel { font-size: 0.72rem; font-weight: 600; opacity: 0.7; }
+.kpiValue { font-family: 'Amiri', serif; font-size: 1.8rem; font-weight: 700; line-height: 1; }
+.kpiSub   { font-size: 0.7rem; opacity: 0.65; margin-top: 1px; }
+
+@media (max-width: 600px) {
+  .kpiValue { font-size: 1.6rem; }
+}
+
+/* ─────────────────────────────────────────
+   Content stats grid
+   Horizontal scroll on mobile, CSS grid on desktop
+───────────────────────────────────────── */
+
+.sectionLabel {
+  font-family: 'Amiri', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #664f40;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.clearFilterBtn {
+  font-size: 0.72rem;
+  background: rgba(140, 106, 93, 0.08);
+  border: 1px solid rgba(140, 106, 93, 0.15);
+  border-radius: 100px;
+  padding: 3px 10px;
+  color: #8c6a5d;
+  cursor: pointer;
+  font-family: 'Noto Naskh Arabic', serif;
+  font-weight: 700;
+}
+
+/* Scroll container: horizontal on mobile, grid on desktop */
+.statsScroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-snap-type: x mandatory;
+}
+
+.statsScroll::-webkit-scrollbar { display: none; }
+
+@media (min-width: 720px) {
+  .statsScroll {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    overflow-x: visible;
+  }
+}
+
+.statCard {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 18px;
+  border: 1px solid rgba(138, 96, 73, 0.08);
+  padding: 16px;
+  box-shadow: 0 2px 10px rgba(138, 96, 73, 0.05);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  width: 220px;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 720px) {
+  .statCard { width: auto; flex-shrink: unset; }
+}
+
+.statCard:hover {
+  border-color: rgba(138, 96, 73, 0.22);
+  box-shadow: 0 5px 18px rgba(138, 96, 73, 0.1);
+}
+
+/* Selected state when filtering by this content */
+.statCardSelected {
+  border-color: #7e5646;
+  box-shadow: 0 0 0 3px rgba(138, 96, 73, 0.1);
+  background: rgba(255, 247, 242, 0.8);
+}
+
+.statCardType {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #d9b8ae;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.statCardTitle {
+  font-family: 'Amiri', serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #3d2218;
+  line-height: 1.25;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* Mobile scroll hint text */
+.scrollHint {
+  font-size: 0.72rem;
+  color: #d9b8ae;
+  margin-bottom: 8px;
+  display: block;
+}
+
+@media (min-width: 720px) {
+  .scrollHint { display: none !important; }
+}
+
+/* ─────────────────────────────────────────
+   Toolbar (search + filters)
+───────────────────────────────────────── */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 200px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(138, 96, 73, 0.12);
+  background: rgba(255, 247, 242, 0.6);
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 0.88rem;
+  color: #664f40;
+  direction: rtl;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.searchInput:focus {
+  border-color: rgba(140, 106, 93, 0.45);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(138, 96, 73, 0.07);
+}
+
+.searchInput::placeholder { color: #b89088; }
+
+.filterSelect {
+  padding: 12px 14px;
+  border-radius: 13px;
+  border: 1.5px solid rgba(138, 96, 73, 0.12);
+  background: rgba(255, 247, 242, 0.6);
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 0.82rem;
+  color: #664f40;
+  cursor: pointer;
+  outline: none;
+  -webkit-appearance: none;
+  transition: all 0.2s ease;
+}
+
+.filterSelect:focus {
+  border-color: rgba(140, 106, 93, 0.45);
+  background: white;
+}
+
+/* ─────────────────────────────────────────
+   Reviews list card
+───────────────────────────────────────── */
+
+.reviewsWrap {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(138, 96, 73, 0.09);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 2px 14px rgba(138, 96, 73, 0.06);
+}
+
+.reviewsHead {
+  padding: 15px 20px;
+  border-bottom: 1px solid rgba(138, 96, 73, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reviewsTitle { font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #664f40; }
+
+.countPill {
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #7e5646;
+  border: 1px solid rgba(138, 96, 73, 0.12);
+}
+
+/* Tip shown before any content card is clicked */
+.nudge {
+  padding: 20px 22px;
+  background: rgba(255, 247, 242, 0.5);
+  border-bottom: 1px solid rgba(138, 96, 73, 0.07);
+  font-size: 0.82rem;
+  color: #8c6a5d;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.emptyState {
+  padding: 48px;
+  text-align: center;
+  color: #b89088;
+  font-size: 0.875rem;
+}
+
+/* Individual review row */
+.reviewRow {
+  padding: 18px 22px;
+  border-bottom: 1px solid rgba(140, 106, 93, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: background 0.15s ease;
+}
+
+.reviewRow:last-child { border-bottom: none; }
+.reviewRow:hover { background: rgba(255, 247, 242, 0.5); }
+
+.reviewMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.reviewer    { font-weight: 700; font-size: 0.875rem; color: #3d2218; }
+.reviewDate  { font-size: 0.72rem; color: #b89088; }
+
+.contentTag {
+  font-size: 0.7rem;
+  padding: 3px 10px;
+  border-radius: 100px;
+  background: rgba(140, 106, 93, 0.07);
+  color: #8c6a5d;
+  font-weight: 700;
+  border: 1px solid rgba(140, 106, 93, 0.1);
+  white-space: nowrap;
+}
+
+.reviewComment {
+  font-size: 0.875rem;
+  color: #3d2218;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.reviewActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Ghost link to the full review page */
+.viewAllLink {
+  font-size: 0.72rem;
+  color: #8c6a5d;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  font-family: 'Noto Naskh Arabic', serif;
+  transition: color 0.15s ease;
+}
+
+.viewAllLink:hover { color: #7e5646; }

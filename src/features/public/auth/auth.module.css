@@ -1,0 +1,304 @@
+/**
+ * auth.module.css — features/public/auth
+ *
+ * Styles specific to AuthPage.
+ * Common styles (spinner, error banner, primary button)
+ * come from shared/styles/public.module.css.
+ */
+
+/* ─────────────────────────────────────────
+   Root — centered flex, full screen
+───────────────────────────────────────── */
+
+.root {
+  direction: rtl;
+  font-family: 'Noto Naskh Arabic', serif;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 4vw, 40px) clamp(12px, 4vw, 20px);
+  padding-top:    max(env(safe-area-inset-top), clamp(12px, 4vw, 40px));
+  padding-bottom: max(env(safe-area-inset-bottom), 24px);
+  position: relative;
+  background: var(--cream);
+  overflow: hidden;
+}
+
+/* ─────────────────────────────────────────
+   Card
+───────────────────────────────────────── */
+
+.card {
+  position: relative;
+  z-index: 10;
+  width: 95%;
+  max-width: 440px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(123, 74, 45, 0.1);
+  border-radius: 28px;
+  padding: clamp(20px, 5vw, 44px) clamp(18px, 5vw, 40px);
+  box-shadow: 0 8px 30px rgba(138, 96, 73, 0.35), 0 2px 8px rgba(138, 96, 73, 0.2);
+  backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 3vw, 24px);
+}
+
+@media (max-height: 700px) {
+  .card { gap: 12px; padding: 18px; }
+}
+
+/* ─────────────────────────────────────────
+   Logo + subtitle
+───────────────────────────────────────── */
+
+.logo {
+  font-family: 'Amiri', serif;
+  font-size: clamp(2.2rem, 9vw, 3.2rem);
+  font-weight: 700;
+  color: #4a2c1a;
+  line-height: 1;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.subtitle {
+  font-size: 0.88rem;
+  color: var(--text-soft);
+  text-align: center;
+  line-height: 1.6;
+  margin-top: 4px;
+}
+
+/* ─────────────────────────────────────────
+   Tab switcher
+───────────────────────────────────────── */
+
+.tabs {
+  display: flex;
+  background: rgba(74, 44, 26, 0.07);
+  border-radius: 16px;
+  padding: 4px;
+  gap: 4px;
+}
+
+.tab {
+  flex: 1;
+  padding: 10px;
+  border-radius: 13px;
+  border: none;
+  background: none;
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  color: var(--text-soft);
+}
+
+.tabActive {
+  background: white;
+  color: #4a2c1a;
+  box-shadow: 0 2px 12px rgba(74, 44, 26, 0.1);
+}
+
+/* ─────────────────────────────────────────
+   Form fields
+───────────────────────────────────────── */
+
+.form  { display: flex; flex-direction: column; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 5px; }
+
+.label {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-soft);
+  letter-spacing: 0.04em;
+  padding-right: 4px;
+}
+
+/* Label row — label + inline field error side by side */
+.labelRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.fieldError {
+  font-size: 0.7rem;
+  color: #dc2626;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.inputWrap { position: relative; width: 100%; }
+
+.input {
+  width: 100%;
+  padding: 13px 16px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  border: 1.5px solid rgba(74, 44, 26, 0.12);
+  background: rgba(253, 249, 244, 0.7);
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 0.92rem;
+  color: #664f40;
+  outline: none;
+  transition: all 0.22s ease;
+  direction: rtl;
+  -webkit-appearance: none;
+}
+
+.input:focus {
+  border-color: rgba(123, 74, 45, 0.45);
+  background: white;
+  box-shadow: 0 0 0 4px rgba(74, 44, 26, 0.07);
+}
+
+.input::placeholder { color: var(--text-soft); }
+
+/* Extra left padding when password toggle button is present */
+.inputWithToggle { padding-left: 48px; }
+
+/* Error state border */
+.inputError {
+  border-color: #ef4444 !important;
+  background: rgba(239, 68, 68, 0.03);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.08);
+}
+
+/* Show/hide password button inside input */
+.pwToggle {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-soft);
+  font-size: 1rem;
+  padding: 4px;
+  transition: color 0.2s ease;
+  line-height: 1;
+}
+
+.pwToggle:hover { color: #7b4a2d; }
+
+/* ─────────────────────────────────────────
+   Divider ("أو سجّلي بـ")
+───────────────────────────────────────── */
+
+.divider { display: flex; align-items: center; gap: 12px; }
+.dividerLine { flex: 1; height: 1px; background: rgba(74, 44, 26, 0.1); }
+.dividerText {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #b09080;
+}
+
+/* ─────────────────────────────────────────
+   Social auth buttons
+───────────────────────────────────────── */
+
+.socialRow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.socialBtn {
+  padding: 12px 8px;
+  background: white;
+  border: 1.5px solid rgba(74, 44, 26, 0.12);
+  border-radius: 13px;
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #4a2c1a;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.04);
+}
+
+.socialBtn:hover {
+  border-color: rgba(74, 44, 26, 0.28);
+  background: rgba(253, 249, 244, 0.9);
+  box-shadow: 0 4px 12px rgba(74, 44, 26, 0.1);
+}
+
+/* ─────────────────────────────────────────
+   Submit button (auth-specific sizing)
+───────────────────────────────────────── */
+
+.submitBtn {
+  width: 100%;
+  padding: 18px 32px;
+  background: linear-gradient(135deg, var(--rose) 0%, var(--rose-light) 100%);
+  color: var(--rose-pale);
+  border: none;
+  border-radius: 100px;
+  font-size: clamp(1rem, 4vw, 1.15rem);
+  font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(138, 96, 73, 0.35), 0 2px 8px rgba(138, 96, 73, 0.2);
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.submitBtn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.submitBtn:hover:not(:disabled) {
+  box-shadow: 0 12px 40px rgba(140, 106, 93, 0.45), 0 4px 12px rgba(138, 96, 73, 0.25);
+}
+
+.submitBtn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+/* ─────────────────────────────────────────
+   Error banner (auth-specific positioning)
+───────────────────────────────────────── */
+
+.errorBanner {
+  padding: 11px 14px;
+  border-radius: 13px;
+  background: rgba(239, 68, 68, 0.06);
+  border: 1px solid rgba(239, 68, 68, 0.15);
+  color: #dc2626;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ─────────────────────────────────────────
+   Responsive
+───────────────────────────────────────── */
+
+@media (max-height: 700px) {
+  .logo     { font-size: 2rem !important; }
+  .subtitle { display: none; }
+}
+
+@media (max-width: 400px) {
+  .root { padding: 10px 20px; }
+}

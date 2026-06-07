@@ -1,0 +1,320 @@
+/**
+ * reports-tab.module.css — features/specialist/reports-tab
+ *
+ * Styles specific to SpecialistReportsTabPage.
+ * Common styles (header, error, skeleton, drawer, buttons, inputs)
+ * come from shared/styles/specialist.module.css.
+ */
+
+/* ─────────────────────────────────────────
+   Two-column grid
+───────────────────────────────────────── */
+
+.grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+@media (min-width: 860px) { .grid { grid-template-columns: 300px 1fr; } }
+
+/* ─────────────────────────────────────────
+   Patients sidebar (left column)
+───────────────────────────────────────── */
+
+.patientsPanel { display: flex; flex-direction: column; gap: 8px; }
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  margin-bottom: 4px;
+}
+
+.panelTitle {
+  font-family: 'Amiri', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #664f40;
+}
+
+.patientsList { display: flex; flex-direction: column; gap: 8px; }
+
+@media (max-width: 859px) {
+  .patientsList {
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 4px;
+    width: 100%;
+    max-width: 100%;
+  }
+  .patientsList::-webkit-scrollbar { display: none; }
+  .panelHeader { display: none; }
+}
+
+/* Patient button */
+.patientBtn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(138, 96, 73, 0.12);
+  background: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  font-family: 'Noto Naskh Arabic', serif;
+  transition: all 0.2s ease;
+  text-align: right;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 859px) { .patientBtn { min-width: 180px; max-width: 220px; } }
+@media (min-width: 860px) { .patientBtn { width: 100%; } }
+
+.patientBtn:hover { border-color: #7e5646; background: #fff7f2; }
+
+.patientBtnActive {
+  background: linear-gradient(135deg, #7e5646 0%, #b89088 100%);
+  border-color: transparent;
+  color: white;
+  box-shadow: 0 4px 16px rgba(138, 96, 73, 0.28);
+}
+
+.patientAvatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(138, 96, 73, 0.12);
+}
+
+.patientBtnActive .patientAvatar { border-color: rgba(255, 255, 255, 0.3); }
+
+.patientName {
+  font-family: 'Amiri', serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #664f40;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.patientBtnActive .patientName { color: white; }
+
+.patientEmail {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #b89088;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+
+.patientBtnActive .patientEmail { color: rgba(255, 255, 255, 0.7); }
+
+.reportCountBadge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 100px;
+  background: rgba(138, 96, 73, 0.08);
+  color: #7e5646;
+  border: 1px solid rgba(138, 96, 73, 0.12);
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.patientBtnActive .reportCountBadge {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border-color: transparent;
+}
+
+/* ─────────────────────────────────────────
+   Right column
+───────────────────────────────────────── */
+
+.right { display: flex; flex-direction: column; gap: 16px; }
+
+/* Create form card */
+.createCard {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(138, 96, 73, 0.1);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 2px 14px rgba(138, 96, 73, 0.06);
+}
+
+.createHead {
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(138, 96, 73, 0.07);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.selectedAvatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(138, 96, 73, 0.15);
+}
+
+.selectedLabel {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #b89088;
+  margin-bottom: 2px;
+}
+
+.selectedName { font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #664f40; }
+
+.createBody {
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Reports list card */
+.listCard {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(138, 96, 73, 0.09);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 2px 14px rgba(138, 96, 73, 0.05);
+}
+
+.listHead {
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(138, 96, 73, 0.07);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.listTitle {
+  font-family: 'Amiri', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #664f40;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* Report row button */
+.reportRow {
+  width: 100%;
+  text-align: right;
+  padding: 14px 20px;
+  border: 1px solid rgba(138, 96, 73, 0.06);
+  cursor: pointer;
+  background: none;
+  font-family: 'Noto Naskh Arabic', serif;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: background 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.reportRow:first-child { border-top: none; }
+.reportRow:hover { background: rgba(253, 249, 244, 0.8); }
+
+/* Date block on each row */
+.reportDateBlock {
+  flex-shrink: 0;
+  width: 62px;
+  text-align: center;
+  background: rgba(138, 96, 73, 0.07);
+  border: 1px solid rgba(138, 96, 73, 0.1);
+  border-radius: 12px;
+  padding: 7px 5px;
+}
+
+.reportDateDay   { font-family: 'Amiri', serif; font-size: 1.2rem; font-weight: 700; color: #7e5646; line-height: 1; }
+.reportDateMonth { font-size: 0.62rem; font-weight: 700; color: #b89088; }
+
+.reportInfo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+
+.reportSummaryPreview {
+  font-size: 0.85rem;
+  color: #664f40;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-weight: 500;
+}
+
+.reportRecPreview {
+  font-size: 0.72rem;
+  color: #b89088;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.reportOpenArrow {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(138, 96, 73, 0.07);
+  border: 1px solid rgba(138, 96, 73, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7e5646;
+  font-size: 0.85rem;
+  margin-top: 4px;
+  transition: background 0.18s ease;
+}
+
+.reportRow:hover .reportOpenArrow { background: rgba(140, 106, 93, 0.13); }
+
+/* ─────────────────────────────────────────
+   Drawer
+───────────────────────────────────────── */
+
+.drawerDateLabel { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #b89088; }
+.drawerDate      { font-family: 'Amiri', serif; font-size: 1.05rem; font-weight: 700; color: #664f40; margin-top: 2px; }
+
+.drawerActions {
+  padding: 12px 20px;
+  border-bottom: 1px solid rgba(138, 96, 73, 0.07);
+  display: flex;
+  gap: 8px;
+}
+
+.drawerBody { padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+
+.detailBlock {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(138, 96, 73, 0.1);
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+
+.detailBlockTitle {
+  font-family: 'Amiri', serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #664f40;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.detailText { font-size: 0.88rem; color: #7e5646; line-height: 1.75; white-space: pre-wrap; }

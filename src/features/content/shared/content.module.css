@@ -1,0 +1,341 @@
+/**
+ * content.module.css — features/content/shared
+ *
+ * Single source of truth for the content feature's visual language.
+ * Both ContentDetailPage and ContentReviewsPage import from here.
+ *
+ * Rule: if a style appears in more than one content feature → it lives here.
+ * If it's truly specific to one page → it stays in that page's own module.
+ *
+ * Sections:
+ *   1. Fonts + root
+ *   2. Buttons
+ *   3. Stars
+ *   4. Review card
+ *   5. Review form
+ *   6. Skeleton
+ *   7. Empty state
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap');
+
+/* ─────────────────────────────────────────
+   1. Root layout
+───────────────────────────────────────── */
+
+.root {
+  direction: rtl;
+  font-family: 'Noto Naskh Arabic', serif;
+  background: #fff7f2;
+  min-height: 100dvh;
+  padding: clamp(20px, 5vw, 40px) clamp(16px, 4vw, 24px);
+  padding-bottom: max(env(safe-area-inset-bottom, 0px), 100px);
+  box-sizing: border-box;
+}
+
+/* ─────────────────────────────────────────
+   2. Buttons
+───────────────────────────────────────── */
+
+/* Primary gradient button */
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #8c6a5d 0%, #d9b8ae 100%);
+  color: white;
+  border: none;
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(140, 106, 93, 0.28);
+  transition: all 0.22s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btnPrimary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, transparent 60%);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.btnPrimary:hover:not(:disabled) {
+  box-shadow: 0 6px 24px rgba(140, 106, 93, 0.38);
+  transform: translateY(-1px);
+}
+
+.btnPrimary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Outline button — secondary / cancel actions */
+.btnOutline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 11px 20px;
+  border-radius: 14px;
+  background: rgba(255, 247, 242, 0.8);
+  color: #3d2218;
+  border: 1.5px solid rgba(140, 106, 93, 0.2);
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnOutline:hover {
+  background: rgba(140, 106, 93, 0.06);
+  border-color: rgba(140, 106, 93, 0.35);
+}
+
+/* WhatsApp purchase button */
+.btnWhatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 24px;
+  border-radius: 16px;
+  background: #25d366;
+  color: white;
+  border: none;
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.3);
+  transition: all 0.22s ease;
+}
+
+.btnWhatsapp:hover {
+  background: #1ebe5d;
+  box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4);
+  transform: translateY(-1px);
+}
+
+/* Small action buttons — edit / delete on own review */
+.btnXs {
+  font-size: 0.75rem;
+  padding: 5px 13px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: 'Noto Naskh Arabic', serif;
+  font-weight: 700;
+  border: none;
+  transition: all 0.18s ease;
+}
+
+.btnXsEdit   { background: rgba(140, 106, 93, 0.1);  color: #8c6a5d; }
+.btnXsDelete { background: rgba(239, 68, 68, 0.08);  color: #dc2626; }
+.btnXsEdit:hover   { background: rgba(140, 106, 93, 0.18); }
+.btnXsDelete:hover { background: rgba(239, 68, 68, 0.15); }
+.btnXs:disabled    { opacity: 0.5; cursor: not-allowed; }
+
+/* ─────────────────────────────────────────
+   3. Stars
+   The star color is the same in both pages.
+   Size is controlled inline via font-size.
+───────────────────────────────────────── */
+
+.starRow {
+  display: flex;
+  gap: 3px;
+}
+
+/* Individual star span — color set via JS/inline for active/hover state */
+.star {
+  line-height: 1;
+  user-select: none;
+  transition: color 0.12s ease;
+}
+
+/* ─────────────────────────────────────────
+   4. Review card
+   Shared card shell — used in both the
+   detail page inline list and the full reviews page.
+───────────────────────────────────────── */
+
+.reviewCard {
+  background: rgba(255, 247, 242, 0.5);
+  border: 1px solid rgba(140, 106, 93, 0.08);
+  border-radius: 16px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Highlighted card for the current user's own review */
+.reviewCardMine {
+  border-color: rgba(140, 106, 93, 0.25);
+  background: rgba(255, 247, 242, 0.6);
+}
+
+.reviewHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.reviewerName { font-weight: 700; color: #3d2218; font-size: 0.9rem; }
+
+/* "أنتِ" pill shown next to own review name */
+.reviewerYou {
+  font-size: 0.7rem;
+  background: rgba(140, 106, 93, 0.1);
+  color: #8c6a5d;
+  padding: 2px 8px;
+  border-radius: 100px;
+  font-weight: 700;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.reviewDate    { font-size: 0.75rem; color: #b89088; white-space: nowrap; }
+.reviewComment { color: #3d2218; font-size: 0.9rem; line-height: 1.75; white-space: pre-wrap; }
+.reviewActions { display: flex; gap: 6px; }
+
+/* ─────────────────────────────────────────
+   5. Review form
+   The write/edit form shell — used in both pages.
+───────────────────────────────────────── */
+
+.reviewForm {
+  background: rgba(255, 247, 242, 0.6);
+  border: 1px solid rgba(140, 106, 93, 0.12);
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reviewFormTitle {
+  font-family: 'Amiri', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #3d2218;
+}
+
+.reviewTextarea {
+  width: 100%;
+  min-height: 80px;
+  resize: vertical;
+  border: 1.5px solid rgba(140, 106, 93, 0.18);
+  border-radius: 12px;
+  padding: 12px;
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 0.9rem;
+  color: #3d2218;
+  background: rgba(255, 255, 255, 0.8);
+  box-sizing: border-box;
+  direction: rtl;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.reviewTextarea:focus { border-color: rgba(140, 106, 93, 0.45); }
+
+.reviewFormActions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.reviewError {
+  font-size: 0.8rem;
+  color: #dc2626;
+}
+
+.reviewSuccess {
+  font-size: 0.85rem;
+  color: #059669;
+  font-weight: 700;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+/* Required / valid indicator next to star row */
+.ratingIndicator {
+  font-size: 0.72rem;
+  font-weight: 700;
+  transition: color 0.2s ease;
+}
+
+.ratingRequired { color: #dc2626; }
+.ratingValid    { color: #059669; }
+
+/* Character counter below textarea */
+.charCount {
+  font-size: 0.72rem;
+  color: #d9b8ae;
+  text-align: left;
+}
+
+/* ─────────────────────────────────────────
+   6. Skeleton shimmer
+───────────────────────────────────────── */
+
+.skeleton {
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    rgba(140, 106, 93, 0.05) 25%,
+    rgba(140, 106, 93, 0.09) 50%,
+    rgba(140, 106, 93, 0.05) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer { to { background-position: -200% 0; } }
+
+/* ─────────────────────────────────────────
+   7. Empty state
+───────────────────────────────────────── */
+
+.emptyState {
+  text-align: center;
+  color: #b89088;
+  font-size: 0.875rem;
+  padding: 20px 0;
+}
+
+/* ─────────────────────────────────────────
+   8. Rating breakdown bar
+───────────────────────────────────────── */
+
+.ratingBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  direction: rtl;
+}
+
+.ratingBarTrack {
+  flex: 1;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(140, 106, 93, 0.1);
+  overflow: hidden;
+}
+
+.ratingBarFill {
+  height: 100%;
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  border-radius: 99px;
+  transition: width 0.6s ease;
+}

@@ -20,9 +20,7 @@ export default function MainLayout() {
         currentPath={location.pathname}
       />
 
-      {/* <div style={{ paddingTop: 64 }}> */}
         <Outlet />
-      {/* </div> */}
     </>
   );
 }
