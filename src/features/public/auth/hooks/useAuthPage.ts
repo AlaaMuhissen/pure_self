@@ -78,6 +78,7 @@ export function useAuthPage() {
   const [error,         setError]         = useState('');
   const [usernameError, setUsernameError] = useState('');
   const [passwordError, setPasswordError] = useState('');
+  const [showForgot, setShowForgot] = useState(false);
 
   // Redirect if already signed in — guarded by ref to avoid double fire
   useEffect(() => {
@@ -158,14 +159,15 @@ export function useAuthPage() {
 
   const switchTab = (toLogin: boolean) => {
     setIsLogin(toLogin);
+    setShowForgot(false);
     setError(''); setUsernameError(''); setPasswordError('');
   };
 
   return {
     isLogin, username, password, name, showPassword,
-    loading, error, usernameError, passwordError,
+    loading, error, usernameError, passwordError, showForgot,
     setUsername, setPassword, setName,
     setShowPassword,
-    switchTab, handleSubmit, handleSocialAuth,
+    switchTab, setShowForgot, handleSubmit, handleSocialAuth,
   };
 }
