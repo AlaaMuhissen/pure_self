@@ -1,423 +1,143 @@
-# PureSelf Frontend
+<div align="center">
 
-Frontend application for the PureSelf platform — a modern digital platform for specialists, content, subscriptions, and personal growth services.
+<img src="public/ana_logo_2.jpeg" alt="ANA Logo" width="180" />
 
-Built using React, TypeScript, Vite, Clerk Authentication, and modern UI technologies.
+# أنا — ANA
 
----
+**A modern Arabic mental wellness platform**
 
-# About The Project
+Connecting Arabic-speaking women with certified specialists and a rich library of self-development content — in a safe, private, and accessible space.
 
-PureSelf is a role-based web platform that allows users to:
+[![Live](https://img.shields.io/badge/status-live-brightgreen?style=flat-square)](https://pure-self.vercel.app/)
+[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript)](https://typescriptlang.org)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev)
+[![Clerk](https://img.shields.io/badge/Auth-Clerk-6C47FF?style=flat-square)](https://clerk.com)
 
-- Explore premium digital content
-- Watch videos
-- Read articles and books
-- Book specialist sessions
-- Manage subscriptions
-- Access personalized content
-
-The frontend provides:
-
-- Responsive user interface
-- Authentication flows
-- Protected routes
-- Content browsing
-- Booking pages
-- Admin dashboard
-- Specialist dashboard
-- Mobile-friendly experience
+</div>
 
 ---
 
-# Tech Stack
+## ✨ Overview
 
-## Frontend
-
-- React
-- TypeScript
-- Vite
-
-## Styling & UI
-
-- CSS
-- Responsive Design
-- Framer Motion
-
-## Authentication
-
-- Clerk Authentication
-
-## State Management
-
-- React Context API
-
-## Routing
-
-- React Router DOM
-
-## API Communication
-
-- Fetch API
-- REST APIs
+ANA is built for Arabic-speaking women who want a private, stigma-free environment to work on their mental wellness. Users can book one-on-one sessions with certified specialists, explore a curated content library, and track their personal growth journey — all in Arabic, all in one place.
 
 ---
 
-# Features
+## 🚀 Features
 
-## Authentication
+### For Users
+- 📚 **Content Library** — videos, articles, books, and guided sessions with search and filtering
+- 🗓 **Session Booking** — book one-on-one sessions with certified specialists, view availability in real time
+- 🌿 **My Journey** — track progress, continue where you left off, visualise your level
+- 📋 **Session Reports** — view specialist recommendations and notes after each session
+- 👤 **Profile** — manage account, password, and subscription
 
-- Sign up
-- Sign in
-- Sign out
-- Protected routes
-- Session handling
-- Clerk integration
+### For Specialists
+- 🗂 **Dashboard** — weekly schedule view, confirm or cancel bookings, write session reports
+- 📋 **Reports Tab** — manage all patient reports in one place, create and edit entries
+- 📅 **Schedule** — block time slots and set holidays to control availability
+- 👤 **Profile** — manage bio, specialisation tags, hourly rate, and availability toggle
 
----
-
-## User Roles
-
-The platform supports multiple roles:
-
-- User
-- Subscribed User
-- Specialist
-- Admin
-
-Each role has different permissions and access levels.
+### For Admins
+- ⚙️ **Content Management** — create, edit, publish/unpublish content with image and PDF upload
+- 👥 **User Management** — manage subscriptions and grant per-user content access
+- ⭐ **Reviews** — monitor ratings and reviews across all content items
+- 📊 **Dashboard** — live stats: active content, draft count, subscribers, today's sessions
+- 🏠 **Landing Editor** — edit the homepage quote and why-choose-us cards
 
 ---
 
-## Content System
+## 🛠 Tech Stack
 
-Supports multiple content types:
-
-- Videos
-- Articles
-- Books
-- Sessions
-
-Users can:
-
-- Browse content
-- Preview free content
-- Access premium content
-- View detailed pages
+| Technology | Purpose |
+|------------|---------|
+| React 18 + TypeScript | UI framework |
+| Vite | Build tool |
+| React Router v6 | Client-side routing |
+| Framer Motion | Animations and page transitions |
+| CSS Modules | Scoped RTL/Arabic styling |
+| Clerk | Authentication and user management |
 
 ---
 
-## Booking System
+## 📁 Project Structure
 
-Users can:
-
-- Browse specialists
-- Book sessions
-- View booking information
-
----
-
-## Admin Dashboard
-
-Admins can:
-
-- Manage content
-- Manage users
-- Upload content
-- Control platform access
-
----
-
-## Responsive Design
-
-The UI is optimized for:
-
-- Desktop
-- Tablets
-- Mobile devices
-
----
-
-# Project Structure
-
-```txt
+```
 src/
-│
 ├── app/
-│   ├── providers/
-│   ├── router/
-│   └── context/
-│
-├── components/
-│
-├── pages/
-│   ├── auth/
-│   ├── admin/
-│   ├── content/
-│   ├── profile/
-│   └── bookings/
+│   ├── context/          # SessionContext — global user + library state shape
+│   ├── layout/           # MainLayout + Navbar (desktop pill bar + mobile tabs)
+│   ├── providers/        # AppProviders, SessionProvider
+│   └── router/           # AppRouter — all routes in one place
 │
 ├── features/
-│   ├── content/
-│   ├── auth/
-│   └── users/
+│   ├── admin/            # Dashboard, content CRUD, stats
+│   ├── content/          # Content detail page, reviews page
+│   ├── landing/          # Admin landing page editor (quote + why-cards)
+│   ├── public/           # Landing, auth, home, booking, private section
+│   ├── reviews/          # Admin reviews management
+│   ├── specialist/       # Dashboard, sessions, reports, schedule, profile
+│   └── user/             # Profile, edit profile, journey, bookings, reports
 │
-├── lib/
-│
-├── hooks/
-│
-├── types/
-│
-├── assets/
-│
-├── styles/
-│
-└── utils/
+├── hooks/                # useSession
+├── lib/                  # apiFetch, apiFetchWithToken, error helpers
+├── types.ts              # All shared TypeScript types
+└── constants.ts          # API base URL, UI strings
+```
+
+Every feature follows the same three-layer pattern:
+
+```
+feature/
+├── hooks/        # all logic, API calls, state
+├── components/   # presentational sub-components
+├── *.module.css  # all styles — no inline style blocks
+└── Page.tsx      # pure composition — wires hook to components
 ```
 
 ---
 
-# Installation
+## ⚙️ Getting Started
 
-## Clone Repository
+### Prerequisites
+- Node.js ≥ 18
+- A running ANA backend instance
 
-```bash
-git clone https://github.com/AlaaMuhissen/pure_self_frontend.git
-```
-
----
-
-## Enter Project Folder
+### 1. Clone and install
 
 ```bash
-cd pure_self_frontend
-```
-
----
-
-## Install Dependencies
-
-```bash
+git clone https://github.com/your-username/pure_self.git
+cd ana
 npm install
 ```
 
----
+### 2. Environment variables
 
-# Environment Variables
-
-Create a `.env` file in the root folder.
-
-Example:
+Create `.env` in the project root:
 
 ```env
-VITE_API_BASE_URL= http://localhost:8080
-VITE_CLERK_PUBLISHABLE_KEY=
+VITE_CLERK_PUBLISHABLE_KEY=pk_live_...
+VITE_API_BASE_URL=https://your-api.com
 ```
 
-
----
-
-# Running The Project
-
-## Development Mode
+### 3. Run
 
 ```bash
 npm run dev
 ```
 
----
-
-## Production Build
-
-```bash
-npm run build
-```
+The app will be available at `http://localhost:5173`.
 
 ---
 
-## Preview Production Build
+## 📄 License
 
-```bash
-npm run preview
-```
+Private — all rights reserved © 2025 ANA
 
 ---
 
-# Authentication
-
-Authentication is handled using Clerk.
-
-Protected pages require an authenticated session.
-
-The frontend communicates with the backend using Bearer tokens.
-
----
-
-# Main Pages
-
-## Landing Page
-
-- Introduction to the platform
-- Content previews
-- Navigation to authentication
-
----
-
-## Authentication Pages
-
-- Sign In
-- Sign Up
-
----
-
-## Home Page
-
-Displays:
-
-- Featured content
-- Recommended content
-- Latest uploads
-
----
-
-## Content Pages
-
-Users can:
-
-- Browse content
-- Search content
-- Open detailed pages
-
----
-
-## Booking Pages
-
-Users can:
-
-- Browse specialists
-- Book sessions
-
----
-
-## Admin Dashboard
-
-Admins can:
-
-- Manage content
-- Manage users
-- Upload media/files
-
----
-
-# API Integration
-
-The frontend communicates with a Node.js + Express backend.
-
-Main API areas:
-
-- Authentication
-- Content
-- Users
-- Bookings
-- Admin operations
-
----
-
-# Responsive Design
-
-The UI is designed to work across different screen sizes.
-
-Includes:
-
-- Mobile navigation
-- Flexible layouts
-- Responsive cards
-- Adaptive forms
-
----
-
-# Animations
-
-The project uses Framer Motion for:
-
-- Page transitions
-- UI animations
-- Interactive components
-
----
-
-# Code Quality
-
-Includes:
-
-- ESLint
-- Prettier
-- TypeScript strict typing
-
----
-
-# Git Workflow
-
-## Stage Changes
-
-```bash
-git add .
-```
-
----
-
-## Commit Changes
-
-```bash
-git commit -m "Implement frontend UI and authentication flow"
-```
-
----
-
-## Push Changes
-
-```bash
-git push
-```
-
----
-
-# Deployment
-
-The frontend can be deployed using:
-
-- Vercel
-- Netlify
-- Firebase Hosting
-
-Before deployment:
-
-- Configure environment variables
-- Add production Clerk keys
-- Configure backend API URL
-
----
-
-# Future Improvements
-
-- Dark mode
-- Notifications
-- Real-time chat
-- AI recommendations
-- Better analytics
-- Calendar integration
-- Payment system
-
----
-
-# Author
-
-Developed by Alaa Muhissen.
-
-Software Engineer focused on building scalable and modern web applications.
-
----
-
-# License
-
-This project is for educational and portfolio purposes.
+<div align="center">
+  <p>Built with ❤️ for Arabic-speaking women</p>
+  <p><strong>أنا — لأنكِ تستحقين</strong></p>
+</div>
