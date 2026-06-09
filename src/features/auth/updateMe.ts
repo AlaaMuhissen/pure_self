@@ -1,8 +1,6 @@
 import { apiFetch } from "../../lib/api";
 import type { AppUser, ApiResponse, UpdateMePayload } from "../../types";
 
-
-
 export async function updateMe(
   getToken: () => Promise<string | null>,
   payload: UpdateMePayload
@@ -23,7 +21,7 @@ export async function updateMe(
   });
 
   if (!res.success || !res.data) {
-    throw new Error(res.error || "Failed to update profile");
+    throw new Error(res.error || 'حدث خطأ. حاولي مرة أخرى.');
   }
 
   return res.data;

@@ -19,17 +19,11 @@
 
 import { useState } from 'react';
 import { useSignIn } from '@clerk/clerk-react';
+import { translateClerkError } from '../../../../utils/translateClerkError';
 import { useNavigate } from 'react-router-dom';
 
 export type ForgotStep = 'identifier' | 'code' | 'new_password' | 'done';
 
-interface ClerkError {
-  errors?: { code?: string; message: string }[];
-}
-function clerkMsg(err: unknown, fallback: string): string {
-  const e = err as ClerkError;
-  return e?.errors?.[0]?.message ?? fallback;
-}
 
 export function useForgotPassword() {
   const { signIn, isLoaded, setActive } = useSignIn();
@@ -65,7 +59,7 @@ export function useForgotPassword() {
       });
       setStep('code');
     } catch (err) {
-      setError(clerkMsg(err, 'لم يتم العثور على الحساب. تحققي من المعلومات.'));
+      setError(translateClerkError(err, 'لم يتم العثور على الحساب. تحققي من المعلومات.'));
     } finally {
       setLoading(false);
     }
@@ -89,7 +83,7 @@ export function useForgotPassword() {
         setError('رمز التحقق غير صحيح. حاولي مرة أخرى.');
       }
     } catch (err) {
-      setError(clerkMsg(err, 'رمز التحقق غير صحيح.'));
+      setError(translateClerkError(err, 'رمز التحقق غير صحيح.'));
     } finally {
       setLoading(false);
     }
@@ -115,7 +109,7 @@ export function useForgotPassword() {
         setTimeout(() => navigate('/'), 1400);
       }
     } catch (err) {
-      setError(clerkMsg(err, 'حدث خطأ أثناء تغيير كلمة المرور. حاولي مرة أخرى.'));
+      setError(translateClerkError(err, 'حدث خطأ أثناء تغيير كلمة المرور. حاولي مرة أخرى.'));
     } finally {
       setLoading(false);
     }

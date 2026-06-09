@@ -1,13 +1,12 @@
 import { Outlet, useNavigate, useLocation } from "react-router-dom";
 import { useState } from "react";
-import Navbar from "../../components/Navbar";
+import Navbar from "./navbar/Navbar";
 
 export default function MainLayout() {
   const navigate = useNavigate();
   const location = useLocation();
 
   const [isDarkMode, setIsDarkMode] = useState(false);
-  const [paletteId, setPaletteId] = useState("default");
 
   return (
     <>
@@ -15,8 +14,6 @@ export default function MainLayout() {
         navigate={(path) => navigate(`/${path === "landing" ? "" : path}`)}
         isDarkMode={isDarkMode}
         toggleDarkMode={() => setIsDarkMode((v) => !v)}
-        currentPaletteId={paletteId}
-        onPaletteChange={setPaletteId}
         currentPath={location.pathname}
       />
 

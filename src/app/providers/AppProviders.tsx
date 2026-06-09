@@ -1,18 +1,25 @@
-import { ClerkProvider } from "@clerk/clerk-react";
-import { BrowserRouter } from "react-router-dom";
-import { SessionProvider } from "./SessionProvider";
-import type { AppProvidersProps } from "../../types";
+/**
+ * AppProviders.tsx — src/app/providers
+ *
+ * Wraps the app with all top-level providers in the correct order:
+ *   ClerkProvider → BrowserRouter → SessionProvider
+ */
 
+import { ClerkProvider } from '@clerk/clerk-react';
+import { BrowserRouter }  from 'react-router-dom';
+import { SessionProvider } from './SessionProvider';
+import type { AppProvidersProps } from '../../types';
 
 const clerkPublishableKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 
+// Fail fast at startup rather than getting a cryptic Clerk error at runtime.
 if (!clerkPublishableKey) {
-  throw new Error("Missing VITE_CLERK_PUBLISHABLE_KEY in your .env file.");
+  throw new Error('Missing VITE_CLERK_PUBLISHABLE_KEY in your .env file.');
 }
 
 export function AppProviders({ children }: AppProvidersProps) {
   return (
-    <ClerkProvider publishableKey={import.meta.env.VITE_CLERK_PUBLISHABLE_KEY}>
+    <ClerkProvider publishableKey={clerkPublishableKey}>
       <BrowserRouter>
         <SessionProvider>
           {children}

@@ -12,6 +12,9 @@
 import React, { useState, useRef } from 'react';
 import { useUser, useSession } from '@clerk/clerk-react';
 import type { EmailAddressResource } from '@clerk/types';
+
+import { translateClerkError } from '../../../../utils/translateClerkError';
+
 import styles from '../edit-profile.module.css';
 import shared from '../../shared/styles/user.module.css';
 
@@ -19,10 +22,6 @@ type Step = 'idle' | 'entering' | 'reverify' | 'verifying' | 'done';
 
 interface ClerkError {
   errors?: { code?: string; message: string }[];
-}
-function clerkMsg(err: unknown, fallback: string): string {
-  const e = err as ClerkError;
-  return e?.errors?.[0]?.message ?? fallback;
 }
 function isReverifyErr(err: unknown): boolean {
   const e = err as ClerkError;
@@ -75,7 +74,7 @@ const EmailSection: React.FC = () => {
         setStep('reverify');
         setTimeout(() => pwdRef.current?.focus(), 80);
       } else {
-        setError(clerkMsg(err, 'حدث خطأ. حاولي مرة أخرى.'));
+        setError(translateClerkError(err, 'حدث خطأ. حاولي مرة أخرى.'));
       }
     } finally {
       setSaving(false);
@@ -89,20 +88,16 @@ const EmailSection: React.FC = () => {
 
     setVerifying(true);
     try {
-      // Verified API from @clerk/types:
-      // startVerification takes { level: 'first_factor' | 'second_factor' | 'multi_factor' }
-      // attemptFirstFactorVerification takes PasswordAttempt = { strategy: 'password', password: string }
       await session.startVerification({ level: 'first_factor' });
       await session.attemptFirstFactorVerification({ strategy: 'password', password: password.trim() });
 
-      // Session is now elevated — retry
       const created = await user.createEmailAddress({ email: newEmail.trim() });
       await created.prepareVerification({ strategy: 'email_code' });
       setPending(created);
       setPassword('');
       setStep('verifying');
     } catch (err) {
-      setPwdError(clerkMsg(err, 'كلمة المرور غير صحيحة. حاولي مرة أخرى.'));
+      setPwdError(translateClerkError(err, 'كلمة المرور غير صحيحة. حاولي مرة أخرى.'));
     } finally {
       setVerifying(false);
     }
@@ -126,7 +121,7 @@ const EmailSection: React.FC = () => {
         setError('رمز التحقق غير صحيح.');
       }
     } catch (err) {
-      setError(clerkMsg(err, 'رمز التحقق غير صحيح.'));
+      setError(translateClerkError(err, 'رمز التحقق غير صحيح.'));
     } finally {
       setSaving(false);
     }
@@ -217,7 +212,7 @@ const EmailSection: React.FC = () => {
             {pwdError && <p className={styles.fieldError}>{pwdError}</p>}
           </div>
           <div className={styles.actionRow}>
-            <button type="button" className={styles.primaryBtn} onClick={handleReverify} disabled={verifying}>
+            <button type="button" className={shared.btnPrimary} onClick={handleReverify} disabled={verifying}>
               {verifying ? '⏳ جارٍ التحقق…' : 'تأكيد'}
             </button>
             <button type="button" className={styles.ghostBtn} onClick={handleReset} disabled={verifying}>إلغاء</button>
@@ -242,7 +237,7 @@ const EmailSection: React.FC = () => {
           />
           {error && <p className={styles.fieldError}>{error}</p>}
           <div className={styles.actionRow}>
-            <button type="button" className={styles.primaryBtn} onClick={handleVerify} disabled={saving}>
+            <button type="button" className={shared.btnPrimary} onClick={handleVerify} disabled={saving}>
               {saving ? '⏳ جارٍ التحقق…' : 'تأكيد الرمز'}
             </button>
             <button type="button" className={styles.ghostBtn} disabled={saving}

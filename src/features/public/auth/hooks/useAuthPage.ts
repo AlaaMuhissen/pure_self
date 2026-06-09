@@ -15,39 +15,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth, useSignIn, useSignUp, useUser } from '@clerk/clerk-react';
+import { CLERK_ERRORS } from '../../../../constants';
 
 // ─────────────────────────────────────────
 // Error translation
 // ─────────────────────────────────────────
 
-const CLERK_ERRORS: Record<string, string> = {
-  'Username must be between 4 and 64 characters long.':
-    'يجب أن يكون اسم المستخدم بين 4 و 64 حرفاً.',
-  'Password is too short':
-    'كلمة المرور قصيرة جداً.',
-  'Password has been found in an online data breach':
-    'كلمة المرور غير آمنة، يرجى اختيار كلمة مرور أخرى.',
-  'Password has been found in an online data breach. For account safety, please use a different password.':
-    'كلمة المرور غير آمنة، يرجى اختيار كلمة مرور أخرى.',
-  'That username is taken. Please try another.':
-    'اسم المستخدم مستخدم بالفعل.',
-  'Password is incorrect. Try again, or use another method.':
-    'كلمة المرور غير صحيحة. جربي مرة أخرى، أو استخدمي طريقة أخرى.',
-  "Couldn't find your account.":
-    'تعذر العثور على حسابك. يرجى التحقق من اسم المستخدم أو البريد الإلكتروني وإعادة المحاولة.',
-  'Identifier is invalid':
-    'اسم المستخدم أو كلمة المرور غير صحيحة.',
-  'Password is incorrect':
-    'كلمة المرور غير صحيحة.',
-  'Session already exists':
-    'يوجد تسجيل دخول بالفعل.',
-  'Please enter a valid username':
-    'يرجى إدخال اسم مستخدم صحيح.',
-  'Form param password is required':
-    'كلمة المرور مطلوبة.',
-  'Form param username is required':
-    'اسم المستخدم مطلوب.',
-};
 
 function translateClerkError(message: string): string {
   return CLERK_ERRORS[message] ?? message;

@@ -2,24 +2,27 @@
  * ProfileInfoSection.tsx — features/user/edit-profile/components
  *
  * The "المعلومات الشخصية" section card on EditProfilePage.
- * Contains name + username fields and the save button.
+ * Contains name + username fields, save button, and inline feedback.
  */
 
 import React from 'react';
 import shared from '../../shared/styles/user.module.css';
-
+import AlertBanner from '../../shared/components/AlertBanner';
 
 interface Props {
   name: string;
   username: string;
   saving: boolean;
+  error: string;
+  success: string;
   onNameChange: (v: string) => void;
   onUsernameChange: (v: string) => void;
   onSave: () => void;
 }
 
 const ProfileInfoSection: React.FC<Props> = ({
-  name, username, saving, onNameChange, onUsernameChange, onSave,
+  name, username, saving, error, success,
+  onNameChange, onUsernameChange, onSave,
 }) => (
   <section className={shared.sectionCard}>
     <div className={shared.sectionHead}>
@@ -50,6 +53,10 @@ const ProfileInfoSection: React.FC<Props> = ({
         />
       </div>
     </div>
+
+    {/* Inline feedback — scoped to this section */}
+    <AlertBanner type="error"   message={error}   />
+    <AlertBanner type="success" message={success} />
 
     <div className={shared.sectionActions}>
       <button className={shared.btnPrimary} disabled={saving} onClick={onSave}>

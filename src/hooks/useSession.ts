@@ -1,3 +1,9 @@
+/**
+ * useSession.ts — src/hooks
+ *
+ * Hook for accessing SessionContext. Import this instead of the context directly.
+ */
+
 import { useContext } from "react";
 import { SessionContext } from "../app/context/SessionContext";
 

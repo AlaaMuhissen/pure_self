@@ -3,16 +3,21 @@
  *
  * The "كلمة المرور" section card on EditProfilePage.
  * Three password fields: current, new, confirm.
+ * Inline error/success banners — feedback appears inside the card,
+ * not at the page top.
  */
 
 import React from 'react';
 import shared from '../../shared/styles/user.module.css';
+import AlertBanner from '../../shared/components/AlertBanner';
 
 interface Props {
   currentPassword: string;
   newPassword: string;
   confirmPassword: string;
   saving: boolean;
+  error: string;
+  success: string;
   onCurrentChange: (v: string) => void;
   onNewChange: (v: string) => void;
   onConfirmChange: (v: string) => void;
@@ -21,6 +26,7 @@ interface Props {
 
 const PasswordSection: React.FC<Props> = ({
   currentPassword, newPassword, confirmPassword, saving,
+  error, success,
   onCurrentChange, onNewChange, onConfirmChange, onSave,
 }) => (
   <section className={shared.sectionCard}>
@@ -65,6 +71,10 @@ const PasswordSection: React.FC<Props> = ({
         />
       </div>
     </div>
+
+    {/* Inline feedback — scoped to this section */}
+    <AlertBanner type="error"   message={error}   />
+    <AlertBanner type="success" message={success} />
 
     <div className={shared.sectionActions}>
       <button className={shared.btnPrimary} disabled={saving} onClick={onSave}>
