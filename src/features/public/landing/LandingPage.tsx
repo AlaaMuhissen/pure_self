@@ -69,7 +69,7 @@ const LandingPage: React.FC = () => {
           {/* App logo */}
           <motion.div variants={itemVariants} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 16 }}>
             <img
-              src="/ana_logo.png"
+              src="/ana_logo_2.jpeg"
               alt="أنا"
               style={{ width: 'clamp(200px, 90vw, 320px)', height: 'auto', borderRadius: 24 }}
             />
