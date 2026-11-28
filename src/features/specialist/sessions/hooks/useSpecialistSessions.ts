@@ -9,24 +9,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { useAuth } from '@clerk/clerk-react';
 import { getErrorMessage } from '../../../../lib/error';
 import type { BookingStatus, SpecialistBookingRow } from '../../../../types';
-import { API_BASE } from '../../../../constants';
+import { apiFetchWithToken as apiFetch } from '../../../../lib/api';
 
-// Local apiFetch — sessions page uses its own auth-required fetcher
-async function apiFetch<T>(path: string, token: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_BASE}${path}`, {
-    ...init,
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`,
-      ...init?.headers,
-    },
-  });
-  if (!res.ok) {
-    const msg = await res.text().catch(() => '');
-    throw new Error(msg || `Request failed: ${res.status}`);
-  }
-  return res.json() as Promise<T>;
-}
 
 export const SESSION_FILTERS = [
   { label: 'الكل',          value: 'ALL'       as const, icon: '✦'  },

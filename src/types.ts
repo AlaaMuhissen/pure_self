@@ -138,15 +138,8 @@ export type BookDetails    = ContentBookDetails;
 export type ArticleDetails = ContentArticleDetails;
 export type SessionDetails = ContentSessionDetails;
 
-/** @deprecated Use ContentDetails instead */
-export type ContentWithDetails = {
-  item:    ContentItem;
-  details: ContentDetails;
-};
-
 export type ContentListParams = {
   type?:      ContentType;
-  published?: boolean;
   freeOnly?:  boolean;
   q?:         string;
   limit?:     number;
@@ -247,7 +240,6 @@ export type SpecialistRow = {
   tags:          string[] | null;
   hourly_price:  number | null;
   name:          string | null;
-  email:         string | null;
   profile_image: string | null;
 };
 
@@ -311,7 +303,6 @@ export type PatientReportRow = {
 
 export type PatientProfileRow = {
   user_id:              string;
-  notes:                string | null;
   default_session_link: string | null;
   specialist_id?:       string | null;
 };
@@ -331,6 +322,7 @@ export type ContentRow = {
   title:    string;
   type:     ContentType;
   price?:   number | null;
+  currency?: string | null;
   is_free?: boolean;
 };
 

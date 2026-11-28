@@ -5,7 +5,7 @@
  *  - Date range state (from / to) with "this week" shortcut
  *  - Schedule fetch: GET /specialistSchedules/schedule?from=&to=
  *  - Active day selection + derived active sessions
- *  - Booking status update: PATCH /bookings/:id/status
+ *  - Booking status update: PATCH /bookings/:id/status (creates calendar event + email on confirm)
  *  - Reports drawer: lazy-load patient reports, save new report
  *  - Report detail modal: fetch single report, edit, save patch
  *
@@ -201,14 +201,14 @@ export function useDashboard() {
       setReportModalOpen(true); setReportDetailLoading(true); setReportDetails(null);
       const token = await getToken();
       if (!token) throw new Error('Missing token');
-      const data = await apiFetch<{ ok: boolean; report: ReportDetails }>(
+      const data = await apiFetch<{ ok: boolean; item: ReportDetails }>(
         `/specialist/reports/${reportId}`,
         { headers: { Authorization: `Bearer ${token}` } },
       );
-      setReportDetails(data.report);
+      setReportDetails(data.item);
       setEditingReport(false);
-      setEditSummary(data.report.summary ?? '');
-      setEditRecs(data.report.recommendations ?? '');
+      setEditSummary(data.item.summary ?? '');
+      setEditRecs(data.item.recommendations ?? '');
     } catch (e: unknown) { setErr(getErrorMessage(e, 'Failed to load report details')); }
     finally { setReportDetailLoading(false); }
   };

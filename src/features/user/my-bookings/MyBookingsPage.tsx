@@ -116,7 +116,7 @@ const MyBookingsPage: React.FC = () => {
           <AnimatePresence mode="popLayout">
             {b.filtered.map((booking, idx) => {
               const meta      = STATUS_META[booking.status] ?? STATUS_META.pending;
-              const canCancel = booking.status !== 'cancelled' && booking.status !== 'completed';
+              const canCancel = b.canCancel(booking);
 
               return (
                 <motion.div
@@ -171,9 +171,16 @@ const MyBookingsPage: React.FC = () => {
 
                   {/* Actions */}
                   <div className={styles.cardActions}>
-                    <button className={styles.actionDetails} disabled>
-                      التفاصيل
-                    </button>
+                    {booking.status === 'confirmed' && booking.google_meet_url && (
+                      <a
+                        className={styles.actionDetails}
+                        href={booking.google_meet_url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        رابط الجلسة
+                      </a>
+                    )}
                     <button
                       className={styles.actionCancel}
                       onClick={() => b.cancelBooking(booking.id)}

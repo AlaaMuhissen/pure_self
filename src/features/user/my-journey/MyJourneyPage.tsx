@@ -103,7 +103,11 @@ const MyJourneyPage: React.FC = () => {
               transition={{ delay: 0.3, duration: 1.2, ease: 'easeOut' }}
             />
           </div>
-          <p className={styles.heroHint}>بقي القليل لتصلي للمستوى التالي ✨</p>
+          <p className={styles.heroHint}>
+            {stats.toNextLevel > 0
+              ? `أكملي ${stats.toNextLevel} محتوى أو جلسة للوصول للمستوى التالي ✨`
+              : 'وصلتِ لأعلى مستوى ✨'}
+          </p>
         </motion.div>
 
         {/* Mini: sessions */}

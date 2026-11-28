@@ -3,8 +3,8 @@
  *
  * All logic for HomePage:
  *  - Filter + search state
- *  - Content access check per item (individual purchase)
- *  - Ratings fetch for all content items
+ *  - Individually granted content (GET /me/content-access, one request)
+ *  - Ratings for all content items (GET /content/ratings, one request)
  *  - Loading states
  *
  * Admin behaviour:
@@ -30,16 +30,15 @@ export const FILTERS = [
 ] satisfies { label: string; value: ContentType | 'ALL'; icon: string }[];
 
 export function useHome() {
-  const { contentLibrary: sessionLibrary, appUser } = useSession();
+  const { contentLibrary: sessionLibrary, appUser, isLoadingContent } = useSession();
   const { getToken } = useAuth();
 
   const isAdmin = appUser?.role === 'admin';
 
   const [activeFilter,   setActiveFilter]   = useState<ContentType | 'ALL'>('ALL');
   const [searchQuery,    setSearchQuery]     = useState('');
-  const [libraryLoading, setLibraryLoading]  = useState(true);
   const [ratingsLoading, setRatingsLoading]  = useState(true);
-  const [contentAccess,  setContentAccess]   = useState<Record<string, boolean>>({});
+  const [grantedIds,     setGrantedIds]      = useState<Set<string>>(new Set());
   const [ratingsMap,     setRatingsMap]      = useState<Record<string, RatingSummary>>({});
 
   // Admin-only: full library including drafts fetched from /admin/content
@@ -83,66 +82,51 @@ export function useHome() {
     }
   }, [isAdmin, fetchAdminLibrary]);
 
-  // ── Stop skeleton once library arrives ───────────────────
-  useEffect(() => {
-    if (isAdmin) {
-      setLibraryLoading(adminLibLoading);
-    } else if (sessionLibrary.length > 0) {
-      setLibraryLoading(false);
-    }
-  }, [isAdmin, adminLibLoading, sessionLibrary]);
+  // ── Loading state ─────────────────────────────────────────
+  // Non-admins: the session library's own loading flag (so an empty library
+  // or a failed fetch doesn't leave the skeleton up forever).
+  const libraryLoading = isAdmin ? adminLibLoading : isLoadingContent;
 
-  // ── Per-item access check ─────────────────────────────────
+  // ── Individually granted content (one request) ────────────
   useEffect(() => {
-    if (!appUser || library.length === 0) return;
+    if (!appUser) { setGrantedIds(new Set()); return; }
     let cancelled = false;
 
     (async () => {
-      const token = await getToken().catch(() => null);
-      if (!token) return;
-
-      const entries = await Promise.all(
-        library.map(async item => {
-          try {
-            const res = await apiFetch<{ access?: boolean }>(`/content/${item.id}`, {
-              headers: { Authorization: `Bearer ${token}` },
-            });
-            return [item.id, res.access === true] as const;
-          } catch {
-            return [item.id, false] as const;
-          }
-        }),
-      );
-      if (!cancelled) setContentAccess(Object.fromEntries(entries));
-    })();
-
-    return () => { cancelled = true; };
-  }, [appUser, library, getToken]);
-
-  // ── Ratings for all items ─────────────────────────────────
-  useEffect(() => {
-    if (library.length === 0) return;
-    let cancelled = false;
-
-    (async () => {
-      const entries = await Promise.all(
-        library.map(async item => {
-          try {
-            const res = await apiFetch<{ stats: RatingSummary }>(`/content/${item.id}/reviews`);
-            return [item.id, res?.stats ?? { avg_rating: null, review_count: 0 }] as const;
-          } catch {
-            return [item.id, { avg_rating: null, review_count: 0 }] as const;
-          }
-        }),
-      );
-      if (!cancelled) {
-        setRatingsMap(Object.fromEntries(entries));
-        setRatingsLoading(false);
+      try {
+        const token = await getToken();
+        if (!token) return;
+        const res = await apiFetch<{ items: string[] }>('/me/content-access', {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (!cancelled) setGrantedIds(new Set(res.items ?? []));
+      } catch {
+        if (!cancelled) setGrantedIds(new Set());
       }
     })();
 
     return () => { cancelled = true; };
-  }, [library]);
+  }, [appUser, getToken]);
+
+  // ── Ratings for every item (one request) ──────────────────
+  useEffect(() => {
+    let cancelled = false;
+
+    (async () => {
+      try {
+        const res = await apiFetch<{ items: (RatingSummary & { content_id: string })[] }>('/content/ratings');
+        if (cancelled) return;
+        setRatingsMap(Object.fromEntries(
+          (res.items ?? []).map(r => [r.content_id, { avg_rating: r.avg_rating, review_count: r.review_count }]),
+        ));
+      } catch { /* ratings are decorative */ }
+      finally {
+        if (!cancelled) setRatingsLoading(false);
+      }
+    })();
+
+    return () => { cancelled = true; };
+  }, []);
 
   // ── Filtered + searched library ───────────────────────────
   const filteredLibrary = useMemo(() => {
@@ -160,7 +144,7 @@ export function useHome() {
   // ── Helpers ───────────────────────────────────────────────
 
   const hasItemAccess = (itemId: string, isFree: boolean) =>
-    hasGlobalAccess || contentAccess[itemId] === true || isFree;
+    hasGlobalAccess || grantedIds.has(itemId) || isFree;
 
   /** Returns true when this item is a draft — admin-only UI can show a badge */
   const isDraft = (itemId: string) => {

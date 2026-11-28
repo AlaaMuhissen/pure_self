@@ -61,7 +61,6 @@ export const UI_STRINGS = {
   confirmBooking: 'تأكيد الحجز',
   monthlySubscription: 'اشتراك شهري',
   annualSubscription: 'اشتراك سنوي',
-  dollar: 'دولار',
   back: 'رجوع',
   save: 'حفظ',
   edit: 'تعديل',

@@ -8,14 +8,12 @@
  * Returns:
  *   items, loading, err  — specialists list
  *   trustItems           — why-choose-us items for the trust section
- *   user                 — current appUser (for subscriber discount)
  *   onBook               — navigate to /booking/:specialistUserId
  */
 
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@clerk/clerk-react';
-import { useSession } from '../../../../hooks/useSession';
 import { API_BASE } from '../../../../constants';
 import type { SpecialistRow, TrustItem } from '../../../../types';
 import { apiFetch } from '../../shared/api';
@@ -24,7 +22,6 @@ import { apiFetch } from '../../shared/api';
 export function usePrivateSection() {
   const navigate         = useNavigate();
   const { getToken }     = useAuth();
-  const { appUser: user } = useSession();
 
   const [items,      setItems]      = useState<SpecialistRow[]>([]);
   const [loading,    setLoading]    = useState(true);
@@ -64,5 +61,5 @@ export function usePrivateSection() {
   const onBook = (specialistUserId: string) =>
     navigate(`/booking/${specialistUserId}`);
 
-  return { items, loading, err, trustItems, user, onBook };
+  return { items, loading, err, trustItems, onBook };
 }

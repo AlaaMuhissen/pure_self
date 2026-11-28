@@ -2,6 +2,7 @@ import React from 'react';
 import type { AdminContentRow } from '../../../../types';
 import { TYPE_META, FALLBACK_IMAGE } from '../../constants';
 import styles from '../AdminDashboard.module.css';
+import { formatPrice } from '../../../../lib/currency';
 
 // ─── Skeleton loaders ────────────────────────────────────────────────────────
 
@@ -37,7 +38,7 @@ const PriceLabel: React.FC<{ item: AdminContentRow; style?: React.CSSProperties 
   <span className={`${styles.price} ${item.is_free ? styles.priceFree : ''}`} style={style}>
     {item.is_free
       ? '✓ مجاني'
-      : `${Number(item.price ?? 0).toFixed(2)} ${item.currency ?? 'JD'}`}
+      : formatPrice(item.price, item.currency)}
   </span>
 );
 

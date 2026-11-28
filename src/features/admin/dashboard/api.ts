@@ -6,28 +6,12 @@
  */
 
 import type { AdminContentFull, AdminContentRow } from '../../../types';
-import { API_BASE } from '../../../constants';
 
-// ─── Base fetcher (JSON) ──────────────────────────────────────────────────────
+import { apiFetchWithToken } from '../../../lib/api';
 
-export async function apiFetch<T>(
-  path: string,
-  token: string,
-  init?: RequestInit,
-): Promise<T> {
-  const res = await fetch(`${API_BASE}${path}`, {
-    ...init,
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`,
-      ...init?.headers,
-    },
-  });
-  if (!res.ok) {
-    const text = await res.text().catch(() => '');
-    throw new Error(text || `Request failed: ${res.status}`);
-  }
-  return res.json() as Promise<T>;
+/** Kept with the (path, token, init) signature used throughout this file. */
+function apiFetch<T>(path: string, token: string, init?: RequestInit): Promise<T> {
+  return apiFetchWithToken<T>(path, token, init);
 }
 
 // ─── Content library ──────────────────────────────────────────────────────────
@@ -86,17 +70,7 @@ export async function patchContentItemWithFiles(
   if (files.imageFile) form.append('image', files.imageFile);
   if (files.pdfFile)   form.append('pdf',   files.pdfFile);
 
-  const res = await fetch(`${API_BASE}/admin/content/${id}`, {
-    method: 'PATCH',
-    // ← No Content-Type header — browser sets multipart/form-data + boundary automatically
-    headers: { Authorization: `Bearer ${token}` },
-    body: form,
-  });
-
-  if (!res.ok) {
-    const text = await res.text().catch(() => '');
-    throw new Error(text || `Request failed: ${res.status}`);
-  }
+  await apiFetch(`/admin/content/${id}`, token, { method: 'PATCH', body: form });
 }
 
 /**
@@ -117,29 +91,15 @@ export async function createContentItem(
   if (pdfFile)   form.append('pdf',   pdfFile);
   if (imageFile) form.append('image', imageFile);
 
-  const res = await fetch(`${API_BASE}/admin/content`, {
-    method:  'POST',
-    headers: { Authorization: `Bearer ${token}` },
-    body:    form,
-  });
-
-  if (!res.ok) throw new Error(await res.text());
+  await apiFetch('/admin/content', token, { method: 'POST', body: form });
 }
 
 // ─── Stats ────────────────────────────────────────────────────────────────────
 
 export async function fetchSubscribersCount(token: string): Promise<number> {
-  const res = await fetch(`${API_BASE}/me/stats/subscribers`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-  if (!res.ok) throw new Error('Failed to fetch subscribers');
-  return (await res.json()).total;
+  return (await apiFetch<{ total: number }>('/me/stats/subscribers', token)).total;
 }
 
 export async function fetchTodaySessionsCount(token: string): Promise<number> {
-  const res = await fetch(`${API_BASE}/me/stats/today-sessions`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-  if (!res.ok) throw new Error('Failed to fetch today sessions');
-  return (await res.json()).total;
+  return (await apiFetch<{ total: number }>('/me/stats/today-sessions', token)).total;
 }

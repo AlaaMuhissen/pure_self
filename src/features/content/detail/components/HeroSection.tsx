@@ -15,6 +15,7 @@ import { UI_STRINGS } from '../../../../constants';
 import type { ContentItem } from '../../../../types';
 import styles from '../detail.module.css';
 import shared from '../../shared/content.module.css';
+import { formatPrice } from '../../../../lib/currency';
 
 interface Props {
   item: ContentItem;
@@ -60,9 +61,7 @@ const HeroSection: React.FC<Props> = ({
             <span className={`${styles.badge} ${styles.badgeFree}`}>مجاني ✓</span>
           ) : (
             <span className={`${styles.badge} ${styles.badgePrice}`}>
-              {priceNumber != null
-                ? `${priceNumber} ${item.currency ?? 'dollar'}`
-                : `— ${item.currency ?? 'dollar'}`}
+              {priceNumber != null ? formatPrice(priceNumber, item.currency) : '—'}
             </span>
           )}
         </div>

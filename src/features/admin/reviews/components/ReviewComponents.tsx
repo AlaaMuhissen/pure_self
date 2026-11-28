@@ -237,7 +237,6 @@ interface ReviewsListProps {
   reviewsPage: number;
   deleting: string | null;
   confirmId: string | null;
-  selectedContent: string | 'ALL';
   onSetConfirmId: (id: string | null) => void;
   onDelete: (reviewId: string, contentId: string) => void;
   onLoadMore: () => void;
@@ -245,7 +244,7 @@ interface ReviewsListProps {
 
 export const ReviewsList: React.FC<ReviewsListProps> = ({
   filtered, allReviews, loading, loadingMore,
-  reviewsPage, deleting, confirmId, selectedContent,
+  reviewsPage, deleting, confirmId,
   onSetConfirmId, onDelete, onLoadMore,
 }) => {
   const navigate = useNavigate();
@@ -258,11 +257,11 @@ export const ReviewsList: React.FC<ReviewsListProps> = ({
         <span className={styles.countPill}>{filtered.length} تقييم</span>
       </div>
 
-      {/* Nudge: prompt user to click a content card when nothing is loaded yet */}
-      {selectedContent === 'ALL' && allReviews.length === 0 && !loading && (
+      {/* Empty state: no reviews on the platform yet */}
+      {allReviews.length === 0 && !loading && (
         <div className={styles.nudge}>
           <span>💡</span>
-          انقري على بطاقة محتوى أعلاه لتحميل تقييماتها وعرضها هنا
+          لا توجد تقييمات بعد
         </div>
       )}
 

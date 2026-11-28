@@ -12,9 +12,10 @@
  *   ReportsTab   — fmtDateAr
  */
 
-/** "YYYY-MM-DD" — for API date params and map keys. */
+/** "YYYY-MM-DD" in the browser's local time zone (for API date params and map keys). */
 export function toYmd(d: Date): string {
-  return d.toISOString().slice(0, 10);
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
 
 /** Returns a new Date offset by n days. */
@@ -35,7 +36,10 @@ export function fmtTimeRange(starts: string, ends: string): string {
 /** Arabic short date: "السبت، ٢٤ مايو" */
 export function fmtDateAr(dt: string): string {
   try {
-    return new Date(dt).toLocaleDateString('ar-SA', {
+    const date = /^\d{4}-\d{2}-\d{2}$/.test(dt)
+      ? new Date(Number(dt.slice(0, 4)), Number(dt.slice(5, 7)) - 1, Number(dt.slice(8, 10)))
+      : new Date(dt);
+    return date.toLocaleDateString('ar-SA', {
       weekday: 'short', month: 'short', day: 'numeric',
     });
   } catch { return dt; }
@@ -44,7 +48,9 @@ export function fmtDateAr(dt: string): string {
 /** Arabic full weekday + date: "السبت، ٢٤ مايو ٢٠٢٥" */
 export function fmtDayLong(dateStr: string): string {
   try {
-    return new Date(dateStr).toLocaleDateString('ar-SA', {
+    // "YYYY-MM-DD" → local midnight (new Date("YYYY-MM-DD") would be UTC)
+    const [y, m, d] = dateStr.slice(0, 10).split('-').map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString('ar-SA', {
       weekday: 'long', year: 'numeric', month: 'long', day: '2-digit',
     });
   } catch { return dateStr; }

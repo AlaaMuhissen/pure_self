@@ -12,6 +12,7 @@ import type { ApiResponse, AppUser, ContentItem } from '../../types';
 import { apiFetch }              from '../../lib/api';
 import { fetchPublishedContent } from '../../features/content/contentApi';
 import { SessionContext }        from '../context/SessionContext';
+import { normalizeCurrency } from '../../lib/currency';
 
 function getErrorMessage(error: unknown, fallback: string) {
   return error instanceof Error ? error.message : fallback;
@@ -91,7 +92,7 @@ export const SessionProvider = ({ children }: { children: React.ReactNode }) => 
         price:        item.price == null ? null
                         : typeof item.price === 'number' ? item.price
                         : Number(item.price),
-        currency:     item.currency     ?? 'dollar',
+        currency:     normalizeCurrency(item.currency),
         is_free:      item.is_free      ?? false,
         preview_body: item.preview_body ?? null,
         content_body: item.content_body ?? null,

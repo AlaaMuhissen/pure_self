@@ -21,9 +21,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import type { ContentItem, RatingSummary } from '../../../../types';
-import { UI_STRINGS } from '../../../../constants';
 import styles from '../home.module.css';
 import shared from '../../shared/styles/public.module.css';
+import { formatPrice } from '../../../../lib/currency';
 
 // ─────────────────────────────────────────
 // Type-specific visual effects
@@ -217,7 +217,7 @@ const ContentCard: React.FC<Props> = ({
             ) : item.type === 'session' ? (
               <span className={styles.priceSession}>احجزي الآن ←</span>
             ) : (
-              <span>{item.price ?? 0} {UI_STRINGS.dollar}</span>
+              <span>{formatPrice(item.price, item.currency)}</span>
             )}
           </div>
         </div>

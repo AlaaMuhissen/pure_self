@@ -18,9 +18,16 @@ interface Props {
   canSeeFull: boolean;
   showBuyButton: boolean;
   onBuyWhatsapp: () => void;
+  /** null = progress not tracked (signed out / no access) */
+  progressStatus: 'not_started' | 'in_progress' | 'completed' | null;
+  savingProgress: boolean;
+  onMarkCompleted: () => void;
 }
 
-const ContentBody: React.FC<Props> = ({ item, canSeeFull, showBuyButton, onBuyWhatsapp }) => {
+const ContentBody: React.FC<Props> = ({
+  item, canSeeFull, showBuyButton, onBuyWhatsapp,
+  progressStatus, savingProgress, onMarkCompleted,
+}) => {
   const navigate = useNavigate();
 
   return (
@@ -60,7 +67,24 @@ const ContentBody: React.FC<Props> = ({ item, canSeeFull, showBuyButton, onBuyWh
         </div>
         <div className={styles.sectionBody}>
           {canSeeFull ? (
-            <div className={styles.prose}>{item.content_body ?? '—'}</div>
+            <>
+              <div className={styles.prose}>{item.content_body ?? '—'}</div>
+              {progressStatus && (
+                <div style={{ marginTop: 18, display: 'flex', justifyContent: 'flex-end' }}>
+                  {progressStatus === 'completed' ? (
+                    <span className={`${styles.statusPill} ${styles.pillOpen}`}>أكملتِ هذا المحتوى ✓</span>
+                  ) : (
+                    <button
+                      className={shared.btnOutline}
+                      onClick={onMarkCompleted}
+                      disabled={savingProgress}
+                    >
+                      {savingProgress ? 'جارٍ الحفظ...' : 'تحديد كمكتمل ✓'}
+                    </button>
+                  )}
+                </div>
+              )}
+            </>
           ) : (
             // Upgrade CTA when locked
             <div className={styles.upgradeBox}>

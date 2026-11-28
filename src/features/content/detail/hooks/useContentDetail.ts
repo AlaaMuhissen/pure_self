@@ -31,6 +31,7 @@ import type {
   ContentItem,
 } from '../../../../types';
 import { apiFetch } from '../../../../lib/api';
+import { formatPrice, normalizeCurrency } from '../../../../lib/currency';
 
 export const TYPE_META: Record<string, { label: string; icon: string; color: string }> = {
   video:   { label: 'فيديو',      icon: '🎬', color: '#8C6A5D' },
@@ -85,7 +86,7 @@ export function useContentDetail({ contentId, isAdmin, isSpecialist }: Params) {
           description:  api.description  ?? null,
           image_url:    api.image_url    ?? null,
           price:        toNumber(api.price),
-          currency:     api.currency     ?? 'dollar',
+          currency:     normalizeCurrency(api.currency),
           is_free:      api.is_free      ?? false,
           preview_body: api.preview_body ?? null,
           content_body: api.content_body ?? null,
@@ -168,8 +169,8 @@ export function useContentDetail({ contentId, isAdmin, isSpecialist }: Params) {
   const sessionPriceLabel = useMemo(() => {
     if (!item) return '';
     return priceNumber != null
-      ? `${priceNumber} ${item.currency ?? 'dollar'}`
-      : `— ${item.currency ?? 'dollar'}`;
+      ? formatPrice(priceNumber, item.currency)
+      : '—';
   }, [item, priceNumber]);
 
   return {

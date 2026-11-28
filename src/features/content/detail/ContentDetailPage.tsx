@@ -24,6 +24,7 @@ import { useSession } from '../../../hooks/useSession';
 import { useContentDetail } from './hooks/useContentDetail';
 import { useReviews }       from '../shared/hooks/useReviews';
 import { useCanReview }     from '../shared/hooks/useCanReview';
+import { useProgress }      from './hooks/useProgress';
 
 import HeroSection    from './components/HeroSection';
 import ContentBody    from './components/ContentBody';
@@ -48,6 +49,10 @@ const ContentDetailPage: React.FC = () => {
   // ── Data hooks ──
   const detail = useContentDetail({ contentId: id, isAdmin, isSpecialist });
   const reviews = useReviews(id, appUser?.id);
+  const progress = useProgress({
+    contentId: id,
+    enabled:   !detail.loading && detail.canSeeFull && !detail.isSession,
+  });
   const { canReview } = useCanReview({
     contentId:    id,
     userId:       appUser?.id,
@@ -152,6 +157,9 @@ const ContentDetailPage: React.FC = () => {
               canSeeFull={detail.canSeeFull}
               showBuyButton={detail.showBuyButton}
               onBuyWhatsapp={() => openWhatsAppBuy(item.title)}
+              progressStatus={progress.canTrack ? progress.status : null}
+              savingProgress={progress.saving}
+              onMarkCompleted={progress.markCompleted}
             />
           )}
 

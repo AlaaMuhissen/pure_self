@@ -25,6 +25,7 @@ import {
   createContentItem,
 } from '../api';
 import { DEFAULT_FORM_VALUES, buildTypeChangePayload, buildSubmitPayload } from '../../constants';
+import { normalizeCurrency } from '../../../../lib/currency';
 
 export function useContentForm(onSuccess: () => Promise<void>) {
   const { getToken } = useAuth();
@@ -119,7 +120,7 @@ export function useContentForm(onSuccess: () => Promise<void>) {
         description:     full.description      ?? '',
         image_url:       full.image_url         ?? '',
         price:           full.price             ?? 0,
-        currency:        full.currency          ?? 'JD',
+        currency:        normalizeCurrency(full.currency),
         is_free:         full.is_free           ?? false,
         is_published:    full.is_published      ?? true,
         preview_body:    full.preview_body      ?? '',
@@ -172,16 +173,17 @@ export function useContentForm(onSuccess: () => Promise<void>) {
 
       if (isEditing && editingId) {
         const hasNewFiles = !!imageFile || !!pdfFile;
+        // The PATCH endpoint takes base + detail fields in one flat object
+        // (sending only `payload` used to drop article/book detail edits).
+        const patchBody = { ...payload, ...details };
 
         if (hasNewFiles) {
-          // Send as FormData so files travel with the patch
-          await patchContentItemWithFiles(token, editingId, payload, {
+          await patchContentItemWithFiles(token, editingId, patchBody, {
             imageFile: imageFile ?? null,
             pdfFile:   pdfFile   ?? null,
           });
         } else {
-          // Text-only edit — plain JSON is fine
-          await patchContentItem(token, editingId, payload);
+          await patchContentItem(token, editingId, patchBody);
         }
       } else {
         // Create — always FormData

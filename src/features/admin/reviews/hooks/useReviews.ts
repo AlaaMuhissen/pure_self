@@ -1,154 +1,82 @@
 /**
- * useReviews.ts — features/reviews/hooks
+ * useReviews.ts — features/admin/reviews/hooks
  *
- * Manages all server state for the reviews page:
- * loading, per-content stats, the flat reviews list, and delete.
- *
- * Loading strategy (two-phase):
- *   Phase 1 (mount): fetch all content + reviews in parallel.
- *                    Populates both contentStats and allReviews immediately.
- *   Phase 2 (on-demand): if a content card is clicked and its reviews
- *                    weren't loaded in phase 1, fetch them lazily.
- *                    loadedContentIds tracks what's already fetched.
+ * Server state for the admin reviews page: every review (one request),
+ * per-content stats derived from them, and delete.
  *
  * Returns:
- *   contentStats    — one stat entry per content with reviews
- *   allReviews      — flat list of every review (from all content)
- *   loading         — true during phase 1
- *   loadingReviews  — true during phase 2 lazy load
+ *   contentStats    — one stat entry per content item with reviews
+ *   allReviews      — flat list of every review, newest first
+ *   loading         — true while loading
  *   totalCount      — total content items (including those with no reviews)
- *   deleting        — reviewId currently being deleted
- *   confirmId       — reviewId waiting for delete confirmation
- *   setConfirmId
- *   loadForContent  — triggers phase 2 for a specific content id
+ *   deleting, confirmId, setConfirmId
  *   remove          — deletes a review and updates local state
  */
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAuth } from '@clerk/clerk-react';
 import type { ContentStat, ReviewItem } from '../../../../types';
-import { fetchContentList, fetchReviewsForContent, deleteReview } from '../api';
+import { fetchAllReviews, deleteReview } from '../api';
 import { useToast } from '../../dashboard/hooks/useToast';
+
+/** Builds one stat card per content item from the flat review list. */
+function buildStats(reviews: ReviewItem[]): ContentStat[] {
+  const map = new Map<string, ContentStat>();
+  for (const r of reviews) {
+    const s = map.get(r.content_id) ?? {
+      content_id: r.content_id, content_title: r.content_title, content_type: r.content_type,
+      avg_rating: 0, review_count: 0, five: 0, four: 0, three: 0, two: 0, one: 0,
+    };
+    s.avg_rating += r.rating;
+    s.review_count += 1;
+    const key = (['one', 'two', 'three', 'four', 'five'] as const)[Math.min(Math.max(r.rating, 1), 5) - 1];
+    s[key] += 1;
+    map.set(r.content_id, s);
+  }
+  return [...map.values()]
+    .map(s => ({ ...s, avg_rating: Math.round((s.avg_rating / s.review_count) * 10) / 10 }))
+    .sort((a, b) => b.review_count - a.review_count);
+}
 
 export function useReviews() {
   const { getToken } = useAuth();
   const { showToast } = useToast();
 
-  const [contentStats,    setContentStats]    = useState<ContentStat[]>([]);
-  const [allReviews,      setAllReviews]      = useState<ReviewItem[]>([]);
-  const [loading,         setLoading]         = useState(true);
-  const [loadingReviews,  setLoadingReviews]  = useState(false);
-  const [totalCount,      setTotalCount]      = useState(0);
-  const [loadedIds,       setLoadedIds]       = useState<Set<string>>(new Set());
-  const [deleting,        setDeleting]        = useState<string | null>(null);
-  const [confirmId,       setConfirmId]       = useState<string | null>(null);
-
-  // ── Phase 1: load everything on mount ──────────────────────
+  const [allReviews, setAllReviews] = useState<ReviewItem[]>([]);
+  const [loading,    setLoading]    = useState(true);
+  const [totalCount, setTotalCount] = useState(0);
+  const [deleting,   setDeleting]   = useState<string | null>(null);
+  const [confirmId,  setConfirmId]  = useState<string | null>(null);
 
   const loadAll = useCallback(async () => {
     setLoading(true);
     try {
-      const token = await getToken().catch(() => null);
-
-      // Get the full content list first (lightweight request)
-      const items = await fetchContentList(token);
-      setTotalCount(items.length);
-
-      // Fetch reviews for all content in parallel
-      const results = await Promise.all(
-        items.map(c => fetchReviewsForContent(token, c)),
-      );
-
-      const valid = results.filter(Boolean) as { stat: ContentStat; reviews: ReviewItem[] }[];
-
-      // Sort stats by review count descending (most-reviewed first)
-      const stats = valid
-        .map(r => r.stat)
-        .sort((a, b) => b.review_count - a.review_count);
-
-      // Merge all reviews into one flat list, newest first
-      const reviews = valid
-        .flatMap(r => r.reviews)
-        .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
-
-      setContentStats(stats);
+      const token = await getToken();
+      if (!token) throw new Error('Missing token');
+      const { reviews, totalContent } = await fetchAllReviews(token);
       setAllReviews(reviews);
-      // Mark all as already loaded so clicking their cards won't re-fetch
-      setLoadedIds(new Set(stats.map(s => s.content_id)));
-    } finally {
-      setLoading(false);
-    }
-  }, [getToken]);
-
-  useEffect(() => { loadAll(); }, [loadAll]);
-
-  // ── Phase 2: lazy load for a specific content ──────────────
-
-  /**
-   * Loads reviews for one content item on demand.
-   * Skipped if reviews were already loaded in phase 1.
-   */
-  const loadForContent = useCallback(async (
-    contentId: string,
-    contentTitle: string,
-    contentType: string,
-  ) => {
-    if (loadedIds.has(contentId)) return; // already loaded — skip
-
-    setLoadingReviews(true);
-    try {
-      const token = await getToken().catch(() => null);
-      const result = await fetchReviewsForContent(token, { id: contentId, title: contentTitle, type: contentType });
-      if (!result) return;
-
-      // Update the stat card breakdown
-      setContentStats(prev =>
-        prev.map(s => s.content_id === contentId ? { ...s, ...result.stat } : s),
-      );
-
-      // Replace any existing reviews for this content with the fresh set
-      setAllReviews(prev => {
-        const others = prev.filter(r => r.content_id !== contentId);
-        return [...others, ...result.reviews]
-          .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime());
-      });
-
-      setLoadedIds(prev => new Set([...prev, contentId]));
+      setTotalCount(totalContent);
     } catch {
       showToast('فشل تحميل التقييمات', false);
     } finally {
-      setLoadingReviews(false);
+      setLoading(false);
     }
-  }, [getToken, loadedIds, showToast]);
+  }, [getToken, showToast]);
 
-  // ── Delete ─────────────────────────────────────────────────
+  useEffect(() => { loadAll(); }, [loadAll]);
+
+  const contentStats = useMemo(() => buildStats(allReviews), [allReviews]);
 
   const remove = async (reviewId: string, contentId: string) => {
     setDeleting(reviewId);
     try {
-      const token = await getToken().catch(() => null);
+      const token = await getToken();
+      if (!token) throw new Error('Missing token');
       await deleteReview(token, contentId, reviewId);
-
-      // Remove from flat list
       setAllReviews(prev => prev.filter(r => r.id !== reviewId));
-
-      // Update the stat card: decrement count and recalculate average
-      setContentStats(prev =>
-        prev.map(s => {
-          if (s.content_id !== contentId) return s;
-          const deleted  = allReviews.find(r => r.id === reviewId);
-          if (!deleted) return s;
-          const newCount = s.review_count - 1;
-          const newAvg   = newCount === 0
-            ? 0
-            : (s.avg_rating * s.review_count - deleted.rating) / newCount;
-          return { ...s, review_count: newCount, avg_rating: Math.round(newAvg * 10) / 10 };
-        }).filter(s => s.review_count > 0), // Remove stat cards with no reviews left
-      );
-
       showToast('تم حذف التقييم بنجاح ✓', true);
     } catch {
-      showToast('فشل الحذف، حاول مجدداً', false);
+      showToast('فشل الحذف، حاولي مجدداً', false);
     } finally {
       setDeleting(null);
       setConfirmId(null);
@@ -156,8 +84,8 @@ export function useReviews() {
   };
 
   return {
-    contentStats, allReviews, loading, loadingReviews, totalCount,
+    contentStats, allReviews, loading, totalCount,
     deleting, confirmId, setConfirmId,
-    loadForContent, remove,
+    remove,
   };
 }

@@ -4,7 +4,7 @@
  * All logic for MyBookingsPage:
  *  - Fetch the current user's bookings (GET /bookings/my)
  *  - Filter by status / upcoming
- *  - Cancel a booking (PATCH /bookings/:id)
+ *  - Cancel a booking (PATCH /bookings/:id/cancel)
  *
  * Returns everything the component needs — the page stays
  * pure composition.
@@ -12,7 +12,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAuth } from '@clerk/clerk-react';
-import { API_BASE } from '../../../../constants';
+import { apiFetchWithToken as apiFetch } from '../../../../lib/api';
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -27,7 +27,7 @@ export type MyBookingRow = {
   specialist_id: string;
   specialist_name?: string | null;
   specialist_image?: string | null;
-  payment_id?: string | null;
+  google_meet_url?: string | null;
 };
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -62,23 +62,6 @@ export function fmtDateOnly(iso: string): string {
   });
 }
 
-// ─── Local apiFetch ───────────────────────────────────────────────────────────
-
-async function apiFetch<T>(path: string, token: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_BASE}${path}`, {
-    ...init,
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`,
-      ...(init?.headers ?? {}),
-    },
-  });
-  if (!res.ok) {
-    const msg = await res.text().catch(() => '');
-    throw new Error(msg || `Request failed: ${res.status}`);
-  }
-  return res.json() as Promise<T>;
-}
 
 // ─── Hook ─────────────────────────────────────────────────────────────────────
 
@@ -113,7 +96,7 @@ export function useMyBookings() {
     const now = new Date();
     return items.filter(b => {
       const sessionDate = new Date(b.starts_at);
-      if (filter === 'upcoming')  return sessionDate >= now;
+      if (filter === 'upcoming')  return sessionDate >= now && (b.status === 'pending' || b.status === 'confirmed');
       if (filter === 'completed') return b.status === 'completed';
       if (filter === 'cancelled') return b.status === 'cancelled';
       if (filter === 'pending')   return b.status === 'pending'   && sessionDate >= now;
@@ -124,29 +107,35 @@ export function useMyBookings() {
 
   // ── Derived counts ──
   const upcomingCount = useMemo(
-    () => items.filter(b => new Date(b.starts_at) >= new Date()).length,
+    () => items.filter(b =>
+      new Date(b.starts_at) >= new Date() && (b.status === 'pending' || b.status === 'confirmed'),
+    ).length,
     [items],
   );
 
   // ── Cancel ──
   const cancelBooking = async (bookingId: string) => {
+    if (!confirm('هل تريدين إلغاء هذا الحجز؟')) return;
     try {
       setErr(null);
       const token = await getToken();
       if (!token) throw new Error('Missing auth token');
-      await apiFetch<{ ok: boolean }>(`/bookings/${bookingId}`, token, {
+      await apiFetch<{ ok: boolean }>(`/bookings/${bookingId}/cancel`, token, {
         method: 'PATCH',
-        body: JSON.stringify({ status: 'cancelled' }),
       });
       // Optimistic update — no need to re-fetch the whole list
       setItems(prev => prev.map(b => b.id === bookingId ? { ...b, status: 'cancelled' } : b));
     } catch (e: unknown) {
-      setErr((e as Error)?.message ?? 'Cancel failed');
+      setErr('تعذر إلغاء الحجز. يمكن إلغاء الحجوزات القادمة فقط.');
     }
   };
 
+  /** Matches the backend rule: pending/confirmed and not started yet. */
+  const canCancel = (b: MyBookingRow) =>
+    (b.status === 'pending' || b.status === 'confirmed') && new Date(b.starts_at) > new Date();
+
   return {
-    items, filtered, loading, err,
+    items, filtered, loading, err, canCancel,
     filter, setFilter,
     upcomingCount,
     cancelBooking,
