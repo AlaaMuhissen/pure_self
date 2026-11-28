@@ -1,0 +1,429 @@
+/**
+ * MemberPanel.tsx — admin/community/components
+ *
+ * Everything about one member: status, dates, payments, periods, private
+ * notes and change history, plus the actions (record payment, suspend,
+ * revoke, reactivate, void a period, add a note). Every action goes through
+ * the API, which writes the audit log.
+ */
+
+import React, { useCallback, useEffect, useState } from 'react';
+import { AnimatePresence } from 'framer-motion';
+import shared from '../../shared/admin.module.css';
+import styles from '../adminCommunity.module.css';
+import {
+  addNote,
+  fetchMemberDetail,
+  fetchSettings,
+  reactivateMember,
+  revokeMember,
+  suspendMember,
+  voidPeriod,
+  type CommunitySettings,
+  type MemberDetail,
+  type SuspendMode,
+} from '../../../community/api';
+import {
+  ACTION_LABEL,
+  METHOD_LABEL,
+  errMsg,
+  formatDate,
+  formatDateTime,
+  formatMoney,
+} from '../../../community/format';
+import { useTokenCall } from '../../../community/hooks/useTokenCall';
+import { useToast } from '../../dashboard/hooks/useToast';
+import Modal from './Modal';
+import PaymentForm from './PaymentForm';
+import StatusChip from './StatusChip';
+
+type Sub =
+  | { kind: 'payment' }
+  | { kind: 'suspend' }
+  | { kind: 'revoke' }
+  | { kind: 'reactivate' }
+  | { kind: 'void'; periodId: string; hasPayment: boolean };
+
+interface Props {
+  memberId: string;
+  onClose: () => void;
+  onChanged: () => void;
+}
+
+const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
+  const call = useTokenCall();
+  const { showToast } = useToast();
+
+  const [detail, setDetail] = useState<MemberDetail | null>(null);
+  const [settings, setSettings] = useState<CommunitySettings | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [sub, setSub] = useState<Sub | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  // Sub-form fields
+  const [reason, setReason] = useState('');
+  const [mode, setMode] = useState<SuspendMode>('keep_past');
+  const [voidPayment, setVoidPayment] = useState(true);
+  const [note, setNote] = useState('');
+
+  const load = useCallback(async () => {
+    try {
+      setError(null);
+      const [d, s] = await Promise.all([call(t => fetchMemberDetail(t, memberId)), call(fetchSettings)]);
+      setDetail(d);
+      setSettings(s);
+    } catch (e) {
+      setError(errMsg(e));
+    }
+  }, [call, memberId]);
+
+  useEffect(() => { void load(); }, [load]);
+
+  const openSub = (s: Sub) => {
+    setReason('');
+    setMode('keep_past');
+    setVoidPayment(true);
+    setSub(s);
+  };
+
+  const afterChange = async (msg: string) => {
+    showToast(msg, true);
+    setSub(null);
+    await load();
+    onChanged();
+  };
+
+  const run = async (fn: () => Promise<void>, msg: string) => {
+    setBusy(true);
+    try {
+      await fn();
+      await afterChange(msg);
+    } catch (e) {
+      showToast(errMsg(e), false);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const submitNote = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!note.trim()) return;
+    await run(async () => {
+      await call(t => addNote(t, memberId, note.trim()));
+      setNote('');
+    }, '✓ تمت إضافة الملاحظة');
+  };
+
+  if (error) {
+    return (
+      <Modal title="العضوة" onClose={onClose} className={styles.panel}>
+        <div className={shared.errorBanner}>⚠️ {error}</div>
+      </Modal>
+    );
+  }
+
+  if (!detail || !settings) {
+    return (
+      <Modal title="العضوة" onClose={onClose} className={styles.panel}>
+        <div className={shared.skeleton} style={{ height: 60, marginBottom: 12 }} />
+        <div className={shared.skeleton} style={{ height: 120 }} />
+      </Modal>
+    );
+  }
+
+  const m = detail.member;
+  const name = m.name || m.username || m.email || 'عضوة';
+  const statusKey = m.status === 'active' && m.expiring_soon ? 'expiring' : m.status;
+  const canPay = m.status !== 'revoked';
+  const canSuspend = m.status !== 'suspended' && m.status !== 'revoked';
+  const canReactivate = m.status === 'suspended' || m.status === 'revoked';
+
+  return (
+    <Modal title={name} onClose={onClose} className={styles.panel}>
+      <div className={styles.panelHead}>
+        {m.profile_image ? (
+          <img className={styles.avatar} src={m.profile_image} alt="" />
+        ) : (
+          <div className={styles.avatar} aria-hidden>{name.charAt(0)}</div>
+        )}
+        <div className={styles.rowMain}>
+          <div className={styles.rowSub}>{m.email}</div>
+        </div>
+        <StatusChip status={statusKey} />
+      </div>
+
+      {m.status_reason && (m.status === 'suspended' || m.status === 'revoked') && (
+        <div className={shared.errorBanner}>
+          {m.status === 'suspended'
+            ? `موقوفة (${m.suspend_mode === 'keep_past' ? 'ترى المحتوى السابق فقط' : 'لا ترى أي محتوى'}): `
+            : 'سبب الإلغاء: '}
+          {m.status_reason}
+        </div>
+      )}
+
+      <div className={styles.facts}>
+        <div className={styles.fact}>
+          <div className={styles.factLabel}>صالحة حتى</div>
+          <div className={styles.factValue}>{formatDate(m.entitled_until)}</div>
+        </div>
+        <div className={styles.fact}>
+          <div className={styles.factLabel}>طلبت الانضمام</div>
+          <div className={styles.factValue}>{formatDate(m.requested_at)}</div>
+        </div>
+        <div className={styles.fact}>
+          <div className={styles.factLabel}>عضوة منذ</div>
+          <div className={styles.factValue}>{formatDate(m.joined_at)}</div>
+        </div>
+        <div className={styles.fact}>
+          <div className={styles.factLabel}>وافقت على الشروط</div>
+          <div className={styles.factValue}>{m.terms_accepted_at ? formatDate(m.terms_accepted_at) : 'لا'}</div>
+        </div>
+      </div>
+
+      <div className={styles.actions}>
+        {canPay && (
+          <button className={shared.btnPrimary} onClick={() => openSub({ kind: 'payment' })}>
+            تسجيل دفعة
+          </button>
+        )}
+        {canSuspend && (
+          <button className={shared.btnOutline} onClick={() => openSub({ kind: 'suspend' })}>إيقاف مؤقت</button>
+        )}
+        {canReactivate && (
+          <button className={shared.btnOutline} onClick={() => openSub({ kind: 'reactivate' })}>إعادة التفعيل</button>
+        )}
+        {m.status !== 'revoked' && (
+          <button className={shared.btnDelete} onClick={() => openSub({ kind: 'revoke' })}>إلغاء العضوية</button>
+        )}
+      </div>
+
+      <section className={styles.section}>
+        <div className={styles.sectionHead}>الدفعات</div>
+        {detail.payments.length === 0 ? (
+          <div className={shared.hint}>لا توجد دفعات مسجّلة.</div>
+        ) : (
+          <div className={styles.tableWrap}>
+            <table className={styles.table}>
+              <thead>
+                <tr><th>التاريخ</th><th>المبلغ</th><th>الطريقة</th><th>سجّلتها</th></tr>
+              </thead>
+              <tbody>
+                {detail.payments.map(p => (
+                  <tr key={p.id} className={p.voided_at ? styles.voided : ''} title={p.void_reason ?? p.notes ?? ''}>
+                    <td>{formatDate(p.paid_at)}</td>
+                    <td>{formatMoney(p.amount, p.currency)}</td>
+                    <td>{METHOD_LABEL[p.method]}{p.reference ? ` · ${p.reference}` : ''}</td>
+                    <td>{p.voided_at ? 'ملغاة' : p.recorded_by_name ?? '—'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
+      <section className={styles.section}>
+        <div className={styles.sectionHead}>فترات الاشتراك</div>
+        {detail.periods.length === 0 ? (
+          <div className={shared.hint}>لا توجد فترات بعد.</div>
+        ) : (
+          <div className={styles.tableWrap}>
+            <table className={styles.table}>
+              <thead>
+                <tr><th>من</th><th>إلى</th><th></th></tr>
+              </thead>
+              <tbody>
+                {detail.periods.map(p => (
+                  <tr key={p.id} className={p.voided_at ? styles.voided : ''} title={p.void_reason ?? ''}>
+                    <td>{formatDate(p.starts_at)}</td>
+                    <td>{formatDate(p.ends_at)}</td>
+                    <td>
+                      {p.voided_at ? (
+                        <span className={shared.hint}>ملغاة</span>
+                      ) : (
+                        <button
+                          className={styles.linkBtn}
+                          onClick={() => openSub({ kind: 'void', periodId: p.id, hasPayment: Boolean(p.payment_id) })}
+                        >
+                          إلغاء الفترة
+                        </button>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
+      <section className={styles.section}>
+        <div className={styles.sectionHead}>ملاحظات خاصة</div>
+        {detail.notes.map(n => (
+          <div key={n.id} className={styles.note}>
+            {n.body}
+            <div className={styles.noteMeta}>{n.author_name ?? '—'} · {formatDateTime(n.created_at)}</div>
+          </div>
+        ))}
+        <form className={styles.inlineForm} onSubmit={submitNote}>
+          <textarea
+            className={shared.textarea}
+            value={note}
+            maxLength={4000}
+            onChange={e => setNote(e.target.value)}
+            placeholder="ملاحظة لا تراها العضوة..."
+            aria-label="ملاحظة جديدة"
+          />
+          <button className={shared.btnOutline} type="submit" disabled={busy || !note.trim()}>إضافة</button>
+        </form>
+      </section>
+
+      <section className={styles.section}>
+        <div className={styles.sectionHead}>سجل التغييرات</div>
+        <ul className={styles.timeline}>
+          {detail.activity.map(a => (
+            <li key={a.id}>
+              <span>{ACTION_LABEL[a.action] ?? a.action} · {a.actor_name ?? '—'}</span>
+              <span>{formatDateTime(a.created_at)}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <AnimatePresence>
+        {sub?.kind === 'payment' && (
+          <Modal title={`تسجيل دفعة: ${name}`} onClose={() => setSub(null)}>
+            <PaymentForm
+              memberId={memberId}
+              entitledUntil={m.entitled_until}
+              settings={settings}
+              onCancel={() => setSub(null)}
+              onDone={active => void afterChange(active ? '✓ تم تسجيل الدفعة وتفعيل العضوية' : '✓ تم تسجيل الدفعة')}
+            />
+          </Modal>
+        )}
+
+        {sub?.kind === 'suspend' && (
+          <Modal title="إيقاف العضوية مؤقتًا" onClose={() => setSub(null)}>
+            <form
+              className={styles.form}
+              onSubmit={e => {
+                e.preventDefault();
+                void run(() => call(t => suspendMember(t, memberId, mode, reason.trim())), '✓ تم إيقاف العضوية');
+              }}
+            >
+              <div className={styles.radioRow} role="radiogroup">
+                {([
+                  ['keep_past', 'ترى المحتوى السابق فقط', 'يبقى لها ما نُشر حتى اليوم، ولا ترى الجديد ولا تستطيع التعليق.'],
+                  ['block_all', 'إيقاف كامل', 'لا ترى أي محتوى حتى تعيدي تفعيلها.'],
+                ] as const).map(([value, title, desc]) => (
+                  <label key={value} className={`${styles.radio} ${mode === value ? styles.radioChecked : ''}`}>
+                    <input type="radio" name="mode" checked={mode === value} onChange={() => setMode(value)} />
+                    <span><strong>{title}</strong><br />{desc}</span>
+                  </label>
+                ))}
+              </div>
+              <div>
+                <label className={shared.label} htmlFor="sus-reason">السبب</label>
+                <textarea id="sus-reason" className={shared.textarea} style={{ minHeight: 70 }} required minLength={2}
+                  maxLength={500} value={reason} onChange={e => setReason(e.target.value)} />
+              </div>
+              <div className={styles.formFooter}>
+                <button className={shared.btnPrimary} type="submit" disabled={busy || reason.trim().length < 2}>
+                  {busy ? <span className={shared.spinner} /> : null} إيقاف
+                </button>
+                <button className={shared.btnOutline} type="button" onClick={() => setSub(null)}>إلغاء</button>
+              </div>
+            </form>
+          </Modal>
+        )}
+
+        {sub?.kind === 'revoke' && (
+          <Modal title="إلغاء العضوية" onClose={() => setSub(null)}>
+            <form
+              className={styles.form}
+              onSubmit={e => {
+                e.preventDefault();
+                void run(() => call(t => revokeMember(t, memberId, reason.trim())), '✓ تم إلغاء العضوية');
+              }}
+            >
+              <p className={shared.hint} style={{ fontSize: '0.84rem' }}>
+                لن ترى {name} أي محتوى ولن تستطيع التعليق. سجل الدفعات يبقى محفوظًا، ويمكنكِ إعادة تفعيلها لاحقًا.
+              </p>
+              <div>
+                <label className={shared.label} htmlFor="rev-reason">السبب</label>
+                <textarea id="rev-reason" className={shared.textarea} style={{ minHeight: 70 }} required minLength={2}
+                  maxLength={500} value={reason} onChange={e => setReason(e.target.value)} />
+              </div>
+              <div className={styles.formFooter}>
+                <button className={shared.btnDanger} type="submit" disabled={busy || reason.trim().length < 2}>
+                  {busy ? <span className={shared.spinner} /> : null} إلغاء العضوية
+                </button>
+                <button className={shared.btnOutline} type="button" onClick={() => setSub(null)}>رجوع</button>
+              </div>
+            </form>
+          </Modal>
+        )}
+
+        {sub?.kind === 'reactivate' && (
+          <Modal title="إعادة التفعيل" onClose={() => setSub(null)}>
+            <div className={styles.form}>
+              <p className={shared.hint} style={{ fontSize: '0.84rem' }}>
+                ستعود حالة العضوية حسب فترات الاشتراك المدفوعة: فعّالة إن كان لديها اشتراك ساري، أو منتهية، أو بانتظار التفعيل.
+              </p>
+              <div className={styles.formFooter}>
+                <button
+                  className={shared.btnPrimary}
+                  disabled={busy}
+                  onClick={() => void run(() => call(t => reactivateMember(t, memberId)), '✓ تمت إعادة التفعيل')}
+                >
+                  {busy ? <span className={shared.spinner} /> : null} إعادة التفعيل
+                </button>
+                <button className={shared.btnOutline} onClick={() => setSub(null)}>رجوع</button>
+              </div>
+            </div>
+          </Modal>
+        )}
+
+        {sub?.kind === 'void' && (
+          <Modal title="إلغاء فترة اشتراك" onClose={() => setSub(null)}>
+            <form
+              className={styles.form}
+              onSubmit={e => {
+                e.preventDefault();
+                const { periodId, hasPayment } = sub;
+                void run(
+                  () => call(t => voidPeriod(t, memberId, periodId, reason.trim(), hasPayment && voidPayment)),
+                  '✓ تم إلغاء الفترة',
+                );
+              }}
+            >
+              <p className={shared.hint} style={{ fontSize: '0.84rem' }}>
+                تُستخدم لتصحيح خطأ. لا يُحذف شيء: تبقى الفترة ظاهرة كملغاة في السجل.
+              </p>
+              {sub.hasPayment && (
+                <label className={styles.check}>
+                  <input type="checkbox" checked={voidPayment} onChange={e => setVoidPayment(e.target.checked)} />
+                  إلغاء الدفعة المرتبطة أيضًا (لا تُحسب في الإيرادات)
+                </label>
+              )}
+              <div>
+                <label className={shared.label} htmlFor="void-reason">السبب</label>
+                <textarea id="void-reason" className={shared.textarea} style={{ minHeight: 70 }} required minLength={2}
+                  maxLength={500} value={reason} onChange={e => setReason(e.target.value)} />
+              </div>
+              <div className={styles.formFooter}>
+                <button className={shared.btnDanger} type="submit" disabled={busy || reason.trim().length < 2}>
+                  {busy ? <span className={shared.spinner} /> : null} إلغاء الفترة
+                </button>
+                <button className={shared.btnOutline} type="button" onClick={() => setSub(null)}>رجوع</button>
+              </div>
+            </form>
+          </Modal>
+        )}
+      </AnimatePresence>
+    </Modal>
+  );
+};
+
+export default MemberPanel;
