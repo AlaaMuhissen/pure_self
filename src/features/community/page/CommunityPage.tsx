@@ -227,6 +227,27 @@ const MemberHome: React.FC<{
               </div>
             )}
             {me.joined_at && <div><dt>عضوة منذ</dt><dd>{formatDate(me.joined_at)}</dd></div>}
+            {me.progress && me.progress.videos_available > 0 && (
+              <div>
+                <dt>الفيديوهات المكتملة</dt>
+                <dd>
+                  {me.progress.videos_completed} من {me.progress.videos_available}
+                  <span
+                    className={styles.progressTrack}
+                    role="progressbar"
+                    aria-label="الفيديوهات المكتملة"
+                    aria-valuemin={0}
+                    aria-valuemax={me.progress.videos_available}
+                    aria-valuenow={me.progress.videos_completed}
+                  >
+                    <span
+                      className={styles.progressFill}
+                      style={{ width: `${Math.round((100 * me.progress.videos_completed) / me.progress.videos_available)}%` }}
+                    />
+                  </span>
+                </dd>
+              </div>
+            )}
           </dl>
         )}
 

@@ -49,6 +49,7 @@ export interface MyMembership {
   terms_accepted: boolean;
   suspend_mode: SuspendMode | null;
   renew_whatsapp_link: string | null;
+  progress: { videos_available: number; videos_completed: number } | null;
 }
 
 export interface JoinResult {
