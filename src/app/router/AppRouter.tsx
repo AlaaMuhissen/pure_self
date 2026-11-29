@@ -1,5 +1,6 @@
 import { AuthenticateWithRedirectCallback } from "@clerk/clerk-react";
 import { Route, Routes } from "react-router-dom";
+import { lazy, Suspense } from "react";
 import MainLayout from "../layout/MainLayout";
 
 // ── Public ──────────────────────────────────────────────────────────
@@ -25,10 +26,12 @@ import AdminDashboard     from "../../features/admin/dashboard/AdminDashboard";
 import AdminLandingPage   from "../../features/admin/landing/AdminLanding";
 import AdminUsersPage     from "../../features/admin/users/AdminUsers";
 import AdminReviewsPage   from "../../features/admin/reviews/AdminReviews";
-import AdminCommunityPage from "../../features/admin/community/AdminCommunity";
+// Loaded on demand: it carries the rich text editor, which members never need
+const AdminCommunityPage = lazy(() => import("../../features/admin/community/AdminCommunity"));
 
 // ── Community ───────────────────────────────────────────────────────
 import CommunityPage      from "../../features/community/page/CommunityPage";
+import CommunityPostPage  from "../../features/community/post/PostPage";
 
 // ── Specialist ───────────────────────────────────────────────────────
 import SpecialistDashboard      from "../../features/specialist/dashboard/SpecialistDashboard";
@@ -57,6 +60,7 @@ export function AppRouter() {
 
         {/* ── Community ── */}
         <Route path="/community"      element={<CommunityPage />} />
+        <Route path="/community/posts/:id" element={<CommunityPostPage />} />
 
         {/* ── Content ── */}
         <Route path="/content/:id"          element={<ContentDetailPage />} />
@@ -73,7 +77,7 @@ export function AppRouter() {
         <Route path="/admin/landing"  element={<AdminLandingPage />} />
         <Route path="/admin/users"    element={<AdminUsersPage />} />
         <Route path="/admin/reviews"  element={<AdminReviewsPage />} />
-        <Route path="/admin/community" element={<AdminCommunityPage />} />
+        <Route path="/admin/community" element={<Suspense fallback={null}><AdminCommunityPage /></Suspense>} />
 
         {/* ── Specialist ── */}
         <Route path="/specialist"              element={<SpecialistDashboard />} />

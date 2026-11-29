@@ -72,6 +72,17 @@ export const ACTION_LABEL: Record<string, string> = {
   'member.reactivate':   'إعادة التفعيل',
   'note.add':            'ملاحظة',
   'settings.update':     'تعديل الإعدادات',
+  'post.create':         'منشور جديد',
+  'post.update':         'تعديل منشور',
+  'post.delete':         'حذف منشور',
+  'comment.hide':        'إخفاء تعليق',
+  'comment.restore':     'إظهار تعليق',
+  'comment.delete':      'حذف تعليق',
+  'comment.dismiss':     'تجاهل بلاغ',
+  'member.ban':          'منع من التعليق',
+  'member.unban':        'رفع المنع',
+  'grant.add':           'منح منشور',
+  'grant.remove':        'سحب منشور',
 };
 
 /** yyyy-mm-dd for <input type="date"> in local time. */
@@ -92,9 +103,59 @@ const ERRORS_AR: Record<string, string> = {
   'Validation error': 'بعض الحقول غير صحيحة.',
   'Too many requests, please try again shortly': 'محاولات كثيرة، حاولي بعد قليل.',
   'Failed to fetch': 'تعذر الاتصال بالخادم.',
+  'Community membership required': 'هذا المحتوى للمشتركات في المجتمع.',
+  'This post is locked': 'هذا المنشور متاح للمشتركات الحاليات فقط.',
+  'Only active members can like and comment': 'التفاعل متاح للعضوات ذوات الاشتراك الفعّال.',
+  "You can't comment or like right now": 'لا يمكنكِ التعليق أو الإعجاب حاليًا.',
+  'Comments are closed on this post': 'التعليقات مغلقة على هذا المنشور.',
+  'Comments can only be edited in the first 15 minutes': 'يمكن تعديل التعليق خلال أول 15 دقيقة فقط.',
+  "You can't report your own comment": 'لا يمكنكِ الإبلاغ عن تعليقكِ.',
+  'Invalid reply target': 'لا يمكن الرد على هذا التعليق.',
+  'Comment is empty': 'التعليق فارغ.',
+  'A scheduled post needs a publish time': 'حددي وقت النشر للمنشور المجدول.',
+  'Invalid file reference': 'أحد الملفات غير صالح.',
+  'A post can have at most 12 files': 'الحد الأقصى 12 ملفًا للمنشور.',
+  'Unsupported file type': 'نوع الملف غير مدعوم. المسموح: صور JPG وPNG وWebP وGIF وملفات PDF.',
+  'The file content does not match its type': 'محتوى الملف لا يطابق نوعه.',
+  'File is too large': 'الملف أكبر من 25 ميغابايت.',
+  "Admins can't be banned": 'لا يمكن منع مديرة.',
+  'The ban end must be in the future': 'يجب أن يكون تاريخ انتهاء المنع في المستقبل.',
+  'Video posts are deleted from the video library': 'تُحذف منشورات الفيديو من مكتبة الفيديوهات.',
 };
 
 export function errMsg(e: unknown): string {
   const msg = e instanceof Error ? e.message : '';
   return ERRORS_AR[msg] ?? (msg || 'حدث خطأ');
 }
+
+/** "منذ 5 دقائق" style relative time for comments and posts. */
+const rtf = new Intl.RelativeTimeFormat('ar', { numeric: 'auto', numberingSystem: 'latn' } as Intl.RelativeTimeFormatOptions);
+
+export function timeAgo(iso: string): string {
+  const diff = (new Date(iso).getTime() - Date.now()) / 1000;
+  const abs = Math.abs(diff);
+  if (abs < 60) return 'الآن';
+  if (abs < 3600) return rtf.format(Math.round(diff / 60), 'minute');
+  if (abs < 86400) return rtf.format(Math.round(diff / 3600), 'hour');
+  if (abs < 7 * 86400) return rtf.format(Math.round(diff / 86400), 'day');
+  return formatDate(iso);
+}
+
+export function formatBytes(n: number | null | undefined): string {
+  if (!n) return '';
+  if (n < 1024 * 1024) return `${Math.max(1, Math.round(n / 1024))} KB`;
+  return `${(n / 1024 / 1024).toFixed(1)} MB`;
+}
+
+export const POST_STATUS_META: Record<'draft' | 'scheduled' | 'published' | 'archived', { label: string; tone: 'ok' | 'warn' | 'muted' | 'danger' | 'info' }> = {
+  draft:     { label: 'مسودة',  tone: 'muted' },
+  scheduled: { label: 'مجدول',  tone: 'info' },
+  published: { label: 'منشور',  tone: 'ok' },
+  archived:  { label: 'مؤرشف',  tone: 'danger' },
+};
+
+export const POST_TYPE_LABEL: Record<'post' | 'announcement' | 'video', string> = {
+  post: 'منشور',
+  announcement: 'إعلان',
+  video: 'فيديو',
+};

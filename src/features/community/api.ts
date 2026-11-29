@@ -6,6 +6,7 @@
  */
 
 import { apiFetch, apiFetchWithToken } from '../../lib/api';
+import { API_BASE } from '../../constants';
 
 type Ok<T> = { success: boolean; data: T };
 
@@ -295,4 +296,307 @@ export async function fetchAuditLog(token: string, limit = 100, offset = 0) {
   return (
     await apiFetchWithToken<Ok<AuditEntry[]>>(`${A}/audit-log?limit=${limit}&offset=${offset}`, token)
   ).data;
+}
+
+// ─────────────────────────────────────────
+// Phase 2: posts, feed, comments, moderation
+// ─────────────────────────────────────────
+
+export type PostType = 'post' | 'announcement' | 'video';
+export type PostStatus = 'draft' | 'scheduled' | 'published' | 'archived';
+
+export interface PostMedia {
+  id: string;
+  kind: 'image' | 'file';
+  file_name: string | null;
+  mime_type: string | null;
+  size_bytes: number | null;
+  position: number;
+  url: string;
+  storage_path?: string;
+}
+
+export interface LockedPost {
+  id: string;
+  type: PostType;
+  title: string;
+  publish_at: string;
+  pinned: false;
+  locked: true;
+}
+
+export interface FeedPost {
+  id: string;
+  type: PostType;
+  title: string;
+  body: string;
+  publish_at: string;
+  pinned: boolean;
+  comments_enabled: boolean;
+  author_name: string | null;
+  like_count: number;
+  comment_count: number;
+  liked_by_me: boolean;
+  media: PostMedia[];
+  locked: false;
+}
+
+export type FeedItem = FeedPost | LockedPost;
+
+export interface FeedPage {
+  pinned: FeedItem[];
+  items: FeedItem[];
+  next_cursor: string | null;
+}
+
+export interface CommentAuthor {
+  name: string;
+  image: string | null;
+  is_admin: boolean;
+  is_me: boolean;
+}
+
+export interface CommunityComment {
+  id: string;
+  parent_id: string | null;
+  body: string | null;
+  status: 'visible' | 'hidden' | 'deleted';
+  created_at: string;
+  edited_at: string | null;
+  author: CommentAuthor;
+  like_count: number;
+  liked_by_me: boolean;
+  reported_by_me: boolean;
+  can_edit: boolean;
+  can_delete: boolean;
+}
+
+export interface CommentThread extends CommunityComment {
+  replies: CommunityComment[];
+}
+
+export interface CommentsPage {
+  total_threads: number;
+  items: CommentThread[];
+  has_more: boolean;
+}
+
+export interface AdminPost {
+  id: string;
+  type: PostType;
+  title: string;
+  body?: string;
+  excerpt?: string;
+  status: PostStatus;
+  publish_at: string | null;
+  pinned: boolean;
+  comments_enabled: boolean;
+  notify_on_publish: boolean;
+  created_at: string;
+  updated_at: string;
+  author_name: string | null;
+  like_count: number;
+  comment_count: number;
+  view_count: number;
+  media?: PostMedia[];
+}
+
+export interface PostInput {
+  type: 'post' | 'announcement';
+  title: string;
+  body: string;
+  status: PostStatus;
+  publish_at: string | null;
+  pinned: boolean;
+  comments_enabled: boolean;
+  notify_on_publish: boolean;
+  media: { storage_path: string; kind: 'image' | 'file'; file_name: string | null; mime_type: string | null; size_bytes: number | null }[];
+}
+
+export interface UploadedFile {
+  storage_path: string;
+  kind: 'image' | 'file';
+  file_name: string;
+  mime_type: string;
+  size_bytes: number;
+  url: string;
+}
+
+export interface ModerationItem {
+  id: string;
+  body: string;
+  status: 'visible' | 'hidden' | 'deleted';
+  created_at: string;
+  parent_id: string | null;
+  hidden_reason: string | null;
+  user_id: string;
+  author_name: string | null;
+  author_email: string | null;
+  author_role: string;
+  post_id: string;
+  post_title: string;
+  member_id: string | null;
+  open_reports: number;
+  reports: { reason: string | null; reporter: string | null; created_at: string }[] | null;
+  author_banned: boolean;
+}
+
+export interface Ban {
+  id: string;
+  user_id: string;
+  reason: string;
+  until: string | null;
+  created_at: string;
+  name: string | null;
+  email: string | null;
+  created_by_name: string | null;
+}
+
+export interface MemberExtras {
+  user_id: string;
+  ban: { id: string; reason: string; until: string | null; created_at: string } | null;
+  grantable_posts: { id: string; title: string; publish_at: string; granted: boolean }[];
+}
+
+// Member side
+
+export async function fetchFeed(token: string, cursor?: string | null, type: 'all' | PostType = 'all') {
+  const qs = new URLSearchParams({ limit: '10', type });
+  if (cursor) qs.set('cursor', cursor);
+  return (await apiFetchWithToken<Ok<FeedPage>>(`/community/feed?${qs}`, token)).data;
+}
+
+export async function fetchPost(token: string, id: string) {
+  return (await apiFetchWithToken<Ok<FeedItem>>(`/community/posts/${id}`, token)).data;
+}
+
+export async function likePost(token: string, id: string, liked: boolean) {
+  return (
+    await apiFetchWithToken<Ok<{ liked: boolean; like_count: number }>>(`/community/posts/${id}/like`, token, {
+      method: liked ? 'POST' : 'DELETE',
+    })
+  ).data;
+}
+
+export async function fetchComments(token: string, postId: string, offset = 0) {
+  return (
+    await apiFetchWithToken<Ok<CommentsPage>>(`/community/posts/${postId}/comments?limit=30&offset=${offset}`, token)
+  ).data;
+}
+
+export async function postComment(token: string, postId: string, body: string, parentId?: string | null) {
+  return (
+    await apiFetchWithToken<Ok<CommunityComment>>(`/community/posts/${postId}/comments`, token, {
+      method: 'POST',
+      body: JSON.stringify({ body, parent_id: parentId ?? null }),
+    })
+  ).data;
+}
+
+export async function editComment(token: string, id: string, body: string) {
+  return (
+    await apiFetchWithToken<Ok<CommunityComment>>(`/community/comments/${id}`, token, {
+      method: 'PATCH',
+      body: JSON.stringify({ body }),
+    })
+  ).data;
+}
+
+export async function deleteComment(token: string, id: string) {
+  await apiFetchWithToken(`/community/comments/${id}`, token, { method: 'DELETE' });
+}
+
+export async function likeComment(token: string, id: string, liked: boolean) {
+  return (
+    await apiFetchWithToken<Ok<{ liked: boolean; like_count: number }>>(`/community/comments/${id}/like`, token, {
+      method: liked ? 'POST' : 'DELETE',
+    })
+  ).data;
+}
+
+export async function reportComment(token: string, id: string, reason: string | null) {
+  await apiFetchWithToken(`/community/comments/${id}/report`, token, {
+    method: 'POST',
+    body: JSON.stringify({ reason }),
+  });
+}
+
+// Admin side
+
+export async function fetchAdminPosts(
+  token: string,
+  params: { status: 'all' | PostStatus; type: 'all' | PostType; q: string; offset?: number },
+) {
+  const qs = new URLSearchParams({ status: params.status, type: params.type, q: params.q, limit: '30', offset: String(params.offset ?? 0) });
+  return (await apiFetchWithToken<Ok<{ total: number; items: AdminPost[] }>>(`${A}/posts?${qs}`, token)).data;
+}
+
+export async function fetchAdminPost(token: string, id: string) {
+  return (await apiFetchWithToken<Ok<AdminPost>>(`${A}/posts/${id}`, token)).data;
+}
+
+export async function savePost(token: string, input: PostInput, id?: string) {
+  return (
+    await apiFetchWithToken<Ok<AdminPost>>(id ? `${A}/posts/${id}` : `${A}/posts`, token, {
+      method: id ? 'PUT' : 'POST',
+      body: JSON.stringify(input),
+    })
+  ).data;
+}
+
+export async function deletePost(token: string, id: string) {
+  await apiFetchWithToken(`${A}/posts/${id}`, token, { method: 'DELETE' });
+}
+
+/** Multipart upload; apiFetch would force a JSON content type, so this uses fetch directly. */
+export async function uploadFile(token: string, file: File): Promise<UploadedFile> {
+  const form = new FormData();
+  form.append('file', file);
+  const res = await fetch(`${API_BASE}${A}/uploads`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}` },
+    body: form,
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body?.error || `HTTP ${res.status}`);
+  return body.data as UploadedFile;
+}
+
+export async function fetchModeration(token: string, filter: 'reported' | 'hidden' | 'recent', offset = 0) {
+  return (
+    await apiFetchWithToken<Ok<{ total: number; items: ModerationItem[] }>>(
+      `${A}/comments?filter=${filter}&limit=50&offset=${offset}`,
+      token,
+    )
+  ).data;
+}
+
+export async function moderate(token: string, id: string, action: 'hide' | 'restore' | 'delete' | 'dismiss', reason?: string | null) {
+  await apiFetchWithToken(`${A}/comments/${id}/moderate`, token, {
+    method: 'POST',
+    body: JSON.stringify({ action, reason: reason ?? null }),
+  });
+}
+
+export async function fetchBans(token: string) {
+  return (await apiFetchWithToken<Ok<Ban[]>>(`${A}/bans`, token)).data;
+}
+
+export async function banUser(token: string, userId: string, reason: string, until: string | null) {
+  await apiFetchWithToken(`${A}/bans`, token, {
+    method: 'POST',
+    body: JSON.stringify({ user_id: userId, reason, until }),
+  });
+}
+
+export async function liftBan(token: string, banId: string) {
+  await apiFetchWithToken(`${A}/bans/${banId}`, token, { method: 'DELETE' });
+}
+
+export async function fetchMemberExtras(token: string, memberId: string) {
+  return (await apiFetchWithToken<Ok<MemberExtras>>(`${A}/members/${memberId}/extras`, token)).data;
+}
+
+export async function setGrant(token: string, memberId: string, postId: string, granted: boolean) {
+  await apiFetchWithToken(`${A}/members/${memberId}/grants/${postId}`, token, { method: granted ? 'POST' : 'DELETE' });
 }
