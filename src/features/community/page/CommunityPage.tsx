@@ -5,19 +5,21 @@
  *   - Visitors, pending, revoked and fully suspended members see the landing
  *     page: what the community offers, the price, the terms and Join.
  *   - Members with access (active, lapsed with past content, suspended with
- *     past content, and admins) see their membership card and the feed.
- *     The video library is added in Phase 3.
+ *     past content, and admins) see their membership card, "continue
+ *     watching", and either the feed or the video library (?view=videos).
  *
  * Access is decided by the API; this page only reflects it.
  */
 
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 
 import AmbientBackground from '../../public/shared/components/AmbientBackground';
 import { useMembership } from '../hooks/useMembership';
 import Feed from '../feed/Feed';
+import VideoLibrary, { ContinueWatching } from '../videos/VideoLibrary';
+import videoStyles from '../videos/videos.module.css';
 import { STATUS_META, formatDate, formatMoney } from '../format';
 import type { CommunityLanding, MyMembership } from '../api';
 
@@ -169,6 +171,8 @@ const MemberHome: React.FC<{
   onRenew: () => void;
 }> = ({ me, landing, joining, joinNotice, onRenew }) => {
   const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const view = params.get('view') === 'videos' ? 'videos' : 'posts';
   const title = landing.landing_content.title || 'مجتمع أنا';
   const lapsed = me.status === 'expired' || me.status === 'suspended';
   const showRenew = !me.is_admin && (lapsed || me.expiring_soon) && me.status !== 'suspended';
@@ -238,8 +242,20 @@ const MemberHome: React.FC<{
         )}
       </motion.section>
 
-      <motion.div {...fadeUp} transition={{ ...fadeUp.transition, delay: 0.2 }}>
-        <Feed canInteract={me.can_interact} />
+      <ContinueWatching />
+
+      <div className={videoStyles.viewSwitch} role="tablist" aria-label="عرض">
+        {([['posts', 'المنشورات'], ['videos', 'الفيديوهات']] as const).map(([v, label]) => (
+          <button key={v} role="tab" aria-selected={view === v}
+            className={`${videoStyles.viewBtn} ${view === v ? videoStyles.viewBtnOn : ''}`}
+            onClick={() => setParams(v === 'posts' ? {} : { view: v }, { replace: true })}>
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <motion.div key={view} {...fadeUp} transition={{ ...fadeUp.transition, delay: 0.1 }}>
+        {view === 'videos' ? <VideoLibrary /> : <Feed canInteract={me.can_interact} />}
       </motion.div>
     </>
   );

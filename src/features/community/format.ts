@@ -83,6 +83,12 @@ export const ACTION_LABEL: Record<string, string> = {
   'member.unban':        'رفع المنع',
   'grant.add':           'منح منشور',
   'grant.remove':        'سحب منشور',
+  'video.create':        'فيديو جديد',
+  'video.update':        'تعديل فيديو',
+  'video.delete':        'حذف فيديو',
+  'category.create':     'تصنيف جديد',
+  'category.update':     'تعديل تصنيف',
+  'category.delete':     'حذف تصنيف',
 };
 
 /** yyyy-mm-dd for <input type="date"> in local time. */
@@ -121,6 +127,11 @@ const ERRORS_AR: Record<string, string> = {
   "Admins can't be banned": 'لا يمكن منع مديرة.',
   'The ban end must be in the future': 'يجب أن يكون تاريخ انتهاء المنع في المستقبل.',
   'Video posts are deleted from the video library': 'تُحذف منشورات الفيديو من مكتبة الفيديوهات.',
+  'Video hosting is not configured': 'لم يتم ربط خدمة الفيديو بعد.',
+  'Video service error': 'خدمة الفيديو لا تستجيب حاليًا، حاولي بعد قليل.',
+  'Playback continued on another device': 'بدأ تشغيل الفيديو على جهاز آخر بنفس الحساب.',
+  'This video is already processed': 'هذا الفيديو جاهز بالفعل.',
+  'A category with this name exists': 'يوجد تصنيف بهذا الاسم.',
 };
 
 export function errMsg(e: unknown): string {
@@ -158,4 +169,21 @@ export const POST_TYPE_LABEL: Record<'post' | 'announcement' | 'video', string> 
   post: 'منشور',
   announcement: 'إعلان',
   video: 'فيديو',
+};
+
+/** 4:05, or 1:02:10 for long videos. */
+export function formatDuration(seconds: number | null | undefined): string {
+  if (!seconds || seconds < 0) return '';
+  const s = Math.round(seconds);
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = String(s % 60).padStart(2, '0');
+  return h ? `${h}:${String(m).padStart(2, '0')}:${sec}` : `${m}:${sec}`;
+}
+
+export const VIDEO_STATUS_META: Record<'uploading' | 'processing' | 'ready' | 'failed', { label: string; tone: 'ok' | 'warn' | 'muted' | 'danger' | 'info' }> = {
+  uploading:  { label: 'بانتظار الرفع', tone: 'warn' },
+  processing: { label: 'قيد المعالجة',  tone: 'info' },
+  ready:      { label: 'جاهز',          tone: 'ok' },
+  failed:     { label: 'فشلت المعالجة', tone: 'danger' },
 };

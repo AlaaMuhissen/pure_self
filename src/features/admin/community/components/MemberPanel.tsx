@@ -15,6 +15,7 @@ import {
   addNote,
   fetchMemberDetail,
   fetchMemberExtras,
+  fetchMemberPlayback,
   liftBan,
   setGrant,
   fetchSettings,
@@ -25,6 +26,7 @@ import {
   type CommunitySettings,
   type MemberDetail,
   type MemberExtras,
+  type PlaybackLogEntry,
   type SuspendMode,
 } from '../../../community/api';
 import {
@@ -50,6 +52,16 @@ type Sub =
   | { kind: 'ban' }
   | { kind: 'void'; periodId: string; hasPayment: boolean };
 
+/** "iPhone · Safari" from a user agent, good enough to tell devices apart. */
+function deviceLabel(ua: string | null): string {
+  if (!ua) return '—';
+  const os = /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android'
+    : /Windows/.test(ua) ? 'Windows' : /Mac OS X/.test(ua) ? 'Mac' : /Linux/.test(ua) ? 'Linux' : 'جهاز';
+  const browser = /Edg\//.test(ua) ? 'Edge' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox'
+    : /Safari\//.test(ua) ? 'Safari' : '';
+  return browser ? `${os} · ${browser}` : os;
+}
+
 interface Props {
   memberId: string;
   onClose: () => void;
@@ -64,6 +76,7 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
   const [settings, setSettings] = useState<CommunitySettings | null>(null);
   const [extras, setExtras] = useState<MemberExtras | null>(null);
   const [showGrants, setShowGrants] = useState(false);
+  const [playback, setPlayback] = useState<PlaybackLogEntry[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [sub, setSub] = useState<Sub | null>(null);
   const [busy, setBusy] = useState(false);
@@ -329,6 +342,38 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
           />
           <button className={shared.btnOutline} type="submit" disabled={busy || !note.trim()}>إضافة</button>
         </form>
+      </section>
+
+      <section className={styles.section}>
+        <div className={styles.sectionHead}>
+          آخر المشاهدات{' '}
+          {playback === null && (
+            <button className={styles.linkBtn} style={{ color: '#7e5646' }}
+              onClick={() => call(t => fetchMemberPlayback(t, memberId)).then(setPlayback).catch(e => showToast(errMsg(e), false))}>
+              عرض
+            </button>
+          )}
+        </div>
+        {playback && (playback.length === 0 ? (
+          <div className={shared.hint}>لم تشاهد أي فيديو بعد.</div>
+        ) : (
+          <div className={styles.tableWrap}>
+            <table className={styles.table}>
+              <thead><tr><th>الوقت</th><th>الفيديو</th><th>IP</th><th>الجهاز</th><th>انتهت</th></tr></thead>
+              <tbody>
+                {playback.map(p => (
+                  <tr key={p.id}>
+                    <td style={{ whiteSpace: 'nowrap' }}>{formatDateTime(p.started_at)}</td>
+                    <td>{p.title}</td>
+                    <td dir="ltr">{p.ip ?? '—'}</td>
+                    <td title={p.user_agent ?? ''}>{deviceLabel(p.user_agent)}</td>
+                    <td>{p.ended_reason === 'replaced' ? 'جهاز آخر' : p.ended_reason === 'revoked' ? 'إيقاف' : p.ended_reason === 'timeout' ? 'انقطاع' : p.ended_reason === 'closed' ? 'أُغلقت' : 'تعمل'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
       </section>
 
       <section className={styles.section}>
