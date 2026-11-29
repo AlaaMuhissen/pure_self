@@ -175,7 +175,7 @@ const MemberHome: React.FC<{
   const view = params.get('view') === 'videos' ? 'videos' : 'posts';
   const title = landing.landing_content.title || 'مجتمع أنا';
   const lapsed = me.status === 'expired' || me.status === 'suspended';
-  const showRenew = !me.is_admin && (lapsed || me.expiring_soon) && me.status !== 'suspended';
+  const showRenew = !me.is_admin && !me.is_specialist && (lapsed || me.expiring_soon) && me.status !== 'suspended';
 
   return (
     <>
@@ -187,7 +187,9 @@ const MemberHome: React.FC<{
       <motion.section className={styles.card} {...fadeUp} transition={{ ...fadeUp.transition, delay: 0.1 }}>
         <div className={styles.statusRow}>
           <h2 className={styles.cardTitle}>عضويتي</h2>
-          {me.is_admin ? <span className={`${styles.chip} ${styles.chip_info}`}>مديرة</span> : <StatusChip me={me} />}
+          {me.is_admin ? <span className={`${styles.chip} ${styles.chip_info}`}>مديرة</span>
+            : me.is_specialist ? <span className={`${styles.chip} ${styles.chip_info}`}>مختصة</span>
+            : <StatusChip me={me} />}
         </div>
 
         {me.is_admin ? (
@@ -195,6 +197,13 @@ const MemberHome: React.FC<{
             <p className={styles.muted}>أنتِ ترين المجتمع كمديرة، ولديكِ وصول كامل لكل المحتوى.</p>
             <button className={styles.btnOutline} onClick={() => navigate('/admin/community')}>
               إدارة المجتمع
+            </button>
+          </>
+        ) : me.is_specialist ? (
+          <>
+            <p className={styles.muted}>لديكِ وصول كامل كمختصة. يمكنكِ نشر المنشورات والفيديوهات والرد على العضوات وتثبيت التعليقات.</p>
+            <button className={styles.btnOutline} onClick={() => navigate('/specialist/community')}>
+              منشوراتي وفيديوهاتي
             </button>
           </>
         ) : (

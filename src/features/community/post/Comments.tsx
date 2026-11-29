@@ -12,6 +12,7 @@ import {
   editComment,
   fetchComments,
   likeComment,
+  pinComment,
   postComment,
   reportComment,
   type CommentThread,
@@ -130,6 +131,8 @@ const CommentItem: React.FC<ItemProps> = ({ c, canInteract, onReply, onChanged, 
         <div className={styles.cHead}>
           <span className={styles.cName}>{c.author.name}</span>
           {c.author.is_admin && <span className={styles.adminTag}>فريق أنا</span>}
+          {c.author.is_specialist && <span className={`${styles.adminTag} ${styles.specialistTag}`}>مختصة</span>}
+          {c.pinned && !removed && <span className={styles.pinTag}>📌 مثبّت</span>}
           <time dateTime={c.created_at}>{timeAgo(c.created_at)}</time>
           {c.edited_at && !removed && <span>(معدّل)</span>}
           {removed && c.body !== null && <span>({c.status === 'hidden' ? 'مخفي' : 'محذوف'})</span>}
@@ -167,6 +170,12 @@ const CommentItem: React.FC<ItemProps> = ({ c, canInteract, onReply, onChanged, 
               {liked ? '♥' : '♡'} {likes > 0 ? likes : ''}
             </button>
             {onReply && canInteract && <button className={styles.cAction} onClick={onReply}>ردّ</button>}
+            {c.can_pin && (
+              <button className={styles.cAction}
+                onClick={() => void run(async () => { await call(t => pinComment(t, c.id, !c.pinned)); onChanged(); })}>
+                {c.pinned ? 'إلغاء التثبيت' : 'تثبيت'}
+              </button>
+            )}
             {c.can_edit && <button className={styles.cAction} onClick={() => setEditing(true)}>تعديل</button>}
             {c.can_delete && <button className={styles.cAction} onClick={remove}>حذف</button>}
             {!c.author.is_me && (
@@ -256,7 +265,7 @@ const Comments: React.FC<Props> = ({ postId, canInteract, commentsEnabled, isAdm
         commentsEnabled && <p className={styles.lockedSub}>لا توجد تعليقات بعد.</p>
       ) : (
         threads.map(t => (
-          <div key={t.id} className={styles.thread}>
+          <div key={t.id} className={`${styles.thread} ${t.pinned && t.status === 'visible' ? styles.threadPinned : ''}`}>
             <CommentItem c={t} canInteract={canWrite} onReply={() => setReplyTo(t.id)}
               onChanged={() => void load()} onError={setError} />
             {(t.replies.length > 0 || replyTo === t.id) && (

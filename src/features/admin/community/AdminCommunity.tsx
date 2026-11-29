@@ -32,13 +32,13 @@ import VideosTab from './components/VideosTab';
 import MemberPanel from './components/MemberPanel';
 
 const TABS = [
-  { id: 'overview', label: 'نظرة عامة' },
-  { id: 'members',  label: 'العضوات' },
-  { id: 'content',  label: 'المحتوى' },
-  { id: 'videos',   label: 'الفيديوهات' },
-  { id: 'moderation', label: 'التعليقات' },
-  { id: 'settings', label: 'الإعدادات' },
-  { id: 'audit',    label: 'سجل التغييرات' },
+  { id: 'overview', label: 'نظرة عامة', staff: false },
+  { id: 'members',  label: 'العضوات', staff: false },
+  { id: 'content',  label: 'المحتوى', staff: true },
+  { id: 'videos',   label: 'الفيديوهات', staff: true },
+  { id: 'moderation', label: 'التعليقات', staff: false },
+  { id: 'settings', label: 'الإعدادات', staff: false },
+  { id: 'audit',    label: 'سجل التغييرات', staff: false },
 ] as const;
 
 type TabId = (typeof TABS)[number]['id'];
@@ -47,15 +47,17 @@ const FILTERS: MemberFilter[] = ['all', 'pending', 'active', 'expiring', 'expire
 
 const AdminCommunityPage: React.FC = () => {
   const { toast } = useToast();
-  const { isAdmin, isLoadingUser, appUser } = useSession();
+  const { isAdmin, isSpecialist, isLoadingUser, appUser } = useSession();
+  // Specialists see only the content tabs; the API enforces the same split.
+  const tabs = isAdmin ? TABS : TABS.filter(t => t.staff);
   const [params, setParams] = useSearchParams();
   const [refreshKey, setRefreshKey] = useState(0);
 
   const tabParam = params.get('tab');
-  const tab: TabId = TABS.some(t => t.id === tabParam) ? (tabParam as TabId) : 'overview';
+  const tab: TabId = tabs.some(t => t.id === tabParam) ? (tabParam as TabId) : tabs[0].id;
   const statusParam = params.get('status') as MemberFilter | null;
   const filter: MemberFilter = statusParam && FILTERS.includes(statusParam) ? statusParam : 'all';
-  const openMember = params.get('member');
+  const openMember = isAdmin ? params.get('member') : null;
 
   const update = useCallback((patch: Record<string, string | null>) => {
     setParams(prev => {
@@ -70,7 +72,7 @@ const AdminCommunityPage: React.FC = () => {
 
   const onChanged = useCallback(() => setRefreshKey(k => k + 1), []);
 
-  if (!isLoadingUser && appUser && !isAdmin) {
+  if (!isLoadingUser && appUser && !isAdmin && !isSpecialist) {
     return (
       <div className={shared.root}>
         <div className={shared.errorBanner}>⚠️ هذه الصفحة للإدارة فقط.</div>
@@ -81,10 +83,15 @@ const AdminCommunityPage: React.FC = () => {
   return (
     <>
       <div className={shared.root}>
-        <AdminHeader title="المجتمع" subtitle="العضوات والاشتراكات والمحتوى والتعليقات في مجتمع أنا." />
+        <AdminHeader
+          title={isAdmin ? 'المجتمع' : 'محتوى المجتمع'}
+          subtitle={isAdmin
+            ? 'العضوات والاشتراكات والمحتوى والتعليقات في مجتمع أنا.'
+            : 'انشري المنشورات والفيديوهات للعضوات. يمكنكِ تعديل ما نشرتِه أنتِ.'}
+        />
 
         <div className={styles.tabs} role="tablist" aria-label="أقسام المجتمع">
-          {TABS.map(t => (
+          {tabs.map(t => (
             <button
               key={t.id}
               role="tab"
@@ -112,8 +119,8 @@ const AdminCommunityPage: React.FC = () => {
             onOpenMember={id => update({ member: id })}
           />
         )}
-        {tab === 'content' && <ContentTab onChanged={onChanged} />}
-        {tab === 'videos' && <VideosTab onOpenMember={id => update({ member: id })} />}
+        {tab === 'content' && <ContentTab onChanged={onChanged} isAdmin={isAdmin} />}
+        {tab === 'videos' && <VideosTab isAdmin={isAdmin} onOpenMember={id => update({ member: id })} />}
         {tab === 'moderation' && <ModerationTab onOpenMember={id => update({ member: id })} />}
         {tab === 'settings' && <SettingsTab />}
         {tab === 'audit' && <AuditTab onOpenMember={id => update({ member: id })} />}
