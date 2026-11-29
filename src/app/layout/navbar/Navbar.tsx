@@ -18,6 +18,7 @@ import { useNavbar } from './hooks/useNavbar';
 import NavTop        from './components/NavTop';
 import NavBottom     from './components/NavBottom';
 import styles        from './navbar.module.css';
+import NotificationBell from '../../../features/community/notifications/NotificationBell';
 
 interface Props {
   navigate:         (path: string) => void;
@@ -47,7 +48,9 @@ const Navbar: React.FC<Props> = ({ navigate, currentPath }) => {
         userInitial={userInitial}
         profileImage={appUser?.profile_image}
         onNavigate={navigate}
+        extra={<NotificationBell variant="top" />}
       />
+      {isLoggedIn && <NotificationBell variant="floating" />}
       <NavBottom
         tokens={tokens}
         items={mobileItems}

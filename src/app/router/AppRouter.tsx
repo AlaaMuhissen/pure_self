@@ -33,6 +33,7 @@ const AdminCommunityPage = lazy(() => import("../../features/admin/community/Adm
 import CommunityPage      from "../../features/community/page/CommunityPage";
 import CommunityPostPage  from "../../features/community/post/PostPage";
 import CommunityVideoPage from "../../features/community/videos/VideoPage";
+import CommunityNotificationsPage from "../../features/community/notifications/NotificationsPage";
 
 // ── Specialist ───────────────────────────────────────────────────────
 import SpecialistDashboard      from "../../features/specialist/dashboard/SpecialistDashboard";
@@ -63,6 +64,7 @@ export function AppRouter() {
         <Route path="/community"      element={<CommunityPage />} />
         <Route path="/community/posts/:id" element={<CommunityPostPage />} />
         <Route path="/community/videos/:id" element={<CommunityVideoPage />} />
+        <Route path="/community/notifications" element={<CommunityNotificationsPage />} />
 
         {/* ── Content ── */}
         <Route path="/content/:id"          element={<ContentDetailPage />} />
