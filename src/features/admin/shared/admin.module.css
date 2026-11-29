@@ -94,7 +94,7 @@
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #b89088;
+  color: #85604c;
 }
 
 .pageTitle {
@@ -199,7 +199,7 @@
   padding: 7px 14px;
   border-radius: 10px;
   background: rgba(239, 68, 68, 0.07);
-  color: #dc2626;
+  color: #b91c1c;
   border: 1px solid rgba(239, 68, 68, 0.15);
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.75rem;
@@ -354,7 +354,7 @@
 
 .sectionSubtitle {
   font-size: 0.78rem;
-  color: #b89088;
+  color: #85604c;
   margin-bottom: 18px;
 }
 
@@ -367,7 +367,7 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #b89088;
+  color: #85604c;
   margin-bottom: 8px;
   display: block;
 }
@@ -410,7 +410,7 @@
 /* Character counter below a textarea */
 .charCount {
   font-size: 0.68rem;
-  color: #c4a898;
+  color: #85604c;
   text-align: left;
   margin-top: 5px;
 }
@@ -420,7 +420,7 @@
 /* Hint text below a field */
 .hint {
   font-size: 0.7rem;
-  color: #b89088;
+  color: #85604c;
   margin-top: 3px;
   padding-right: 4px;
 }

@@ -957,3 +957,51 @@ export async function sendCustomNotification(token: string, input: { audience: A
 export async function fetchDeliveryStats(token: string) {
   return (await apiFetchWithToken<Ok<DeliveryStats>>(`${A}/notifications/stats`, token)).data;
 }
+
+// ─────────────────────────────────────────
+// Phase 5: analytics
+// ─────────────────────────────────────────
+
+export interface AnalyticsBucket {
+  start: string; // YYYY-MM-DD, first day of the day or month
+  new_members: number;
+  payments: number;
+  paying_members: number | null; // null for buckets that haven't started yet
+  minutes_watched: number;
+  active_members: number;
+  revenue: Record<string, number>;
+}
+
+export interface CommunityAnalytics {
+  range: { from: string; to: string; bucket: 'day' | 'month'; timezone: string };
+  summary: {
+    new_members: number;
+    payments: number;
+    renewal_payments: number;
+    paying_at_start: number;
+    paying_now: number;
+    lapsed: number;
+    revenue: { currency: string; amount: number }[];
+    renewals_due: number;
+    renewals_done: number;
+    renewal_rate: number | null;
+  };
+  engagement: {
+    views: number;
+    likes: number;
+    comments: number;
+    plays: number;
+    watchers: number;
+    completions: number;
+    minutes_watched: number;
+    active_members: number;
+  };
+  series: AnalyticsBucket[];
+  top_posts: { id: string; title: string; type: 'post' | 'announcement' | 'video'; publish_at: string; is_video: boolean; views: number; likes: number; comments: number }[];
+  videos: { id: string; title: string; duration_seconds: number | null; publish_at: string; watchers: number; completed: number; avg_percent: number; minutes_in_range: number }[];
+}
+
+export async function fetchAnalytics(token: string, from: string, to: string) {
+  const qs = new URLSearchParams({ from, to });
+  return (await apiFetchWithToken<Ok<CommunityAnalytics>>(`${A}/analytics?${qs}`, token)).data;
+}

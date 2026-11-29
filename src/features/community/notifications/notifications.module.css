@@ -166,7 +166,7 @@
 
 .itemTime {
   font-size: 0.74rem;
-  color: #b89088;
+  color: #85604c;
   margin-top: 4px;
 }
 
@@ -182,7 +182,7 @@
 .empty {
   text-align: center;
   padding: 36px 18px;
-  color: #9e7660;
+  color: #85604c;
   font-size: 0.9rem;
 }
 
@@ -197,7 +197,7 @@
 .prefLabel {
   font-size: 0.76rem;
   font-weight: 700;
-  color: #b89088;
+  color: #85604c;
   margin-bottom: 8px;
 }
 
@@ -215,7 +215,7 @@
 .toggle small {
   display: block;
   font-size: 0.76rem;
-  color: #b89088;
+  color: #85604c;
   margin-top: 2px;
 }
 

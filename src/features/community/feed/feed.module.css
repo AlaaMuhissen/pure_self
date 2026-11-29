@@ -71,7 +71,7 @@
   gap: 8px;
   flex-wrap: wrap;
   font-size: 0.74rem;
-  color: #9e7660;
+  color: #85604c;
   margin-bottom: 8px;
 }
 
@@ -242,7 +242,7 @@
 
 .fileSize {
   font-size: 0.72rem;
-  color: #b89088;
+  color: #85604c;
   font-weight: 400;
   direction: ltr;
 }
@@ -352,7 +352,7 @@
 
 .lockedSub {
   font-size: 0.75rem;
-  color: #9e7660;
+  color: #85604c;
 }
 
 /* ── States ───────────────────────────── */
@@ -360,7 +360,7 @@
 .empty {
   text-align: center;
   padding: 34px 16px;
-  color: #9e7660;
+  color: #85604c;
   font-size: 0.9rem;
   background: rgba(255, 255, 255, 0.8);
   border-radius: 20px;
@@ -502,7 +502,7 @@
 
 .counter {
   font-size: 0.72rem;
-  color: #b89088;
+  color: #85604c;
   direction: ltr;
 }
 
@@ -562,7 +562,7 @@
   gap: 6px;
   flex-wrap: wrap;
   font-size: 0.76rem;
-  color: #9e7660;
+  color: #85604c;
 }
 
 .cName {
@@ -591,7 +591,7 @@
 
 .cRemoved {
   font-style: italic;
-  color: #b89088;
+  color: #85604c;
 }
 
 .cActions {
@@ -606,7 +606,7 @@
   border-radius: 100px;
   border: none;
   background: transparent;
-  color: #9e7660;
+  color: #85604c;
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.74rem;
   font-weight: 700;

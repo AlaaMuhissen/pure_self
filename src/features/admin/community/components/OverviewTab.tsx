@@ -3,7 +3,7 @@
  *
  * Real numbers from GET /admin/community/overview: members by status,
  * revenue recorded this month, pending requests and memberships ending soon.
- * Detailed analytics (growth, retention, top posts) arrive in Phase 5.
+ * Trends over time, retention and top posts are on the analytics tab.
  */
 
 import React, { useCallback, useEffect, useState } from 'react';
