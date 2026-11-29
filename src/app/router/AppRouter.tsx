@@ -80,6 +80,7 @@ export function AppRouter() {
         <Route path="/admin/users"    element={<AdminUsersPage />} />
         <Route path="/admin/reviews"  element={<AdminReviewsPage />} />
         <Route path="/admin/community" element={<Suspense fallback={null}><AdminCommunityPage /></Suspense>} />
+        <Route path="/specialist/community" element={<Suspense fallback={null}><AdminCommunityPage /></Suspense>} />
 
         {/* ── Specialist ── */}
         <Route path="/specialist"              element={<SpecialistDashboard />} />

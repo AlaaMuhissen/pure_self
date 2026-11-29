@@ -22,7 +22,7 @@ const FILTERS: { id: 'all' | PostStatus; label: string }[] = [
   { id: 'archived', label: 'مؤرشفة' },
 ];
 
-const ContentTab: React.FC<{ onChanged: () => void }> = ({ onChanged }) => {
+const ContentTab: React.FC<{ onChanged: () => void; isAdmin: boolean }> = ({ onChanged }) => {
   const call = useTokenCall();
   const [filter, setFilter] = useState<'all' | PostStatus>('all');
   const [q, setQ] = useState('');
@@ -92,12 +92,16 @@ const ContentTab: React.FC<{ onChanged: () => void }> = ({ onChanged }) => {
             {items.map(p => {
               const meta = POST_STATUS_META[p.status];
               return (
-                <button key={p.id} className={styles.row} onClick={() => setEditing(p.id)}>
+                <button key={p.id} className={`${styles.row} ${p.can_edit === false ? styles.rowReadOnly : ''}`}
+                  onClick={() => (p.can_edit === false ? window.open(`/community/posts/${p.id}`, '_blank') : setEditing(p.id))}
+                  title={p.can_edit === false ? 'منشور لمختصة أخرى: يُفتح للعرض فقط' : undefined}>
                   <div className={styles.rowMain}>
                     <div className={styles.rowName}>
                       {p.pinned && '📌 '}{p.type !== 'post' && `${POST_TYPE_LABEL[p.type]}: `}{p.title}
                     </div>
-                    <div className={styles.rowExcerpt}>{p.excerpt || 'بدون نص'}</div>
+                    <div className={styles.rowExcerpt}>
+                      {p.author_name ? `${p.author_name} · ` : ''}{p.excerpt || 'بدون نص'}
+                    </div>
                     <div className={styles.rowStats}>
                       {p.status === 'scheduled' && `يُنشر ${formatDateTime(p.publish_at)}`}
                       {p.status === 'published' && <>

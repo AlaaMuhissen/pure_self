@@ -37,6 +37,7 @@ export interface CommunityLanding {
 export interface MyMembership {
   status: MemberStatus | 'none';
   is_admin: boolean;
+  is_specialist: boolean;
   has_access: boolean;
   can_interact: boolean;
   entitled_until: string | null;
@@ -334,6 +335,7 @@ export interface FeedPost {
   pinned: boolean;
   comments_enabled: boolean;
   author_name: string | null;
+  author_is_specialist: boolean;
   like_count: number;
   comment_count: number;
   liked_by_me: boolean;
@@ -354,6 +356,7 @@ export interface CommentAuthor {
   name: string;
   image: string | null;
   is_admin: boolean;
+  is_specialist: boolean;
   is_me: boolean;
 }
 
@@ -368,6 +371,8 @@ export interface CommunityComment {
   like_count: number;
   liked_by_me: boolean;
   reported_by_me: boolean;
+  pinned: boolean;
+  can_pin: boolean;
   can_edit: boolean;
   can_delete: boolean;
 }
@@ -400,6 +405,8 @@ export interface AdminPost {
   comment_count: number;
   view_count: number;
   media?: PostMedia[];
+  author_id?: string | null;
+  can_edit?: boolean;
 }
 
 export interface PostInput {
@@ -653,6 +660,9 @@ export type VideoStatus = 'uploading' | 'processing' | 'ready' | 'failed';
 export interface AdminVideo {
   id: string;
   post_id: string;
+  author_id: string | null;
+  author_name: string | null;
+  can_edit?: boolean;
   video_status: VideoStatus;
   duration_seconds: number | null;
   encode_progress: number;
@@ -840,4 +850,8 @@ export async function fetchSharingSignals(token: string) {
 
 export async function fetchMemberPlayback(token: string, memberId: string) {
   return (await apiFetchWithToken<Ok<PlaybackLogEntry[]>>(`${A}/members/${memberId}/playback`, token)).data;
+}
+
+export async function pinComment(token: string, id: string, pinned: boolean) {
+  await apiFetchWithToken(`/community/comments/${id}/pin`, token, { method: pinned ? 'POST' : 'DELETE' });
 }
