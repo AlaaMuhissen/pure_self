@@ -338,6 +338,7 @@ export interface FeedPost {
   comment_count: number;
   liked_by_me: boolean;
   media: PostMedia[];
+  video: { id: string; duration_seconds: number | null; cover_url: string | null } | null;
   locked: false;
 }
 
@@ -525,7 +526,7 @@ export async function reportComment(token: string, id: string, reason: string | 
 
 export async function fetchAdminPosts(
   token: string,
-  params: { status: 'all' | PostStatus; type: 'all' | PostType; q: string; offset?: number },
+  params: { status: 'all' | PostStatus; type: 'all' | 'text' | PostType; q: string; offset?: number },
 ) {
   const qs = new URLSearchParams({ status: params.status, type: params.type, q: params.q, limit: '30', offset: String(params.offset ?? 0) });
   return (await apiFetchWithToken<Ok<{ total: number; items: AdminPost[] }>>(`${A}/posts?${qs}`, token)).data;
@@ -599,4 +600,244 @@ export async function fetchMemberExtras(token: string, memberId: string) {
 
 export async function setGrant(token: string, memberId: string, postId: string, granted: boolean) {
   await apiFetchWithToken(`${A}/members/${memberId}/grants/${postId}`, token, { method: granted ? 'POST' : 'DELETE' });
+}
+
+// ─────────────────────────────────────────
+// Phase 3: video library
+// ─────────────────────────────────────────
+
+export interface LibraryVideo {
+  id: string;
+  post_id: string;
+  title: string;
+  excerpt: string;
+  publish_at: string;
+  duration_seconds: number | null;
+  category_id: string | null;
+  category_name: string | null;
+  cover_url: string | null;
+  position_seconds: number;
+  completed: boolean;
+  locked: false;
+}
+
+export interface LockedVideo {
+  id: string;
+  post_id: string;
+  title: string;
+  publish_at: string;
+  duration_seconds: number | null;
+  category_name: string | null;
+  locked: true;
+}
+
+export type LibraryItem = LibraryVideo | LockedVideo;
+
+export interface LibraryPage {
+  categories: { id: string; name: string }[];
+  items: LibraryItem[];
+  has_more: boolean;
+}
+
+export interface PlaybackStart {
+  session_id: string;
+  player_url: string;
+  expires: number;
+  start_seconds: number;
+  watermark: string;
+  heartbeat_seconds: number;
+}
+
+export type VideoStatus = 'uploading' | 'processing' | 'ready' | 'failed';
+
+export interface AdminVideo {
+  id: string;
+  post_id: string;
+  video_status: VideoStatus;
+  duration_seconds: number | null;
+  encode_progress: number;
+  category_id: string | null;
+  category_name: string | null;
+  cover_path: string | null;
+  cover_url: string | null;
+  created_at: string;
+  title: string;
+  body?: string;
+  excerpt?: string;
+  status: PostStatus;
+  publish_at: string | null;
+  pinned: boolean;
+  comments_enabled: boolean;
+  notify_on_publish: boolean;
+  view_count: number;
+  watchers: number;
+  completions: number;
+  like_count: number;
+  comment_count: number;
+}
+
+export interface VideoInput {
+  title: string;
+  body: string;
+  status: PostStatus;
+  publish_at: string | null;
+  pinned: boolean;
+  comments_enabled: boolean;
+  notify_on_publish: boolean;
+  category_id: string | null;
+  cover_path: string | null;
+}
+
+export interface UploadCredentials {
+  endpoint: string;
+  library_id: string;
+  video_id: string;
+  expire: number;
+  signature: string;
+}
+
+export interface VideoCategory {
+  id: string;
+  name: string;
+  position: number;
+  video_count: number;
+}
+
+export interface SharingSignal {
+  user_id: string;
+  name: string | null;
+  email: string | null;
+  member_id: string | null;
+  ips: number;
+  devices: number;
+  replaced: number;
+  last_play: string;
+}
+
+export interface PlaybackLogEntry {
+  id: string;
+  ip: string | null;
+  user_agent: string | null;
+  started_at: string;
+  last_seen_at: string;
+  ended_reason: string | null;
+  title: string;
+}
+
+// Member side
+
+export async function fetchLibrary(token: string, params: { category_id?: string | null; q?: string; offset?: number }) {
+  const qs = new URLSearchParams({ limit: '24', offset: String(params.offset ?? 0), q: params.q ?? '' });
+  if (params.category_id) qs.set('category_id', params.category_id);
+  return (await apiFetchWithToken<Ok<LibraryPage>>(`/community/videos?${qs}`, token)).data;
+}
+
+export async function fetchContinueWatching(token: string) {
+  return (await apiFetchWithToken<Ok<LibraryVideo[]>>('/community/videos/continue', token)).data;
+}
+
+export async function fetchVideo(token: string, id: string) {
+  return (await apiFetchWithToken<Ok<LibraryItem>>(`/community/videos/${id}`, token)).data;
+}
+
+export async function startPlayback(token: string, id: string) {
+  return (await apiFetchWithToken<Ok<PlaybackStart>>(`/community/videos/${id}/play`, token, { method: 'POST' })).data;
+}
+
+/** Throws an Error whose `status` is 409 when another device took over. */
+export async function sendProgress(
+  token: string,
+  id: string,
+  body: { session_id: string; position_seconds: number; duration_seconds: number | null; ended: boolean },
+  keepalive = false,
+) {
+  const res = await fetch(`${API_BASE}/community/videos/${id}/progress`, {
+    method: 'PUT',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+    keepalive,
+  });
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    const err = new Error(data?.error || `HTTP ${res.status}`) as Error & { status?: number };
+    err.status = res.status;
+    throw err;
+  }
+  return ((await res.json()) as Ok<{ completed: boolean }>).data;
+}
+
+export function stopPlayback(token: string, id: string, sessionId: string) {
+  // keepalive lets the request finish while the page is closing
+  return fetch(`${API_BASE}/community/videos/${id}/stop`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ session_id: sessionId }),
+    keepalive: true,
+  }).catch(() => undefined);
+}
+
+// Admin side
+
+export async function fetchVideoConfig(token: string) {
+  return (await apiFetchWithToken<Ok<{ configured: boolean }>>(`${A}/videos/config`, token)).data;
+}
+
+export async function fetchAdminVideos(token: string, params: { q: string; category_id?: string | null; offset?: number }) {
+  const qs = new URLSearchParams({ q: params.q, limit: '30', offset: String(params.offset ?? 0) });
+  if (params.category_id) qs.set('category_id', params.category_id);
+  return (await apiFetchWithToken<Ok<{ total: number; items: AdminVideo[] }>>(`${A}/videos?${qs}`, token)).data;
+}
+
+export async function fetchAdminVideo(token: string, id: string) {
+  return (await apiFetchWithToken<Ok<AdminVideo>>(`${A}/videos/${id}`, token)).data;
+}
+
+export async function createVideo(token: string, input: VideoInput) {
+  return (
+    await apiFetchWithToken<Ok<{ post_id: string; video_id: string; upload: UploadCredentials }>>(`${A}/videos`, token, {
+      method: 'POST',
+      body: JSON.stringify(input),
+    })
+  ).data;
+}
+
+export async function updateVideo(token: string, id: string, input: VideoInput) {
+  return (
+    await apiFetchWithToken<Ok<AdminVideo>>(`${A}/videos/${id}`, token, { method: 'PUT', body: JSON.stringify(input) })
+  ).data;
+}
+
+export async function deleteVideo(token: string, id: string) {
+  await apiFetchWithToken(`${A}/videos/${id}`, token, { method: 'DELETE' });
+}
+
+export async function retryVideoUpload(token: string, id: string) {
+  return (await apiFetchWithToken<Ok<UploadCredentials>>(`${A}/videos/${id}/upload`, token, { method: 'POST' })).data;
+}
+
+export async function syncVideo(token: string, id: string) {
+  return (await apiFetchWithToken<Ok<AdminVideo>>(`${A}/videos/${id}/sync`, token, { method: 'POST' })).data;
+}
+
+export async function fetchCategories(token: string) {
+  return (await apiFetchWithToken<Ok<VideoCategory[]>>(`${A}/video-categories`, token)).data;
+}
+
+export async function saveCategory(token: string, name: string, position: number, id?: string) {
+  await apiFetchWithToken(id ? `${A}/video-categories/${id}` : `${A}/video-categories`, token, {
+    method: id ? 'PUT' : 'POST',
+    body: JSON.stringify({ name, position }),
+  });
+}
+
+export async function deleteCategory(token: string, id: string) {
+  await apiFetchWithToken(`${A}/video-categories/${id}`, token, { method: 'DELETE' });
+}
+
+export async function fetchSharingSignals(token: string) {
+  return (await apiFetchWithToken<Ok<SharingSignal[]>>(`${A}/sharing`, token)).data;
+}
+
+export async function fetchMemberPlayback(token: string, memberId: string) {
+  return (await apiFetchWithToken<Ok<PlaybackLogEntry[]>>(`${A}/members/${memberId}/playback`, token)).data;
 }

@@ -2,8 +2,8 @@
  * AdminCommunity.tsx — features/admin/community
  *
  * /admin/community — the admin's Community section.
- *   Tabs: Overview · Members · Content · Comments · Settings · Change log
- *   (Videos and Analytics arrive in later phases.)
+ *   Tabs: Overview · Members · Content · Videos · Comments · Settings · Change log
+ *   (Analytics arrives in Phase 5.)
  *
  * The open tab, member filter and open member live in the URL
  * (?tab=members&status=pending&member=<id>), so a page reload or a shared
@@ -28,12 +28,14 @@ import SettingsTab from './components/SettingsTab';
 import AuditTab from './components/AuditTab';
 import ContentTab from './components/ContentTab';
 import ModerationTab from './components/ModerationTab';
+import VideosTab from './components/VideosTab';
 import MemberPanel from './components/MemberPanel';
 
 const TABS = [
   { id: 'overview', label: 'نظرة عامة' },
   { id: 'members',  label: 'العضوات' },
   { id: 'content',  label: 'المحتوى' },
+  { id: 'videos',   label: 'الفيديوهات' },
   { id: 'moderation', label: 'التعليقات' },
   { id: 'settings', label: 'الإعدادات' },
   { id: 'audit',    label: 'سجل التغييرات' },
@@ -111,6 +113,7 @@ const AdminCommunityPage: React.FC = () => {
           />
         )}
         {tab === 'content' && <ContentTab onChanged={onChanged} />}
+        {tab === 'videos' && <VideosTab onOpenMember={id => update({ member: id })} />}
         {tab === 'moderation' && <ModerationTab onOpenMember={id => update({ member: id })} />}
         {tab === 'settings' && <SettingsTab />}
         {tab === 'audit' && <AuditTab onOpenMember={id => update({ member: id })} />}
