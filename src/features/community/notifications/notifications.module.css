@@ -51,6 +51,8 @@
   .bellFloating { display: inline-flex; }
 }
 
+:global(body[data-video-screen]) .bellFloating { display: none; }
+
 .badge {
   position: absolute;
   top: -4px;

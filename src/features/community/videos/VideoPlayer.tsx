@@ -12,6 +12,9 @@
  *   - Fullscreen is done on our wrapper (player + watermark), not inside the
  *     iframe, so the watermark stays visible in fullscreen. Picture-in-picture
  *     is not allowed on the iframe.
+ *   - iPhone Safari has no fullscreen for page elements, so there the same
+ *     button switches to "screen mode": the player covers the whole screen
+ *     (watermark included) and fills it when the phone is turned sideways.
  */
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
@@ -44,6 +47,7 @@ const VideoPlayer: React.FC<Props> = ({ videoId, title, onCompleted }) => {
   const [takenOver, setTakenOver] = useState(false);
   const [spot, setSpot] = useState(0);
   const [isFs, setIsFs] = useState(false);
+  const [screenMode, setScreenMode] = useState(false);
 
   const wrapRef = useRef<HTMLDivElement>(null);
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -156,34 +160,62 @@ const VideoPlayer: React.FC<Props> = ({ videoId, title, onCompleted }) => {
     return () => document.removeEventListener('fullscreenchange', onFs);
   }, []);
 
+  // Screen mode (iPhone): hide the site's bars, stop the page scrolling, Escape exits
+  useEffect(() => {
+    if (!screenMode) return;
+    const body = document.body;
+    const prevOverflow = body.style.overflow;
+    body.dataset.videoScreen = 'on';
+    body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setScreenMode(false); };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      delete body.dataset.videoScreen;
+      body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [screenMode]);
+
+  const nativeFullscreen = typeof document !== 'undefined' && document.fullscreenEnabled;
+
   const toggleFullscreen = () => {
+    if (!nativeFullscreen) { setScreenMode(m => !m); return; }
     if (document.fullscreenElement) void document.exitFullscreen();
     else void wrapRef.current?.requestFullscreen?.();
   };
 
-  const canFullscreen = typeof document !== 'undefined' && document.fullscreenEnabled;
+  const fullscreen = isFs || screenMode;
 
   return (
     <div className={styles.playerShell}>
-      <div ref={wrapRef} className={`${styles.playerWrap} ${isFs ? styles.playerFs : ''}`}
+      <div ref={wrapRef} className={`${styles.playerWrap} ${isFs ? styles.playerFs : ''} ${screenMode ? styles.playerScreen : ''}`}
         onContextMenu={e => e.preventDefault()}>
-        {session && !takenOver && (
-          <iframe
-            key={session.session_id}
-            ref={iframeRef}
-            src={session.player_url}
-            title={title}
-            className={styles.iframe}
-            loading="eager"
-            allow="accelerometer; gyroscope; autoplay; encrypted-media"
-            referrerPolicy="strict-origin-when-cross-origin"
-          />
-        )}
+        <div className={styles.stage}>
+          {session && !takenOver && (
+            <iframe
+              key={session.session_id}
+              ref={iframeRef}
+              src={session.player_url}
+              title={title}
+              className={styles.iframe}
+              loading="eager"
+              allow="accelerometer; gyroscope; autoplay; encrypted-media"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          )}
 
-        {session && !takenOver && (
-          <div className={styles.watermark} style={SPOTS[spot]} aria-hidden>
-            {session.watermark}
-          </div>
+          {session && !takenOver && (
+            <div className={styles.watermark} style={SPOTS[spot]} aria-hidden>
+              {session.watermark}
+            </div>
+          )}
+        </div>
+
+        {screenMode && (
+          <>
+            <button className={styles.screenClose} onClick={() => setScreenMode(false)} aria-label="الخروج من ملء الشاشة">✕</button>
+            <div className={styles.rotateHint}>أديري الهاتف للعرض بحجم أكبر</div>
+          </>
         )}
 
         {!session && !error && <div className={styles.playerLoading}><span className={styles.spinnerLight} /></div>}
@@ -204,10 +236,10 @@ const VideoPlayer: React.FC<Props> = ({ videoId, title, onCompleted }) => {
         )}
       </div>
 
-      {session && !takenOver && canFullscreen && (
+      {session && !takenOver && !screenMode && (
         <div className={styles.playerBar}>
           <button className={styles.fsBtn} onClick={toggleFullscreen}>
-            {isFs ? 'الخروج من ملء الشاشة' : 'ملء الشاشة ⛶'}
+            {fullscreen ? 'الخروج من ملء الشاشة' : 'ملء الشاشة ⛶'}
           </button>
         </div>
       )}

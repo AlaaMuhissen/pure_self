@@ -405,3 +405,5 @@
   border: 1.5px solid var(--nav-primary);
   box-shadow: 0 0 6px var(--nav-primary-border);
 }
+/* Hidden while a community video covers the screen (iPhone screen mode) */
+:global(body[data-video-screen]) .root { display: none; }

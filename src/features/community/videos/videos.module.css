@@ -281,6 +281,66 @@ a.card:focus-visible {
   height: 100vh;
 }
 
+/* iPhone "screen mode": covers the whole screen; the video keeps 16:9 inside */
+.playerScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100vw;
+  height: 100dvh;
+  aspect-ratio: auto;
+  border-radius: 0;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  box-sizing: border-box;
+  background: #000;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+}
+
+.playerScreen .stage {
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(100vw, calc(100dvh * 16 / 9));
+  height: min(100dvh, calc(100vw * 9 / 16));
+}
+
+.screenClose {
+  position: absolute;
+  z-index: 3;
+  top: max(env(safe-area-inset-top, 0px), 12px);
+  left: max(env(safe-area-inset-left, 0px), 12px);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.18);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.rotateHint {
+  display: none;
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: max(env(safe-area-inset-bottom, 0px), 28px);
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: 'Noto Naskh Arabic', serif;
+  font-size: 0.85rem;
+}
+
+@media (orientation: portrait) {
+  .rotateHint { display: block; }
+}
+
 .iframe {
   position: absolute;
   inset: 0;
