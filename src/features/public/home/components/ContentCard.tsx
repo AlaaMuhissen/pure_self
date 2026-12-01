@@ -15,11 +15,16 @@
  *   ratingsLoading — show skeleton while ratings are fetching
  *   index         — used for staggered animation delay
  *   typeLabel     — localised label for item.type
- *   onClick       — navigate to content detail
+ *   onOpen        — open the content page; gets the card element so the
+ *                   page can grow out of the card's rectangle
+ *
+ * Tilt: the card leans toward the finger or mouse (up to 7 degrees) with a
+ * soft light following it, and springs back on release. touch-action is
+ * pan-y so a vertical swipe still scrolls the page. Off under reduced motion.
  */
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useRef } from 'react';
+import { motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 import type { ContentItem, RatingSummary } from '../../../../types';
 import styles from '../home.module.css';
 import shared from '../../shared/styles/public.module.css';
@@ -86,17 +91,50 @@ interface Props {
   typeLabel: string;
   isSessionFilter: boolean;
   isDraft?: boolean;    // admin-only: true when is_published = false
-  onClick: () => void;
+  onOpen: (el: HTMLElement | null) => void;
 }
+
+const TILT = 7;
+const tiltSpring = { stiffness: 260, damping: 20 };
 
 const ContentCard: React.FC<Props> = ({
   item, hasAccess, rating, ratingsLoading,
-  index, typeLabel, isSessionFilter, isDraft = false, onClick,
+  index, typeLabel, isSessionFilter, isDraft = false, onOpen,
 }) => {
   const hasRating = rating && rating.avg_rating != null && rating.review_count > 0;
 
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const rotateX = useSpring(0, tiltSpring);
+  const rotateY = useSpring(0, tiltSpring);
+  const glareX = useMotionValue(50);
+  const glareY = useMotionValue(50);
+  const glareOpacity = useSpring(0, { stiffness: 200, damping: 26 });
+  const glare = useMotionTemplate`radial-gradient(circle at ${glareX}% ${glareY}%, rgba(255,255,255,0.45), transparent 55%)`;
+
+  const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (reduce || !ref.current) return;
+    const r = ref.current.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;   // 0..1, left to right
+    const py = (e.clientY - r.top) / r.height;   // 0..1, top to bottom
+    rotateY.set((px - 0.5) * 2 * TILT);
+    rotateX.set((0.5 - py) * 2 * TILT);
+    glareX.set(px * 100);
+    glareY.set(py * 100);
+    glareOpacity.set(1);
+  };
+
+  const settle = () => {
+    rotateX.set(0);
+    rotateY.set(0);
+    glareOpacity.set(0);
+  };
+
+  const open = () => onOpen(ref.current);
+
   return (
     <motion.div
+      ref={ref}
       layout
       key={item.id}
       initial={{ opacity: 0, y: 12 }}
@@ -107,12 +145,17 @@ const ContentCard: React.FC<Props> = ({
       whileHover={lift.whileHover}
       whileTap={lift.whileTap}
       className={styles.card}
-      onClick={onClick}
+      style={reduce ? undefined : { rotateX, rotateY, transformPerspective: 800, touchAction: 'pan-y' }}
+      onPointerMove={onPointerMove}
+      onPointerLeave={settle}
+      onPointerUp={settle}
+      onPointerCancel={settle}
+      onClick={open}
       role="link"
       tabIndex={0}
       aria-label={item.title}
       onKeyDown={e => {
-        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); }
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
       }}
     >
       {/* Thumbnail */}
@@ -128,6 +171,13 @@ const ContentCard: React.FC<Props> = ({
         <div style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
           <TypeEffect type={item.type} />
         </div>
+        {/* Light that follows the finger while tilting */}
+        {!reduce && (
+          <motion.div
+            aria-hidden="true"
+            style={{ position: 'absolute', inset: 0, pointerEvents: 'none', background: glare, opacity: glareOpacity }}
+          />
+        )}
         {/* Type label badge */}
         <div className={styles.typeBadge}>{typeLabel}</div>
 

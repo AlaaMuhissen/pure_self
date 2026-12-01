@@ -4,14 +4,22 @@
  * Content library page. Wires useHome to the UI.
  * No logic here — pure composition.
  *
+ * Motion:
+ *  - The big title shrinks a little as the page scrolls
+ *  - The active filter is a pill that slides between chips (shared layoutId)
+ *  - Tapping a card grows a sheet from the card's own rectangle to the full
+ *    screen, then opens the content page, so the card seems to open up
+ *  Under reduced motion all of this is off: the title stays, the pill jumps,
+ *  and a tap navigates straight away.
+ *
  * Admin behaviour:
  *  - Fetches from /admin/content so drafts are included
  *  - Shows a "مسودة" badge on unpublished cards
  *  - Shows a "مسودة" chip in the results count when drafts are present
  */
 
-import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 
 import { useHome, FILTERS } from './hooks/useHome';
@@ -30,6 +38,22 @@ const HomePage: React.FC = () => {
   } = useHome();
 
   const isSessionFilter = activeFilter === 'session';
+
+  const reduce = useReducedMotion();
+  const { scrollY } = useScroll();
+  const titleScale = useTransform(scrollY, [0, 120], [1, 0.7]);
+
+  // The card being opened: its rectangle on screen and where it leads
+  const [opening, setOpening] = useState<{ rect: DOMRect; to: string } | null>(null);
+
+  const openItem = (to: string, el: HTMLElement | null) => {
+    if (reduce || !el) { navigate(to); return; }
+    setOpening({ rect: el.getBoundingClientRect(), to });
+  };
+
+  // clip-path inset from each edge of the screen to the card's rectangle
+  const insetOf = (r: DOMRect) =>
+    `inset(${r.top}px ${window.innerWidth - r.right}px ${window.innerHeight - r.bottom}px ${r.left}px round 24px)`;
 
   const typeLabel = (type: string) =>
     FILTERS.find(f => f.value === type)?.label ?? type;
@@ -50,7 +74,12 @@ const HomePage: React.FC = () => {
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
         >
           <span className={styles.heroEyebrow}>اكتشفي · تعلّمي · انمي</span>
-          <h2 className={styles.heroTitle}>مكتبة أنا</h2>
+          <motion.h2
+            className={styles.heroTitle}
+            style={reduce ? undefined : { scale: titleScale, transformOrigin: 'right center' }}
+          >
+            مكتبة أنا
+          </motion.h2>
           <p className={styles.heroSub}>رحلتكِ لاكتشاف الذات تبدأ من هنا...</p>
         </motion.div>
 
@@ -82,17 +111,29 @@ const HomePage: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.18, duration: 0.6 }}
         >
-          {FILTERS.map(f => (
-            <motion.button
-              key={f.value}
-              whileTap={{ scale: 0.93 }}
-              onClick={() => setActiveFilter(f.value)}
-              className={`${styles.chip} ${activeFilter === f.value ? styles.chipActive : styles.chipInactive}`}
-            >
-              <span className={styles.chipIcon}>{f.icon}</span>
-              {f.label}
-            </motion.button>
-          ))}
+          {FILTERS.map(f => {
+            const on = activeFilter === f.value;
+            return (
+              <motion.button
+                key={f.value}
+                whileTap={{ scale: 0.93 }}
+                onClick={() => setActiveFilter(f.value)}
+                aria-pressed={on}
+                className={`${styles.chip} ${on ? styles.chipActive : styles.chipInactive}`}
+              >
+                {on && (
+                  <motion.span
+                    layoutId="library-filter-pill"
+                    className={styles.chipPill}
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    aria-hidden="true"
+                  />
+                )}
+                <span className={styles.chipIcon}>{f.icon}</span>
+                <span className={styles.chipLabel}>{f.label}</span>
+              </motion.button>
+            );
+          })}
         </motion.div>
 
         {/* ── Results count bar ── */}
@@ -157,7 +198,7 @@ const HomePage: React.FC = () => {
                     typeLabel={typeLabel(item.type)}
                     isSessionFilter={isSessionFilter}
                     isDraft={isDraft(item.id)}
-                    onClick={() => navigate(`/content/${item.id}`)}
+                    onOpen={el => openItem(`/content/${item.id}`, el)}
                   />
                 ))
               )}
@@ -166,6 +207,18 @@ const HomePage: React.FC = () => {
         </div>
 
       </div>
+
+      {/* The card opening up into its page */}
+      {opening && (
+        <motion.div
+          className={styles.openSheet}
+          initial={{ clipPath: insetOf(opening.rect) }}
+          animate={{ clipPath: 'inset(0px 0px 0px 0px round 0px)' }}
+          transition={{ duration: 0.45, ease: [0.6, 0, 0.2, 1] }}
+          onAnimationComplete={() => navigate(opening.to)}
+          aria-hidden="true"
+        />
+      )}
     </div>
   );
 };

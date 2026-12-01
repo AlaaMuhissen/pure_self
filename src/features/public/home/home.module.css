@@ -87,7 +87,14 @@
 
 .searchInput:focus {
   border-color: rgba(140, 106, 93, 0.45);
-  box-shadow: 0 0 0 4px rgba(138, 96, 73, 0.08), 0 2px 16px rgba(138, 96, 73, 0.08);
+  box-shadow: 0 0 0 3px rgba(126, 86, 70, 0.25), 0 8px 24px rgba(126, 86, 70, 0.12);
+  transform: translateY(-2px);
+}
+
+.searchInput { transition: border-color 0.25s ease, box-shadow 0.3s ease, transform 0.3s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  .searchInput:focus { transform: none; }
 }
 
 .searchInput::placeholder { color: var(--text-soft); }
@@ -153,11 +160,30 @@
 }
 
 .chipActive {
-  background: linear-gradient(135deg, #7e5646 0%, var(--rose-light) 100%);
+  position: relative;
+  background: transparent;
   border-color: transparent;
   color: white;
-  box-shadow: 0 4px 16px rgba(138, 96, 73, 0.3);
 }
+
+/* The active pill. One element shared by all chips (layoutId), so it
+   slides from the old chip to the new one. Same look as before. */
+.chipPill {
+  position: absolute;
+  inset: -1.5px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #7e5646 0%, var(--rose-light) 100%);
+  box-shadow: 0 4px 16px rgba(138, 96, 73, 0.3);
+  z-index: 0;
+}
+
+.chipActive .chipIcon,
+.chipLabel {
+  position: relative;
+  z-index: 1;
+}
+
+.chipInactive .chipIcon { position: relative; }
 
 .chipIcon { font-size: 0.9rem; line-height: 1; }
 
@@ -215,7 +241,8 @@
   flex-direction: column;
   cursor: pointer;
   box-shadow: 0 2px 12px rgba(138, 96, 73, 0.05);
-  transition: box-shadow 0.35s ease, transform 0.25s ease, border-color 0.25s ease;
+  /* transform is left to Framer Motion (lift and tilt) */
+  transition: box-shadow 0.35s ease, border-color 0.25s ease;
   backdrop-filter: blur(8px);
   position: relative;
 }
@@ -411,4 +438,16 @@
 .card:focus-visible {
   outline: 2px solid #4a2c1a;
   outline-offset: 3px;
+}
+
+/* ─────────────────────────────────────────
+   Card opening into its page
+───────────────────────────────────────── */
+
+.openSheet {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--cream);
+  pointer-events: none;
 }
