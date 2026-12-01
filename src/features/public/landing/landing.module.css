@@ -6,14 +6,13 @@
  *
  * Sections:
  *   1. Root and shared type
- *   2. Growing stem
- *   3. Hero
- *   4. Buttons
- *   5. Paths (library, sessions, community)
- *   6. Bio
- *   7. Why Ana
- *   8. Quote
- *   9. Closing
+ *   2. Hero
+ *   3. Buttons
+ *   4. Paths (library, sessions, community)
+ *   5. Bio
+ *   6. Why Ana
+ *   7. Quote
+ *   8. Closing
  *
  * Arabic text never gets letter-spacing: it breaks the joins between letters.
  */
@@ -66,34 +65,7 @@
 }
 
 /* ─────────────────────────────────────────
-   2. Growing stem (desktop margins only)
-───────────────────────────────────────── */
-
-.stem {
-  display: none;
-}
-
-@media (min-width: 1200px) {
-  .stem {
-    display: block;
-    position: fixed;
-    left: max(20px, calc((100vw - 1200px) / 2 - 40px));
-    top: 0;
-    bottom: 0;
-    width: 120px;
-    z-index: 1;
-    pointer-events: none;
-  }
-}
-
-.stemSvg {
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-/* ─────────────────────────────────────────
-   3. Hero
+   2. Hero
 ───────────────────────────────────────── */
 
 .hero {
@@ -147,7 +119,7 @@
 }
 
 /* ─────────────────────────────────────────
-   4. Buttons
+   3. Buttons
 ───────────────────────────────────────── */
 
 .btnPrimary,
@@ -197,7 +169,7 @@
 }
 
 /* ─────────────────────────────────────────
-   5. Paths
+   4. Paths
 ───────────────────────────────────────── */
 
 .paths {
@@ -213,6 +185,30 @@
 }
 
 /* Library takes the tall column (right side in RTL); the other two stack */
+/*
+ * Phones only (PathsSection adds .pathsStack when the screen is narrow and
+ * reduced motion is off). Each card sticks a little lower than the one
+ * before it, and the next card slides up over it. Backgrounds are opaque
+ * so no text shows through; the covered card also fades out in JS.
+ */
+.pathsStack {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.pathsStack > .path {
+  position: sticky;
+  height: auto;
+  transform-origin: 50% 0;
+  backdrop-filter: none;
+  box-shadow: 0 -10px 30px rgba(126, 86, 70, 0.08);
+}
+
+.pathsStack > .path:nth-child(1) { top: 36px; background: #fff; }
+.pathsStack > .path:nth-child(2) { top: 52px; background: #fdf9f6; }
+.pathsStack > .path:nth-child(3) { top: 68px; background: linear-gradient(160deg, #f3e8e1, #fff 70%); }
+
 @media (min-width: 820px) {
   .pathsGrid {
     grid-template-columns: 1.25fr 1fr;
@@ -392,7 +388,11 @@ a.pathLink:hover { text-decoration-color: #7e5646; }
   box-shadow: 0 2px 8px rgba(126, 86, 70, 0.15);
 }
 
-.face + .face { margin-inline-start: -12px; }
+.faceWrap {
+  display: inline-flex;
+}
+
+.faceWrap + .faceWrap { margin-inline-start: -12px; }
 
 .faceInitials {
   display: inline-flex;
@@ -433,7 +433,7 @@ a.pathLink:hover { text-decoration-color: #7e5646; }
 }
 
 /* ─────────────────────────────────────────
-   6. Bio
+   5. Bio
 ───────────────────────────────────────── */
 
 .bio {
@@ -555,7 +555,7 @@ a.pathLink:hover { text-decoration-color: #7e5646; }
 }
 
 /* ─────────────────────────────────────────
-   7. Why Ana
+   6. Why Ana
 ───────────────────────────────────────── */
 
 .why {
@@ -613,7 +613,7 @@ a.pathLink:hover { text-decoration-color: #7e5646; }
 }
 
 /* ─────────────────────────────────────────
-   8. Quote
+   7. Quote
 ───────────────────────────────────────── */
 
 .quote {
@@ -635,7 +635,7 @@ a.pathLink:hover { text-decoration-color: #7e5646; }
 
 
 /* ─────────────────────────────────────────
-   9. Closing
+   8. Closing
 ───────────────────────────────────────── */
 
 .closing {
@@ -674,4 +674,46 @@ a.pathLink:hover { text-decoration-color: #7e5646; }
   margin: 24px 0 0;
   font-size: 0.85rem;
   color: var(--muted);
+}
+
+/* ─────────────────────────────────────────
+   9. Phone spacing
+   More air between sentences and cards on phones.
+   Sizes match the approved prototype; desktop is unchanged.
+───────────────────────────────────────── */
+
+@media (max-width: 819px) {
+  .sectionTitle { font-size: 2rem; margin-bottom: 36px; }
+
+  .paths { padding: 56px 20px 64px; }
+  .pathsGrid { gap: 32px; }
+  .path { gap: 0; padding: 28px 24px 26px; border-radius: 30px; }
+  .pathTitle { font-size: 1.7rem; line-height: 1.25; }
+  .pathText { margin-top: 12px; font-size: 0.97rem; line-height: 2; }
+  .latestLabel { margin: 20px 0 4px; }
+  .latestItem { padding: 12px 0; }
+  .faces, .price { margin-top: 22px; }
+  .pathLink { margin-top: 20px; padding-top: 0; }
+
+  .bio { padding: 40px 26px 56px; }
+  .bioTextCol { gap: 0; }
+  .bioName { margin-top: 8px; font-size: 2.75rem; line-height: 1.15; }
+  .bioBody { margin-top: 20px; gap: 20px; font-size: 1rem; line-height: 2.1; }
+  .bioQuote { margin: 8px 0; padding: 6px 20px 6px 0; font-size: 1.3rem; line-height: 1.85; }
+  .bioClosing { margin-top: 28px; font-size: 1.5rem; }
+
+  .why { padding: 48px 24px; }
+  .why .sectionTitle { margin-bottom: 28px; }
+  .whyItem { padding: 20px 0; }
+  .whyTitle { font-size: 1.25rem; }
+  .whyDesc { font-size: 0.9rem; line-height: 1.95; }
+
+  .quote { padding: 64px 30px; }
+  .quoteText { max-width: 12em; font-size: 1.8rem; line-height: 1.8; }
+
+  .closing { padding-top: 56px; padding-inline: 26px; gap: 0; }
+  .closingTitle { font-size: 2rem; }
+  .closingText { margin-top: 14px; max-width: 20em; font-size: 0.97rem; line-height: 2; }
+  .closingBtn { margin-top: 28px; }
+  .footerCopy { margin-top: 36px; }
 }
