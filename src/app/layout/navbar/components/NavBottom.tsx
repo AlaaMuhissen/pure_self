@@ -43,7 +43,7 @@ const NavBottom: React.FC<Props> = ({
       ['--nav-indicator-shadow']  : C.indicatorShadow,
     } as React.CSSProperties}
   >
-    <div className={styles.tabRow} role="tablist">
+    <div className={styles.tabRow}>
 
       {items.map(item => {
         const active        = isActive(item.id);
@@ -52,8 +52,7 @@ const NavBottom: React.FC<Props> = ({
         return (
           <button
             key={item.id}
-            role="tab"
-            aria-selected={active}
+            aria-current={active ? 'page' : undefined}
             aria-label={item.label}
             className={`${styles.tab} ${active ? styles.active : ''}`}
             onClick={() => onNavigate(item.id)}
@@ -67,7 +66,7 @@ const NavBottom: React.FC<Props> = ({
             )}
 
             {/* Icon */}
-            <div className={styles.tabIconWrap}>
+            <div className={styles.tabIconWrap} aria-hidden="true">
               {isProfileTab && isLoggedIn ? (
                 <div className={styles.tabAvatar}>
                   {profileImage
@@ -91,8 +90,9 @@ const NavBottom: React.FC<Props> = ({
           className={`${styles.tab} ${isActive('auth') ? styles.active : ''}`}
           onClick={() => onNavigate('auth')}
           aria-label="دخول"
+          aria-current={isActive('auth') ? 'page' : undefined}
         >
-          <div className={styles.tabIconWrap}>
+          <div className={styles.tabIconWrap} aria-hidden="true">
             <span>🔐</span>
           </div>
           <span className={styles.tabLabel}>دخول</span>

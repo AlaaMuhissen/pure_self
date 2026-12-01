@@ -365,7 +365,8 @@
   letter-spacing: -0.01em;
 }
 
-.tab:not(.active) .tabLabel { opacity: 0.6; }
+/* Inactive labels stay fully opaque so they keep 4.5:1 contrast; the active
+   one stands out by color, weight and the indicator line */
 
 .tabIndicator {
   position: absolute;

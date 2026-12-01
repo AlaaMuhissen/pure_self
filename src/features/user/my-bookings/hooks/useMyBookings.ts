@@ -125,7 +125,7 @@ export function useMyBookings() {
       });
       // Optimistic update — no need to re-fetch the whole list
       setItems(prev => prev.map(b => b.id === bookingId ? { ...b, status: 'cancelled' } : b));
-    } catch (e: unknown) {
+    } catch {
       setErr('تعذر إلغاء الحجز. يمكن إلغاء الحجوزات القادمة فقط.');
     }
   };

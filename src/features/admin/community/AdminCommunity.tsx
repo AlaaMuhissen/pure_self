@@ -13,6 +13,7 @@
 import React, { useCallback, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
 import { useSearchParams } from 'react-router-dom';
+import { useAuth } from '@clerk/clerk-react';
 
 import shared from '../shared/admin.module.css';
 import styles from './adminCommunity.module.css';
@@ -52,6 +53,7 @@ const FILTERS: MemberFilter[] = ['all', 'pending', 'active', 'expiring', 'expire
 const AdminCommunityPage: React.FC = () => {
   const { toast } = useToast();
   const { isAdmin, isSpecialist, isLoadingUser, appUser } = useSession();
+  const { isSignedIn } = useAuth();
   // Specialists see only the content tabs; the API enforces the same split.
   const tabs = isAdmin ? TABS : TABS.filter(t => t.staff);
   const [params, setParams] = useSearchParams();
@@ -76,7 +78,19 @@ const AdminCommunityPage: React.FC = () => {
 
   const onChanged = useCallback(() => setRefreshKey(k => k + 1), []);
 
-  if (!isLoadingUser && appUser && !isAdmin && !isSpecialist) {
+  // Render nothing until we know who this is, so the staff screens never
+  // flash for signed-out visitors or members. The API enforces the same rules.
+  if (!isSignedIn) {
+    return (
+      <div className={shared.root}>
+        <div className={shared.errorBanner}>⚠️ سجّلي الدخول بحساب الإدارة لفتح هذه الصفحة.</div>
+      </div>
+    );
+  }
+  if (isLoadingUser || !appUser) {
+    return <div className={shared.root} aria-busy="true" />;
+  }
+  if (!isAdmin && !isSpecialist) {
     return (
       <div className={shared.root}>
         <div className={shared.errorBanner}>⚠️ هذه الصفحة للإدارة فقط.</div>

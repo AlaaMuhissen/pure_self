@@ -22,14 +22,15 @@ import {
 import { errMsg, NOTIFICATION_ICON, timeAgo } from '../format';
 import { useTokenCall } from '../hooks/useTokenCall';
 import { currentSubscription, disablePush, enablePush, pushSupport } from './push';
-import { UNREAD_EVENT } from './NotificationBell';
+import { setUnread as setSharedUnread } from './unreadStore';
 
 import pageStyles from '../page/community.module.css';
 import feedStyles from '../feed/feed.module.css';
 import styles from './notifications.module.css';
 
+/** Tell the bells the new count without another request. */
 function announceUnread(n: number) {
-  window.dispatchEvent(new CustomEvent(UNREAD_EVENT, { detail: n }));
+  setSharedUnread(n);
 }
 
 type Topic = 'new_posts' | 'announcements' | 'replies' | 'reminders';

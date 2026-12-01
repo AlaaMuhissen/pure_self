@@ -111,7 +111,7 @@ const LATTE: NavTokens = {
   tabShadow:         'rgba(123,74,45,0.07)',
   tabActive:         'rgba(123,74,45,0.1)',
   tabLabel:          '#7b4a2d',
-  tabLabelMuted:     '#9e7660',
+  tabLabelMuted:     '#85604c',
   pillBorder:        'rgba(123,74,45,0.16)',
   pillBg:            'rgba(253,249,244,0.6)',
   pillHoverBg:       'rgba(123,74,45,0.06)',

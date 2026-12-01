@@ -28,7 +28,7 @@ export function pushSupport(): PushSupport {
   return 'supported';
 }
 
-function keyToBytes(base64: string): Uint8Array {
+export function keyToBytes(base64: string): Uint8Array {
   const padded = (base64 + '='.repeat((4 - (base64.length % 4)) % 4)).replace(/-/g, '+').replace(/_/g, '/');
   const raw = atob(padded);
   const bytes = new Uint8Array(raw.length);
