@@ -138,10 +138,12 @@ interface NavContext {
 
 const ALL_ITEMS: RawItem[] = [
   { id: 'home',                 label: 'المكتبة',        icon: '📚' },
+  { id: 'community',            label: 'المجتمع',        icon: '🌸',  condition: c => !c.isAdmin },
   { id: 'my-bookings',          label: 'جلساتي',         icon: '🗓',  condition: c => c.isSubscribed && !c.isSpecialist && !c.isAdmin },
   { id: 'admin',                label: 'الإدارة',        icon: '⚙️',  condition: c => c.isAdmin },
   { id: 'admin/reviews',        label: 'التقييمات',      icon: '⭐',  condition: c => c.isAdmin },
   { id: 'admin/users',          label: 'المستخدمون',     icon: '👥',  condition: c => c.isAdmin },
+  { id: 'admin/community',      label: 'المجتمع',        icon: '🌸',  condition: c => c.isAdmin },
   { id: 'specialist-dashboard', label: 'الجلسات',        icon: '🗂',  condition: c => c.isSpecialist },
   { id: 'specialist/reports',   label: 'التقارير',       icon: '📋',  condition: c => c.isSpecialist },
   { id: 'specialist/schedule',  label: 'جدول المواعيد',  icon: '📅',  condition: c => c.isSpecialist },

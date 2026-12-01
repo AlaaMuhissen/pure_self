@@ -19,6 +19,7 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { ContentRow } from '../../../../types';
 import styles from '../users.module.css';
+import { formatPrice } from '../../../../lib/currency';
 
 interface Props {
   isOpen: boolean;
@@ -51,7 +52,7 @@ const ContentAccessPanel: React.FC<Props> = ({
               <div className={styles.contentInfo}>
                 <div className={styles.contentTitle}>{content.title}</div>
                 <div className={styles.contentMeta}>
-                  {content.type} · {content.is_free ? 'مجاني' : `${content.price ?? 0}₪`}
+                  {content.type} · {content.is_free ? 'مجاني' : formatPrice(content.price, content.currency)}
                 </div>
               </div>
 

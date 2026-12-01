@@ -10,8 +10,8 @@
  * makes it easy to unit-test without mounting anything.
  */
 
-import { UI_STRINGS } from '../../constants';
 import type { AdminPayload, ContentType } from '../../types';
+import { DEFAULT_CURRENCY, normalizeCurrency } from '../../lib/currency';
 
 // ─────────────────────────────────────────
 // Display metadata
@@ -36,7 +36,7 @@ export const TYPE_META: Record<string, { label: string; icon: string; color: str
 
 export const DEFAULT_FORM_VALUES: AdminPayload = {
   type:         'video',
-  currency:     UI_STRINGS.dollar,
+  currency:     DEFAULT_CURRENCY,
   is_free:      false,
   is_published: true,
   price:        0,
@@ -114,7 +114,7 @@ export function buildSubmitPayload(item: AdminPayload) {
     is_free:      !!item.is_free,
     // Force price to 0 when free — don't trust the input field value
     price:        item.is_free ? 0 : item.price != null ? Number(item.price) : null,
-    currency:     item.currency     ?? 'dollar',
+    currency:     normalizeCurrency(item.currency),
     preview_body: item.preview_body ?? null,
     content_body: item.content_body ?? null,
     is_published: item.is_published ?? true,

@@ -62,7 +62,6 @@ export function useProfile() {
   };
 
   const handleContactSupport = () => {
-    setShowCancelPopup(true);
     sendWhatsApp(
       `مرحباً،\nأحتاج إلى مساعدة.\nالاسم: ${userIdentifier}\nأرجو التوضيح. شكراً.`,
     );

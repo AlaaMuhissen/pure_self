@@ -13,26 +13,11 @@ import { useEffect, useMemo, useState } from 'react';
 import { useAuth } from '@clerk/clerk-react';
 import { getErrorMessage } from '../../../../lib/error';
 import type { BlockItem } from '../../../../types';
-import { API_BASE } from '../../../../constants';
+import { apiFetchWithToken as apiFetch } from '../../../../lib/api';
 import {
-  toLocalInputValue, localInputToIso,
+  toLocalInputValue, localInputToIso, toYmd,
 } from '../../shared/dateUtils';
 
-async function apiFetch<T>(path: string, token: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(`${API_BASE}${path}`, {
-    ...init,
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${token}`,
-      ...init?.headers,
-    },
-  });
-  if (!res.ok) {
-    const text = await res.text().catch(() => '');
-    throw new Error(text || `Request failed: ${res.status}`);
-  }
-  return res.json() as Promise<T>;
-}
 
 export function useSpecialistSchedule() {
   const { getToken } = useAuth();
@@ -75,9 +60,10 @@ export function useSpecialistSchedule() {
 
   // ── Holiday shortcut: fills form fields for a full day ──
   const createHolidayForDay = (dateStr: string) => {
-    const day   = new Date(dateStr);
-    const start = new Date(day); start.setHours(0, 0, 0, 0);
-    const end   = new Date(day); end.setHours(23, 59, 59, 999);
+    // "YYYY-MM-DD" parsed as local midnight (new Date(str) would use UTC)
+    const [y, m, d] = dateStr.split('-').map(Number);
+    const start = new Date(y, m - 1, d, 0, 0, 0, 0);
+    const end   = new Date(y, m - 1, d, 23, 59, 59, 999);
     setMode('holiday');
     setStartsAt(toLocalInputValue(start));
     setEndsAt(toLocalInputValue(end));
@@ -133,7 +119,8 @@ export function useSpecialistSchedule() {
   const grouped = useMemo(() => {
     const map = new Map<string, BlockItem[]>();
     for (const item of items) {
-      const key = new Date(item.starts_at).toISOString().slice(0, 10);
+      // Group by the LOCAL date, so a holiday starting at 00:00 shows on its own day
+      const key = toYmd(new Date(item.starts_at));
       map.set(key, [...(map.get(key) ?? []), item]);
     }
     return Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0]));

@@ -2,14 +2,14 @@
 
 <img src="public/ana_logo_2.jpeg" alt="ANA Logo" width="180" />
 
-# أنا — ANA
+# أنا · ANA
 
 **A modern Arabic mental wellness platform**
 
-Connecting Arabic-speaking women with certified specialists and a rich library of self-development content — in a safe, private, and accessible space.
+Connecting Arabic-speaking women with certified specialists and a library of self-development content, in a safe, private and accessible space.
 
 [![Live](https://img.shields.io/badge/status-live-brightgreen?style=flat-square)](https://pure-self.vercel.app/)
-[![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react)](https://react.dev)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript)](https://typescriptlang.org)
 [![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev)
 [![Clerk](https://img.shields.io/badge/Auth-Clerk-6C47FF?style=flat-square)](https://clerk.com)
@@ -20,31 +20,32 @@ Connecting Arabic-speaking women with certified specialists and a rich library o
 
 ## ✨ Overview
 
-ANA is built for Arabic-speaking women who want a private, stigma-free environment to work on their mental wellness. Users can book one-on-one sessions with certified specialists, explore a curated content library, and track their personal growth journey — all in Arabic, all in one place.
+ANA is built for Arabic-speaking women who want a private, stigma-free environment to work on their mental wellness. Users can book one-on-one sessions with specialists, explore a curated content library, and track their progress, all in Arabic.
 
 ---
 
 ## 🚀 Features
 
 ### For Users
-- 📚 **Content Library** — videos, articles, books, and guided sessions with search and filtering
-- 🗓 **Session Booking** — book one-on-one sessions with certified specialists, view availability in real time
-- 🌿 **My Journey** — track progress, continue where you left off, visualise your level
-- 📋 **Session Reports** — view specialist recommendations and notes after each session
-- 👤 **Profile** — manage account, password, and subscription
+- 📚 **Content Library**: videos, articles, books and guided sessions with search and filters
+- 🗓 **Session Booking**: pick a time from the specialist's live availability; cancel upcoming bookings
+- 🌿 **My Journey**: progress is saved as you open and complete content; continue where you left off and see your level
+- 📋 **Session Reports**: read your specialist's recommendations after each session
+- ⭐ **Reviews**: rate content you have access to
+- 👤 **Profile**: name, username, photo, verified email change, password
 
 ### For Specialists
-- 🗂 **Dashboard** — weekly schedule view, confirm or cancel bookings, write session reports
-- 📋 **Reports Tab** — manage all patient reports in one place, create and edit entries
-- 📅 **Schedule** — block time slots and set holidays to control availability
-- 👤 **Profile** — manage bio, specialisation tags, hourly rate, and availability toggle
+- 🗂 **Dashboard**: schedule by day, confirm/reject/complete bookings (confirming sends a calendar invitation by email), write session reports
+- 📋 **Reports**: all patient reports in one place: create, edit, delete
+- 📅 **Schedule**: block time ranges or whole days so they can't be booked
+- 👤 **Profile**: bio, specialisation tags, session price, availability toggle
 
 ### For Admins
-- ⚙️ **Content Management** — create, edit, publish/unpublish content with image and PDF upload
-- 👥 **User Management** — manage subscriptions and grant per-user content access
-- ⭐ **Reviews** — monitor ratings and reviews across all content items
-- 📊 **Dashboard** — live stats: active content, draft count, subscribers, today's sessions
-- 🏠 **Landing Editor** — edit the homepage quote and why-choose-us cards
+- ⚙️ **Content Management**: create, edit, publish/unpublish content with image and PDF upload
+- 👥 **User Management**: manage subscriptions and grant per-user content access
+- ⭐ **Reviews**: ratings overview and moderation across all content
+- 📊 **Dashboard**: published and draft counts, subscribers, today's sessions
+- 🏠 **Landing Editor**: edit the homepage quote and why-choose-us cards
 
 ---
 
@@ -52,9 +53,9 @@ ANA is built for Arabic-speaking women who want a private, stigma-free environme
 
 | Technology | Purpose |
 |------------|---------|
-| React 18 + TypeScript | UI framework |
+| React 19 + TypeScript | UI framework |
 | Vite | Build tool |
-| React Router v6 | Client-side routing |
+| React Router v7 | Client-side routing |
 | Framer Motion | Animations and page transitions |
 | CSS Modules | Scoped RTL/Arabic styling |
 | Clerk | Authentication and user management |
@@ -66,34 +67,32 @@ ANA is built for Arabic-speaking women who want a private, stigma-free environme
 ```
 src/
 ├── app/
-│   ├── context/          # SessionContext — global user + library state shape
+│   ├── context/          # SessionContext: global user + library state
 │   ├── layout/           # MainLayout + Navbar (desktop pill bar + mobile tabs)
 │   ├── providers/        # AppProviders, SessionProvider
-│   └── router/           # AppRouter — all routes in one place
+│   └── router/           # AppRouter: all routes in one place
 │
 ├── features/
-│   ├── admin/            # Dashboard, content CRUD, stats
+│   ├── admin/            # Dashboard, content CRUD, users, reviews, landing editor
 │   ├── content/          # Content detail page, reviews page
-│   ├── landing/          # Admin landing page editor (quote + why-cards)
 │   ├── public/           # Landing, auth, home, booking, private section
-│   ├── reviews/          # Admin reviews management
 │   ├── specialist/       # Dashboard, sessions, reports, schedule, profile
 │   └── user/             # Profile, edit profile, journey, bookings, reports
 │
 ├── hooks/                # useSession
-├── lib/                  # apiFetch, apiFetchWithToken, error helpers
+├── lib/                  # apiFetch helpers, currency formatting, errors
 ├── types.ts              # All shared TypeScript types
-└── constants.ts          # API base URL, UI strings
+└── constants.ts          # API base URL, UI strings, Clerk error translations
 ```
 
-Every feature follows the same three-layer pattern:
+Features follow the same pattern:
 
 ```
 feature/
-├── hooks/        # all logic, API calls, state
+├── hooks/        # logic, API calls, state
 ├── components/   # presentational sub-components
-├── *.module.css  # all styles — no inline style blocks
-└── Page.tsx      # pure composition — wires hook to components
+├── *.module.css  # styles
+└── Page.tsx      # composition: wires hooks to components
 ```
 
 ---
@@ -102,13 +101,13 @@ feature/
 
 ### Prerequisites
 - Node.js ≥ 18
-- A running ANA backend instance
+- A running [ANA backend](https://github.com/AlaaMuhissen/pure_self_backend)
 
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/your-username/pure_self.git
-cd ana
+git clone https://github.com/AlaaMuhissen/pure_self.git
+cd pure_self
 npm install
 ```
 
@@ -119,6 +118,7 @@ Create `.env` in the project root:
 ```env
 VITE_CLERK_PUBLISHABLE_KEY=pk_live_...
 VITE_API_BASE_URL=https://your-api.com
+VITE_ADMIN_WHATSAPP_NUMBER=9627XXXXXXXX   # subscriptions and purchases are arranged over WhatsApp
 ```
 
 ### 3. Run
@@ -133,11 +133,11 @@ The app will be available at `http://localhost:5173`.
 
 ## 📄 License
 
-Private — all rights reserved © 2025 ANA
+Private, all rights reserved © 2025 ANA
 
 ---
 
 <div align="center">
   <p>Built with ❤️ for Arabic-speaking women</p>
-  <p><strong>أنا — لأنكِ تستحقين</strong></p>
+  <p><strong>أنا · لأنكِ تستحقين</strong></p>
 </div>

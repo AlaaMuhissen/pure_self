@@ -1,5 +1,6 @@
 import { AuthenticateWithRedirectCallback } from "@clerk/clerk-react";
 import { Route, Routes } from "react-router-dom";
+import { lazy, Suspense } from "react";
 import MainLayout from "../layout/MainLayout";
 
 // ── Public ──────────────────────────────────────────────────────────
@@ -25,6 +26,14 @@ import AdminDashboard     from "../../features/admin/dashboard/AdminDashboard";
 import AdminLandingPage   from "../../features/admin/landing/AdminLanding";
 import AdminUsersPage     from "../../features/admin/users/AdminUsers";
 import AdminReviewsPage   from "../../features/admin/reviews/AdminReviews";
+// Loaded on demand: it carries the rich text editor, which members never need
+const AdminCommunityPage = lazy(() => import("../../features/admin/community/AdminCommunity"));
+
+// ── Community ───────────────────────────────────────────────────────
+import CommunityPage      from "../../features/community/page/CommunityPage";
+import CommunityPostPage  from "../../features/community/post/PostPage";
+import CommunityVideoPage from "../../features/community/videos/VideoPage";
+import CommunityNotificationsPage from "../../features/community/notifications/NotificationsPage";
 
 // ── Specialist ───────────────────────────────────────────────────────
 import SpecialistDashboard      from "../../features/specialist/dashboard/SpecialistDashboard";
@@ -51,6 +60,12 @@ export function AppRouter() {
         {/* /my-bookings: reuses BookingPage until a dedicated list page exists */}
         <Route path="/my-bookings"    element={<MyBookingsPage />} />
 
+        {/* ── Community ── */}
+        <Route path="/community"      element={<CommunityPage />} />
+        <Route path="/community/posts/:id" element={<CommunityPostPage />} />
+        <Route path="/community/videos/:id" element={<CommunityVideoPage />} />
+        <Route path="/community/notifications" element={<CommunityNotificationsPage />} />
+
         {/* ── Content ── */}
         <Route path="/content/:id"          element={<ContentDetailPage />} />
         <Route path="/content/:id/reviews"  element={<ContentReviewsPage />} />
@@ -66,6 +81,8 @@ export function AppRouter() {
         <Route path="/admin/landing"  element={<AdminLandingPage />} />
         <Route path="/admin/users"    element={<AdminUsersPage />} />
         <Route path="/admin/reviews"  element={<AdminReviewsPage />} />
+        <Route path="/admin/community" element={<Suspense fallback={null}><AdminCommunityPage /></Suspense>} />
+        <Route path="/specialist/community" element={<Suspense fallback={null}><AdminCommunityPage /></Suspense>} />
 
         {/* ── Specialist ── */}
         <Route path="/specialist"              element={<SpecialistDashboard />} />

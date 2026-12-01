@@ -35,9 +35,9 @@ const AdminReviewsPage: React.FC = () => {
 
   const { toast }    = useToast();
   const {
-    contentStats, allReviews, loading, loadingReviews, totalCount,
+    contentStats, allReviews, loading, totalCount,
     deleting, confirmId, setConfirmId,
-    loadForContent, remove,
+    remove,
   } = useReviews();
 
   const {
@@ -54,14 +54,7 @@ const AdminReviewsPage: React.FC = () => {
   const totalFiveStars = useMemo(() => contentStats.reduce((s, c) => s + c.five, 0), [contentStats]);
   const fiveStarPct    = useMemo(() => totalReviews > 0 ? Math.round((totalFiveStars / totalReviews) * 100) : 0, [totalFiveStars, totalReviews]);
 
-  // Called when user clicks a content stat card — selects it and lazy-loads its reviews
-  const handleSelectContent = (id: string | 'ALL') => {
-    setSelectedContent(id);
-    if (id !== 'ALL') {
-      const stat = contentStats.find(s => s.content_id === id);
-      if (stat) loadForContent(stat.content_id, stat.content_title, stat.content_type);
-    }
-  };
+  const handleSelectContent = (id: string | 'ALL') => setSelectedContent(id);
 
   return (
     <>
@@ -136,11 +129,10 @@ const AdminReviewsPage: React.FC = () => {
           filtered={filtered}
           allReviews={allReviews}
           loading={loading}
-          loadingMore={loadingReviews}
+          loadingMore={false}
           reviewsPage={reviewsPage}
           deleting={deleting}
           confirmId={confirmId}
-          selectedContent={selectedContent}
           onSetConfirmId={setConfirmId}
           onDelete={remove}
           onLoadMore={loadMore}

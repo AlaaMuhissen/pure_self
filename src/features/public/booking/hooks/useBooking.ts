@@ -36,6 +36,16 @@ export const BASE_SLOTS: Omit<BookingSlot, 'isAvailable'>[] = [
   { id: '6', time: '٠٩:٠٠ مساءً',   startHour: 21, startMin: 0  },
 ];
 
+/** Backend booking errors → Arabic messages */
+const BOOKING_ERRORS: Record<string, string> = {
+  'This time slot is no longer available': 'هذا الموعد لم يعد متاحاً، اختاري موعداً آخر.',
+  'Too many pending bookings': 'لديكِ عدة حجوزات بانتظار التأكيد. انتظري تأكيدها قبل حجز جديد.',
+  'Cannot book a time in the past': 'لا يمكن الحجز في وقت مضى.',
+  'Specialist is not available': 'المختصة غير متاحة للحجز حالياً.',
+  'Cannot book yourself': 'لا يمكنكِ حجز جلسة مع نفسكِ.',
+  'Unauthorized': 'يرجى تسجيل الدخول أولاً.',
+};
+
 // ─────────────────────────────────────────
 // Pure helpers
 // ─────────────────────────────────────────
@@ -195,7 +205,8 @@ export function useBooking() {
       setBookingStep(2);
       setTimeout(() => navigate('/my-bookings'), 1200);
     } catch (e: unknown) {
-      setErr(e instanceof Error ? e.message : 'Booking failed');
+      const msg = e instanceof Error ? e.message : '';
+      setErr(BOOKING_ERRORS[msg] ?? 'تعذر إتمام الحجز، حاولي مرة أخرى.');
     } finally {
       setLoading(false);
     }

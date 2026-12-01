@@ -29,6 +29,7 @@ import { useSpecialistProfile } from './hooks/useSpecialistProfile';
 
 import shared from '../shared/styles/specialist.module.css';
 import styles from './profile.module.css';
+import { currencyLabel, DEFAULT_CURRENCY } from '../../../lib/currency';
 
 const SpecialistProfilePage: React.FC = () => {
   const p = useSpecialistProfile();
@@ -173,7 +174,7 @@ const SpecialistProfilePage: React.FC = () => {
             onChange={e => p.setHourlyPrice(e.target.value)}
             style={{ direction: 'ltr', textAlign: 'right' }}
           />
-          <span className={styles.priceUnit}>دينار / ساعة</span>
+          <span className={styles.priceUnit}>{currencyLabel(DEFAULT_CURRENCY)} / جلسة</span>
         </div>
         <p style={{ fontSize: '0.72rem', color: '#c4a898', marginTop: 6 }}>
           اتركي الحقل فارغاً إذا لم يكن السعر ثابتاً

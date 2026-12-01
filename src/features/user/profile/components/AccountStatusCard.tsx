@@ -61,7 +61,7 @@ const AccountStatusCard: React.FC<Props> = ({
               <span>{isPro ? '🟢' : '✓'}</span>
               {isPro
                 ? 'ملفكِ المهني نشط ويظهر للمستخدمين'
-                : 'اشتراككِ فعال ويتم تجديده تلقائياً'}
+                : 'اشتراككِ فعال'}
             </div>
 
             {/* Cancel subscription — only for regular subscribers */}
@@ -121,14 +121,14 @@ const AccountStatusCard: React.FC<Props> = ({
                 }}
               >✕</button>
 
-              <div style={{ fontSize: '2.4rem', marginBottom: 14, textAlign: 'center' }}>✅</div>
+              <div style={{ fontSize: '2.4rem', marginBottom: 14, textAlign: 'center' }}>💬</div>
 
               <h3 style={{ margin: 0, textAlign: 'center', color: '#664f40', fontSize: '1.2rem', fontWeight: 700, marginBottom: 10 }}>
-                تم إلغاء الاشتراك
+                تم إرسال طلب الإلغاء
               </h3>
 
               <p style={{ margin: 0, textAlign: 'center', color: '#9E7660', fontSize: '0.92rem', lineHeight: 1.7 }}>
-                يمكنكِ العودة والاشتراك مرة أخرى في أي وقت 🌷
+                سيتواصل معكِ فريق أنا عبر واتساب لإتمام الإلغاء. يبقى اشتراككِ فعالاً حتى ذلك الحين 🌷
               </p>
 
               <button

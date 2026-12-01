@@ -21,6 +21,7 @@ import { UI_STRINGS } from '../../../constants';
 import shared from '../shared/styles/public.module.css';
 import styles from './private-section.module.css';
 import { usePrivateSection } from './hooks/private-section';
+import { currencyLabel, DEFAULT_CURRENCY } from '../../../lib/currency';
 
 // Helper: safely cast price to number
 const toNumber = (v: number | string | null | undefined): number => {
@@ -31,7 +32,7 @@ const toNumber = (v: number | string | null | undefined): number => {
 };
 
 const PrivateSectionPage: React.FC = () => {
-  const { items, loading, err, trustItems, user, onBook } = usePrivateSection();
+  const { items, loading, err, trustItems, onBook } = usePrivateSection();
 
   return (
     <div className={styles.root}>
@@ -107,10 +108,7 @@ const PrivateSectionPage: React.FC = () => {
           </div>
         ) : (
           items.map((sp, idx) => {
-            const price        = toNumber(sp.hourly_price);
-            const displayPrice = user?.subscription_active
-              ? Math.max(0, Math.round(price * 0.9))
-              : price;
+            const price = toNumber(sp.hourly_price);
 
             return (
               <motion.div
@@ -162,11 +160,8 @@ const PrivateSectionPage: React.FC = () => {
                   <div className={styles.priceBlock}>
                     <div className={styles.priceLabel}>سعر الجلسة</div>
                     <div className={styles.priceRow}>
-                      <span className={styles.priceValue}>{displayPrice}</span>
-                      <span className={styles.priceCurrency}>{UI_STRINGS.dollar}</span>
-                      {user?.subscription_active && (
-                        <span className={styles.discountBadge}>خصم 10٪</span>
-                      )}
+                      <span className={styles.priceValue}>{price}</span>
+                      <span className={styles.priceCurrency}>{currencyLabel(DEFAULT_CURRENCY)}</span>
                     </div>
                   </div>
 

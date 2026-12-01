@@ -16,6 +16,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import type { AdminPayload, ContentType } from '../../../../types';
 import { VideoFields, ArticleFields, BookFields, SessionFields } from './fields/TypeFields';
 import styles from '../AdminDashboard.module.css';
+import { CURRENCIES, normalizeCurrency } from '../../../../lib/currency';
 
 interface Props {
   isOpen:        boolean;
@@ -188,14 +189,12 @@ const ContentForm: React.FC<Props> = ({
                 <label className={styles.label}>العملة</label>
                 <select
                   className={styles.select}
-                  value={values.currency ?? 'JD'}
+                  value={normalizeCurrency(values.currency)}
                   onChange={e => onChange({ currency: e.target.value })}
                 >
-                  <option value="dollar">dollar — ريال</option>
-                  <option value="ILS">ILS — شيكل</option>
-                  <option value="JD">JD — دينار</option>
-                  <option value="USD">USD — دولار</option>
-                  <option value="EUR">EUR — يورو</option>
+                  {CURRENCIES.map(c => (
+                    <option key={c.code} value={c.code}>{c.code} · {c.label}</option>
+                  ))}
                 </select>
               </div>
 

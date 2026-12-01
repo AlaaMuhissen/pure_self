@@ -191,7 +191,7 @@
   background: rgba(253, 248, 245, 0.5);
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.78rem; font-weight: 700; color: #a07060;
-  cursor: not-allowed; opacity: 0.6;
+  cursor: pointer; text-decoration: none;
 }
 
 .actionCancel {

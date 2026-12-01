@@ -11,6 +11,7 @@
 
 import React, { useState, useRef } from 'react';
 import { useUser, useSession } from '@clerk/clerk-react';
+import { useSession as useAppSession } from '../../../../hooks/useSession';
 import type { EmailAddressResource } from '@clerk/types';
 
 import { translateClerkError } from '../../../../utils/translateClerkError';
@@ -31,6 +32,7 @@ function isReverifyErr(err: unknown): boolean {
 const EmailSection: React.FC = () => {
   const { user, isLoaded } = useUser();
   const { session }        = useSession();
+  const { refreshUser }    = useAppSession();
 
   const currentEmail = user?.primaryEmailAddress?.emailAddress ?? null;
   const hasEmail     = Boolean(currentEmail);
@@ -116,6 +118,7 @@ const EmailSection: React.FC = () => {
         const stale = user.emailAddresses.filter((e) => e.id !== result.id);
         await Promise.all(stale.map((e) => e.destroy()));
         await user.reload();
+        await refreshUser(); // sync the new email into our own users table
         setStep('done');
       } else {
         setError('رمز التحقق غير صحيح.');
