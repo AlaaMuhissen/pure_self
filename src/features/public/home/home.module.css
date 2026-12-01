@@ -327,22 +327,22 @@
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--text-soft);
+  color: #85604c;
   margin-bottom: 3px;
 }
 
 .priceValue {
   font-size: 0.9rem;
   font-weight: 800;
-  color: var(--text-soft);
+  color: #85604c;
   font-family: 'Amiri', serif;
   display: flex;
   align-items: center;
   gap: 5px;
 }
 
-.priceFree    { color: #16a34a; }
-.priceSession { color: var(--text-soft); }
+.priceFree    { color: #166534; }
+.priceSession { color: #85604c; }
 
 .cardArrow {
   width: 40px;
@@ -406,4 +406,9 @@
   .searchWrap    { width: 85%; }
   .page          { padding: 10px 14px 120px; }
   .heroTitle     { font-size: 2.4rem; }
+}
+/* Keyboard focus for the clickable cards */
+.card:focus-visible {
+  outline: 2px solid #4a2c1a;
+  outline-offset: 3px;
 }

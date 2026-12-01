@@ -1,6 +1,7 @@
 import { Outlet, useNavigate, useLocation } from "react-router-dom";
 import { useState } from "react";
 import Navbar from "./navbar/Navbar";
+import { PageFade } from "../../shared/motion/PageFade";
 
 export default function MainLayout() {
   const navigate = useNavigate();
@@ -17,7 +18,9 @@ export default function MainLayout() {
         currentPath={location.pathname}
       />
 
+      <PageFade>
         <Outlet />
+      </PageFade>
     </>
   );
 }

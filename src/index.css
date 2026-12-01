@@ -10,3 +10,16 @@ body {
 :root {
   background-color: #fff7f2;
 }
+
+/* Less motion for people who ask for it: CSS animations and transitions.
+   Framer Motion animations are handled by MotionProvider. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
