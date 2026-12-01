@@ -24,74 +24,23 @@ import type { ContentItem, RatingSummary } from '../../../../types';
 import styles from '../home.module.css';
 import shared from '../../shared/styles/public.module.css';
 import { formatPrice } from '../../../../lib/currency';
+import { dur, ease, lift } from '../../../../shared/motion/motion';
 
 // ─────────────────────────────────────────
 // Type-specific visual effects
 // ─────────────────────────────────────────
 
 const TypeEffect: React.FC<{ type: string }> = ({ type }) => {
-  switch (type) {
-    case 'video':
-      return (
-        <>
-          {/* Horizontal shimmer */}
-          <motion.div
-            initial={{ x: '-100%' }}
-            animate={{ x: '100%' }}
-            transition={{ repeat: Infinity, duration: 3, ease: 'linear' }}
-            style={{ position: 'absolute', inset: 'auto 0', top: 0, bottom: 0, width: 80, background: 'linear-gradient(to right, transparent, rgba(255,255,255,0.2), transparent)', transform: 'skewX(-12deg)', pointerEvents: 'none' }}
-          />
-          {/* Play button */}
-          <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' }}>
-            <motion.div
-              animate={{ scale: [1, 1.1, 1], opacity: [0.5, 0.8, 0.5] }}
-              transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
-              style={{ width: 56, height: 56, background: 'rgba(0,0,0,0.3)', backdropFilter: 'blur(4px)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid rgba(255,255,255,0.3)' }}
-            >
-              <div style={{ width: 0, height: 0, borderTop: '8px solid transparent', borderBottom: '8px solid transparent', borderRight: '14px solid white', marginRight: -4 }} />
-            </motion.div>
-          </div>
-          {/* Progress bar */}
-          <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 4, background: 'rgba(255,255,255,0.2)' }}>
-            <motion.div initial={{ width: '0%' }} animate={{ width: '35%' }} style={{ height: '100%', background: '#7e5646' }} />
-          </div>
-        </>
-      );
-
-    case 'session':
-      return (
-        <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' }}>
-          <motion.div
-            animate={{ scale: [1, 1.4], opacity: [0.3, 0] }}
-            transition={{ repeat: Infinity, duration: 2, ease: 'easeOut' }}
-            style={{ width: 80, height: 80, background: 'rgba(52,211,153,0.3)', borderRadius: '50%' }}
-          />
-          <div style={{ position: 'absolute', top: 12, left: 12, display: 'flex', alignItems: 'center', gap: 6 }}>
-            <span style={{ display: 'inline-flex', width: 12, height: 12, borderRadius: '50%', background: '#22c55e', boxShadow: '0 0 0 4px rgba(34,197,94,0.3)' }} />
-            <span style={{ fontSize: 10, fontWeight: 800, color: 'white', background: 'rgba(21,128,61,0.9)', padding: '2px 8px', borderRadius: 6, letterSpacing: '0.1em' }}>
-              Live
-            </span>
-          </div>
-        </div>
-      );
-
-    case 'article':
-      return (
-        <div style={{ position: 'absolute', top: 12, left: 12, pointerEvents: 'none' }}>
-          <motion.div
-            animate={{ y: [0, -3, 0] }}
-            transition={{ repeat: Infinity, duration: 3 }}
-            style={{ background: 'rgba(255,247,242,0.9)', backdropFilter: 'blur(8px)', padding: '3px 8px', borderRadius: 6, border: '1px solid rgba(138,96,73,0.2)', display: 'flex', alignItems: 'center', gap: 5 }}
-          >
-            <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#7e5646' }} />
-            <span style={{ fontSize: 9, fontWeight: 800, color: '#7e5646', letterSpacing: '0.1em', textTransform: 'uppercase' }}>اقرأي المزيد</span>
-          </motion.div>
-        </div>
-      );
-
-    default:
-      return null;
-  }
+  // Videos get a still play mark so they read as watchable at a glance.
+  // No looping animation, no progress bar: the card has no real progress data.
+  if (type !== 'video') return null;
+  return (
+    <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' }}>
+      <div style={{ width: 52, height: 52, background: 'rgba(40, 24, 16, 0.38)', backdropFilter: 'blur(4px)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid rgba(255,255,255,0.35)' }}>
+        <div style={{ width: 0, height: 0, borderTop: '8px solid transparent', borderBottom: '8px solid transparent', borderLeft: '14px solid white', marginLeft: 4 }} />
+      </div>
+    </div>
+  );
 };
 
 // ─────────────────────────────────────────
@@ -150,14 +99,21 @@ const ContentCard: React.FC<Props> = ({
     <motion.div
       layout
       key={item.id}
-      initial={{ opacity: 0, scale: 0.94, y: 16 }}
-      animate={{ opacity: 1, scale: 1,    y: 0  }}
-      exit={{    opacity: 0, scale: 0.94          }}
-      transition={{ delay: index * 0.04, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={{ y: -6 }}
-      whileTap={{ scale: 0.97 }}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.96 }}
+      // First rows arrive one after another; later cards don't wait
+      transition={{ delay: Math.min(index, 8) * 0.04, duration: dur.base, ease: ease.out }}
+      whileHover={lift.whileHover}
+      whileTap={lift.whileTap}
       className={styles.card}
       onClick={onClick}
+      role="link"
+      tabIndex={0}
+      aria-label={item.title}
+      onKeyDown={e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); }
+      }}
     >
       {/* Thumbnail */}
       <div className={styles.cardImgWrap}>
