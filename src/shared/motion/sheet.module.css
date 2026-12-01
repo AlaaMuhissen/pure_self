@@ -1,0 +1,85 @@
+/**
+ * sheet.module.css — src/shared/motion
+ *
+ * BottomSheet. Above the bottom navigation and the notification bell.
+ */
+
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  direction: rtl;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(31, 18, 11, 0.45);
+}
+
+.panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 86dvh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -12px 40px rgba(74, 44, 26, 0.18);
+  outline: none;
+  font-family: 'Noto Naskh Arabic', serif;
+}
+
+@media (min-width: 820px) {
+  .panel {
+    left: 50%;
+    right: auto;
+    width: min(640px, 100%);
+    translate: -50% 0;
+  }
+}
+
+/* Big enough to grab with a thumb; only this area starts a drag */
+.handleArea {
+  padding: 12px 0 10px;
+  cursor: grab;
+  touch-action: none;
+  flex-shrink: 0;
+}
+
+.handleArea:active { cursor: grabbing; }
+
+.handle {
+  display: block;
+  width: 44px;
+  height: 5px;
+  margin: 0 auto;
+  border-radius: 3px;
+  background: #e3d3c8;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #85604c;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.close:focus-visible { outline: 3px solid rgba(126, 86, 70, 0.35); }
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 18px calc(18px + env(safe-area-inset-bottom, 0px));
+}

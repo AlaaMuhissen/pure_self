@@ -10,11 +10,12 @@ import { fetchFeed, type FeedItem, type FeedPost } from '../api';
 import { errMsg } from '../format';
 import { useTokenCall } from '../hooks/useTokenCall';
 import PostCard, { LockedCard } from './PostCard';
+import { ActivePill } from '../../../shared/motion/effects';
 import styles from './feed.module.css';
 
 type Filter = 'all' | 'announcement';
 
-const Feed: React.FC<{ canInteract: boolean }> = ({ canInteract }) => {
+const Feed: React.FC<{ canInteract: boolean; isAdmin?: boolean }> = ({ canInteract, isAdmin = false }) => {
   const call = useTokenCall();
   const [filter, setFilter] = useState<Filter>('all');
   const [pinned, setPinned] = useState<FeedItem[]>([]);
@@ -68,7 +69,7 @@ const Feed: React.FC<{ canInteract: boolean }> = ({ canInteract }) => {
     post.locked ? (
       <LockedCard key={post.id} post={post} />
     ) : (
-      <PostCard key={post.id} post={post} canInteract={canInteract}
+      <PostCard key={post.id} post={post} canInteract={canInteract} isAdmin={isAdmin}
         onChange={p => patch(post.id, p)} onError={setError} />
     );
 
@@ -81,7 +82,8 @@ const Feed: React.FC<{ canInteract: boolean }> = ({ canInteract }) => {
             <button key={id} role="tab" aria-selected={filter === id}
               className={`${styles.chipBtn} ${filter === id ? styles.chipBtnActive : ''}`}
               onClick={() => setFilter(id)}>
-              {label}
+              {filter === id && <ActivePill id="feed-filter-pill" className={styles.chipPill} />}
+              <span className={styles.chipLabel}>{label}</span>
             </button>
           ))}
         </div>

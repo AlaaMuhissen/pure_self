@@ -26,7 +26,7 @@ export const ContinueWatching: React.FC = () => {
     <section className={styles.continue} aria-label="تابعي المشاهدة">
       <h2 className={styles.continueTitle}>تابعي المشاهدة</h2>
       <div className={styles.row}>
-        {items.map(v => <VideoCard key={v.id} video={v} />)}
+        {items.map(v => <VideoCard key={v.id} video={v} live />)}
       </div>
     </section>
   );
@@ -105,7 +105,7 @@ const VideoLibrary: React.FC = () => {
       ) : (
         <>
           <div className={styles.grid}>
-            {items.map(v => <VideoCard key={v.id} video={v} />)}
+            {items.map(v => <VideoCard key={v.id} video={v} live />)}
           </div>
           {hasMore && (
             <div className={feed.moreWrap}>

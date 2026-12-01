@@ -5,6 +5,7 @@
  *
  *   useRipple   — a ripple from the exact point a button is pressed
  *   useIsPhone  — true below 820px (layouts that only animate on phones)
+ *   useDoubleTap — calls back on a double tap or double click
  */
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
@@ -58,4 +59,31 @@ export function useIsPhone(query = '(max-width: 819px)') {
     return () => m.removeEventListener('change', f);
   }, [query]);
   return on;
+}
+
+/* ── Double tap ─────────────────────────────────────────── */
+
+/**
+ * Spread the result on an element. Two taps within 300ms and 30px of each
+ * other call `onDouble`; works the same for touch and mouse (browsers do
+ * not reliably send dblclick for touch). Taps on links or buttons inside
+ * are ignored so they keep their own job.
+ */
+export function useDoubleTap(onDouble: () => void) {
+  const last = useRef<{ t: number; x: number; y: number } | null>(null);
+  const onPointerUp = useCallback(
+    (e: React.PointerEvent<HTMLElement>) => {
+      if ((e.target as HTMLElement).closest('a,button,input,textarea,select')) return;
+      const now = performance.now();
+      const prev = last.current;
+      if (prev && now - prev.t < 300 && Math.hypot(e.clientX - prev.x, e.clientY - prev.y) < 30) {
+        last.current = null;
+        onDouble();
+      } else {
+        last.current = { t: now, x: e.clientX, y: e.clientY };
+      }
+    },
+    [onDouble],
+  );
+  return { onPointerUp };
 }

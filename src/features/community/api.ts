@@ -342,6 +342,8 @@ export interface FeedPost {
   liked_by_me: boolean;
   media: PostMedia[];
   video: { id: string; duration_seconds: number | null; cover_url: string | null } | null;
+  /** Feed only: up to 3 comments shown under the post (pinned first, then oldest, with replies). */
+  preview_comments?: CommunityComment[];
   locked: false;
 }
 

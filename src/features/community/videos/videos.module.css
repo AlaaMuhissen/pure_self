@@ -255,6 +255,37 @@ a.card:focus-visible {
 
 .viewBtn:focus-visible { outline: 3px solid rgba(126, 86, 70, 0.4); }
 
+/* The selected view is a pill that slides between the two buttons */
+.viewBtn { position: relative; }
+.viewBtnOn { background: transparent; }
+
+.viewPill {
+  position: absolute;
+  inset: 0;
+  border-radius: 100px;
+  background: linear-gradient(135deg, #7e5646, #b89088);
+  z-index: 0;
+}
+
+.viewLabel {
+  position: relative;
+  z-index: 1;
+}
+
+/* Continue watching: the play mark breathes, the progress fills */
+.pulse {
+  animation: playPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes playPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5); }
+  50% { box-shadow: 0 0 0 12px rgba(255, 255, 255, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse { animation: none; }
+}
+
 /* ── Player ───────────────────────────── */
 
 .playerShell {

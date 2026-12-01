@@ -36,6 +36,44 @@
   white-space: nowrap;
 }
 
+/* Heart burst: centered over the positioned parent */
+.burstLayer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.burstLayer svg {
+  filter: drop-shadow(0 6px 18px rgba(126, 86, 70, 0.35));
+}
+
+.burstDot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.thump {
+  display: inline-block;
+  line-height: 1;
+}
+
+/* A number that rolls: one line tall, the old value slides out */
+.roll {
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.rollItem {
+  display: inline-block;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ripple { display: none; }
 }

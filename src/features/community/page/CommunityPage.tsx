@@ -22,6 +22,7 @@ import VideoLibrary, { ContinueWatching } from '../videos/VideoLibrary';
 import videoStyles from '../videos/videos.module.css';
 import { STATUS_META, formatDate, formatMoney } from '../format';
 import type { CommunityLanding, MyMembership } from '../api';
+import { ActivePill, CountUp, FillBar } from '../../../shared/motion/effects';
 
 import styles from './community.module.css';
 
@@ -211,7 +212,7 @@ const MemberHome: React.FC<{
             {me.status === 'active' && (
               <>
                 <div><dt>صالحة حتى</dt><dd>{formatDate(me.entitled_until)}</dd></div>
-                <div><dt>الأيام المتبقية</dt><dd>{me.days_left ?? '—'}</dd></div>
+                <div><dt>الأيام المتبقية</dt><dd>{me.days_left != null ? <CountUp value={me.days_left} /> : '—'}</dd></div>
               </>
             )}
             {me.status === 'expired' && (
@@ -240,9 +241,10 @@ const MemberHome: React.FC<{
                     aria-valuemax={me.progress.videos_available}
                     aria-valuenow={me.progress.videos_completed}
                   >
-                    <span
+                    <FillBar
                       className={styles.progressFill}
-                      style={{ width: `${Math.round((100 * me.progress.videos_completed) / me.progress.videos_available)}%` }}
+                      percent={Math.round((100 * me.progress.videos_completed) / me.progress.videos_available)}
+                      delay={0.4}
                     />
                   </span>
                 </dd>
@@ -279,13 +281,14 @@ const MemberHome: React.FC<{
           <button key={v} role="tab" aria-selected={view === v}
             className={`${videoStyles.viewBtn} ${view === v ? videoStyles.viewBtnOn : ''}`}
             onClick={() => setParams(v === 'posts' ? {} : { view: v }, { replace: true })}>
-            {label}
+            {view === v && <ActivePill id="community-view-pill" className={videoStyles.viewPill} />}
+            <span className={videoStyles.viewLabel}>{label}</span>
           </button>
         ))}
       </div>
 
       <motion.div key={view} {...fadeUp} transition={{ ...fadeUp.transition, delay: 0.1 }}>
-        {view === 'videos' ? <VideoLibrary /> : <Feed canInteract={me.can_interact} />}
+        {view === 'videos' ? <VideoLibrary /> : <Feed canInteract={me.can_interact} isAdmin={me.is_admin || me.is_specialist} />}
       </motion.div>
     </>
   );

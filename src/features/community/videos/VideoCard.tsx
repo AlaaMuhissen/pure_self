@@ -9,6 +9,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import type { LibraryItem } from '../api';
+import { FillBar } from '../../../shared/motion/effects';
 import { formatDate, formatDuration } from '../format';
 import styles from './videos.module.css';
 
@@ -19,25 +20,29 @@ export const Thumb: React.FC<{
   progress?: number;
   done?: boolean;
   locked?: boolean;
-}> = ({ title, cover, duration, progress, done, locked }) => (
+  /** Continue-watching row: the play mark breathes and progress fills in. */
+  live?: boolean;
+}> = ({ title, cover, duration, progress, done, locked, live }) => (
   <div className={`${styles.thumb} ${locked ? styles.lockedThumb : ''}`}>
     {cover ? <img src={cover} alt="" loading="lazy" /> : <span className={styles.thumbTitle}>{title}</span>}
     {locked ? (
       <span className={styles.lockOverlay} aria-hidden>🔒</span>
     ) : (
-      <span className={styles.playIcon} aria-hidden>▶</span>
+      <span className={`${styles.playIcon} ${live ? styles.pulse : ''}`} aria-hidden>▶</span>
     )}
     {duration ? <span className={styles.duration}>{formatDuration(duration)}</span> : null}
     {done && <span className={styles.doneBadge}>تمت المشاهدة</span>}
     {!done && progress !== undefined && progress > 0 && (
       <span className={styles.progress} aria-hidden>
-        <span style={{ width: `${Math.min(100, progress * 100)}%` }} />
+        {live
+          ? <FillBar percent={progress * 100} />
+          : <span style={{ width: `${Math.min(100, progress * 100)}%` }} />}
       </span>
     )}
   </div>
 );
 
-const VideoCard: React.FC<{ video: LibraryItem }> = ({ video }) => {
+const VideoCard: React.FC<{ video: LibraryItem; live?: boolean }> = ({ video, live }) => {
   if (video.locked) {
     return (
       <div className={styles.card} aria-label={`${video.title} (متاح عند تجديد الاشتراك)`}>
@@ -53,7 +58,7 @@ const VideoCard: React.FC<{ video: LibraryItem }> = ({ video }) => {
   return (
     <Link to={`/community/videos/${video.id}`} className={styles.card}>
       <Thumb title={video.title} cover={video.cover_url} duration={video.duration_seconds}
-        progress={progress} done={video.completed} />
+        progress={progress} done={video.completed} live={live} />
       <div className={styles.cardBody}>
         <div className={styles.cardTitle}>{video.title}</div>
         <div className={styles.cardMeta}>
