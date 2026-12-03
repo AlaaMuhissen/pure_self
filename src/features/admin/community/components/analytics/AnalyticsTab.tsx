@@ -254,7 +254,7 @@ const AnalyticsTab: React.FC = () => {
               <span><strong>{num(E!.completions)}</strong> فيديو مكتمل</span>
               <span><strong>{num(E!.minutes_watched)}</strong> دقيقة مشاهدة</span>
             </div>
-            <div className={shared.hint}>تُحسب العضوات فقط، دون الإدارة والمختصات. التعليقات المخفية لا تُحسب.</div>
+            <div className={shared.hint}>تُحسب العضوات فقط، دون الإدارة والمختصة. التعليقات المخفية لا تُحسب.</div>
           </section>
 
           <section className={shared.sectionCard}>
