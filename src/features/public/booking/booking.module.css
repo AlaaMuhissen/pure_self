@@ -23,9 +23,9 @@
 
 .card {
   background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(132, 48, 56, 0.1);
+  border: 1px solid rgba(146, 16, 38, 0.1);
   border-radius: 28px;
-  box-shadow: 0 4px 32px rgba(132, 48, 56, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 4px 32px rgba(146, 16, 38, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04);
   backdrop-filter: blur(16px);
   overflow: hidden;
 }
@@ -39,21 +39,21 @@
   align-items: center;
   gap: 16px;
   padding: 24px 24px 20px;
-  border-bottom: 1px solid rgba(132, 48, 56, 0.07);
+  border-bottom: 1px solid rgba(146, 16, 38, 0.07);
   background: linear-gradient(135deg, rgba(255, 241, 236, 0.8) 0%, rgba(255, 255, 255, 0.5) 100%);
 }
 
 .therapistAvatar {
   width: 64px; height: 64px; border-radius: 18px;
   object-fit: cover; flex-shrink: 0;
-  border: 2px solid rgba(132, 48, 56, 0.15);
-  box-shadow: 0 4px 16px rgba(132, 48, 56, 0.15);
+  border: 2px solid rgba(146, 16, 38, 0.15);
+  box-shadow: 0 4px 16px rgba(146, 16, 38, 0.15);
 }
 
-.therapistName      { font-family: 'Amiri', serif; font-size: 1.2rem; font-weight: 700; color: #431217; line-height: 1.2; }
-.therapistSpecialty { font-size: 0.8rem; font-weight: 600; color: #782e36; margin-top: 4px; display: flex; align-items: center; gap: 5px; }
+.therapistName      { font-family: 'Amiri', serif; font-size: 1.2rem; font-weight: 700; color: #470a14; line-height: 1.2; }
+.therapistSpecialty { font-size: 0.8rem; font-weight: 600; color: #860f23; margin-top: 4px; display: flex; align-items: center; gap: 5px; }
 .sessionMeta        { margin-right: auto; text-align: left; flex-shrink: 0; }
-.sessionDuration    { font-size: 0.72rem; font-weight: 700; padding: 5px 12px; border-radius: 100px; background: rgba(132, 48, 56, 0.08); color: #782e36; border: 1px solid rgba(132, 48, 56, 0.15); white-space: nowrap; }
+.sessionDuration    { font-size: 0.72rem; font-weight: 700; padding: 5px 12px; border-radius: 100px; background: rgba(146, 16, 38, 0.08); color: #860f23; border: 1px solid rgba(146, 16, 38, 0.15); white-space: nowrap; }
 
 /* ─────────────────────────────────────────
    Sections
@@ -62,10 +62,10 @@
 .section           { padding: 24px 24px 0; }
 .section:last-of-type { padding-bottom: 24px; }
 .sectionHeader     { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
-.stepPill          { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, #782e36 0%, #662d33 100%); color: white; font-size: 0.72rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 8px rgba(132, 48, 56, 0.3); }
-.sectionTitle      { font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #431217; }
-.sectionSub        { font-size: 0.72rem; color: #b17577; margin-right: auto; }
-.divider           { height: 1px; background: rgba(132, 48, 56, 0.07); }
+.stepPill          { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, #860f23 0%, #7a1123 100%); color: white; font-size: 0.72rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-shadow: 0 2px 8px rgba(146, 16, 38, 0.3); }
+.sectionTitle      { font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #470a14; }
+.sectionSub        { font-size: 0.72rem; color: #b63b4f; margin-right: auto; }
+.divider           { height: 1px; background: rgba(146, 16, 38, 0.07); }
 
 /* ─────────────────────────────────────────
    Date buttons
@@ -82,9 +82,9 @@
   font-family: 'Noto Naskh Arabic', serif;
 }
 
-.dateBtnAvailable   { background: rgba(255, 241, 236, 0.7); border-color: rgba(132, 48, 56, 0.12); color: #431217; }
-.dateBtnAvailable:hover { border-color: rgba(132, 48, 56, 0.35); background: rgba(132, 48, 56, 0.05); }
-.dateBtnSelected    { background: linear-gradient(135deg, #782e36 0%, #662d33 100%); border-color: transparent; color: white; box-shadow: 0 4px 16px rgba(132, 48, 56, 0.35); }
+.dateBtnAvailable   { background: rgba(255, 241, 236, 0.7); border-color: rgba(146, 16, 38, 0.12); color: #470a14; }
+.dateBtnAvailable:hover { border-color: rgba(146, 16, 38, 0.35); background: rgba(146, 16, 38, 0.05); }
+.dateBtnSelected    { background: linear-gradient(135deg, #860f23 0%, #7a1123 100%); border-color: transparent; color: white; box-shadow: 0 4px 16px rgba(146, 16, 38, 0.35); }
 .dateBtnUnavailable { background: rgba(0, 0, 0, 0.03); border-color: transparent; color: #e7d1cb; cursor: not-allowed; opacity: 0.55; text-decoration: line-through; }
 
 .dateBtnDay   { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
@@ -106,9 +106,9 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.slotAvailable   { background: rgba(255, 241, 236, 0.7); border-color: rgba(132, 48, 56, 0.12); color: #431217; }
-.slotAvailable:hover { border-color: rgba(132, 48, 56, 0.35); background: rgba(132, 48, 56, 0.05); }
-.slotSelected    { background: #431217; border-color: #431217; color: white; box-shadow: 0 4px 16px rgba(67, 18, 23, 0.25); }
+.slotAvailable   { background: rgba(255, 241, 236, 0.7); border-color: rgba(146, 16, 38, 0.12); color: #470a14; }
+.slotAvailable:hover { border-color: rgba(146, 16, 38, 0.35); background: rgba(146, 16, 38, 0.05); }
+.slotSelected    { background: #470a14; border-color: #470a14; color: white; box-shadow: 0 4px 16px rgba(71, 10, 20, 0.25); }
 .slotUnavailable { background: rgba(0, 0, 0, 0.03); border-color: transparent; color: #e7d1cb; cursor: not-allowed; opacity: 0.45; text-decoration: line-through; }
 .slotCheck       { width: 18px; height: 18px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); display: flex; align-items: center; justify-content: center; font-size: 10px; }
 
@@ -120,11 +120,11 @@
    Booking summary bar
 ───────────────────────────────────────── */
 
-.summary { margin: 0 24px 16px; padding: 14px 18px; border-radius: 16px; background: rgba(132, 48, 56, 0.06); border: 1px solid rgba(132, 48, 56, 0.12); display: flex; align-items: center; gap: 12px; }
+.summary { margin: 0 24px 16px; padding: 14px 18px; border-radius: 16px; background: rgba(146, 16, 38, 0.06); border: 1px solid rgba(146, 16, 38, 0.12); display: flex; align-items: center; gap: 12px; }
 .summaryIcon { font-size: 1.4rem; flex-shrink: 0; }
 .summaryText {}
-.summaryDate { font-size: 0.8rem; font-weight: 700; color: #431217; }
-.summaryTime { font-size: 0.72rem; color: #782e36; font-weight: 600; margin-top: 2px; }
+.summaryDate { font-size: 0.8rem; font-weight: 700; color: #470a14; }
+.summaryTime { font-size: 0.72rem; color: #860f23; font-weight: 600; margin-top: 2px; }
 
 /* ─────────────────────────────────────────
    Confirm button
@@ -134,21 +134,21 @@
 
 .confirmBtn {
   width: 100%; padding: 17px;
-  background: linear-gradient(135deg, #782e36 0%, #662d33 100%);
+  background: linear-gradient(135deg, #860f23 0%, #7a1123 100%);
   color: white; border: none; border-radius: 18px;
   font-family: 'Noto Naskh Arabic', serif; font-size: 1rem; font-weight: 700; cursor: pointer;
-  box-shadow: 0 6px 24px rgba(132, 48, 56, 0.32);
+  box-shadow: 0 6px 24px rgba(146, 16, 38, 0.32);
   transition: all 0.22s ease;
   display: flex; align-items: center; justify-content: center; gap: 8px;
   position: relative; overflow: hidden;
 }
 
 .confirmBtn::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 60%); pointer-events: none; }
-.confirmBtn:hover:not(:disabled) { box-shadow: 0 8px 32px rgba(131, 83, 85, 0.42); transform: translateY(-1px); }
+.confirmBtn:hover:not(:disabled) { box-shadow: 0 8px 32px rgba(158, 35, 55, 0.42); transform: translateY(-1px); }
 .confirmBtn:active:not(:disabled) { transform: scale(0.98); }
-.confirmBtn:disabled { background: linear-gradient(135deg, #b17577 0%, #c7a89f 100%); box-shadow: none; cursor: not-allowed; transform: none; }
+.confirmBtn:disabled { background: linear-gradient(135deg, #b63b4f 0%, #c7a89f 100%); box-shadow: none; cursor: not-allowed; transform: none; }
 
-.confirmHint { text-align: center; font-size: 9px; letter-spacing: 0.1em; color: #b17577; margin-top: 10px; text-transform: uppercase; font-weight: 700; }
+.confirmHint { text-align: center; font-size: 9px; letter-spacing: 0.1em; color: #b63b4f; margin-top: 10px; text-transform: uppercase; font-weight: 700; }
 
 /* ─────────────────────────────────────────
    Success card
@@ -158,7 +158,7 @@
 .successIconWrap { position: relative; width: 88px; height: 88px; }
 .successRing     { position: absolute; inset: 0; border-radius: 50%; background: rgba(16,185,129,0.1); }
 .successEmoji    { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 2.8rem; line-height: 1; }
-.successTitle    { font-family: 'Amiri', serif; font-size: 1.6rem; font-weight: 700; color: #431217; }
-.successSub      { font-size: 0.875rem; color: #b17577; line-height: 1.65; max-width: 30ch; }
+.successTitle    { font-family: 'Amiri', serif; font-size: 1.6rem; font-weight: 700; color: #470a14; }
+.successSub      { font-size: 0.875rem; color: #b63b4f; line-height: 1.65; max-width: 30ch; }
 .dotRow          { display: flex; gap: 6px; justify-content: center; }
-.dot             { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, #782e36, #662d33); }
+.dot             { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, #860f23, #7a1123); }

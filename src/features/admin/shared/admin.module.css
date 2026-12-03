@@ -54,16 +54,16 @@
 
 .headerCard {
   background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(132, 48, 56, 0.11);
+  border: 1px solid rgba(146, 16, 38, 0.11);
   border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 2px 16px rgba(132, 48, 56, 0.07);
+  box-shadow: 0 2px 16px rgba(146, 16, 38, 0.07);
   margin-bottom: 22px;
 }
 
 .headerCover {
   height: 54px;
-  background: linear-gradient(135deg, #782e36 0%, #b17577 55%, #fff1ec 100%);
+  background: linear-gradient(135deg, #860f23 0%, #b63b4f 55%, #fff1ec 100%);
   position: relative;
 }
 
@@ -94,20 +94,20 @@
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #7f333a;
+  color: #901025;
 }
 
 .pageTitle {
   font-family: 'Amiri', serif;
   font-size: clamp(1.4rem, 5vw, 2rem);
   font-weight: 700;
-  color: #612c31;
+  color: #751122;
   line-height: 1.1;
 }
 
 .pageSubtitle {
   font-size: 0.82rem;
-  color: #782e36;
+  color: #860f23;
   margin-top: 2px;
 }
 
@@ -123,21 +123,21 @@
   gap: 8px;
   padding: 11px 20px;
   border-radius: 13px;
-  background: linear-gradient(135deg, #782e36, #b17577);
+  background: linear-gradient(135deg, #860f23, #b63b4f);
   color: white;
   border: none;
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.85rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 3px 12px rgba(132, 48, 56, 0.22);
+  box-shadow: 0 3px 12px rgba(146, 16, 38, 0.22);
   transition: all 0.2s ease;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
 .btnPrimary:hover:not(:disabled) {
-  box-shadow: 0 5px 18px rgba(132, 48, 56, 0.32);
+  box-shadow: 0 5px 18px rgba(146, 16, 38, 0.32);
   transform: translateY(-1px);
 }
 
@@ -156,8 +156,8 @@
   padding: 11px 20px;
   border-radius: 13px;
   background: rgba(255, 241, 236, 0.8);
-  color: #782e36;
-  border: 1.5px solid rgba(132, 48, 56, 0.15);
+  color: #860f23;
+  border: 1.5px solid rgba(146, 16, 38, 0.15);
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.85rem;
   font-weight: 700;
@@ -167,8 +167,8 @@
 }
 
 .btnOutline:hover {
-  background: rgba(132, 48, 56, 0.07);
-  border-color: rgba(132, 48, 56, 0.28);
+  background: rgba(146, 16, 38, 0.07);
+  border-color: rgba(146, 16, 38, 0.28);
 }
 
 /* Destructive button — delete confirm */
@@ -218,9 +218,9 @@
   gap: 5px;
   padding: 7px 14px;
   border-radius: 10px;
-  background: rgba(132, 48, 56, 0.07);
-  color: #782e36;
-  border: 1px solid rgba(132, 48, 56, 0.15);
+  background: rgba(146, 16, 38, 0.07);
+  color: #860f23;
+  border: 1px solid rgba(146, 16, 38, 0.15);
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.75rem;
   font-weight: 700;
@@ -228,7 +228,7 @@
   transition: all 0.18s ease;
 }
 
-.btnEdit:hover { background: rgba(132, 48, 56, 0.14); }
+.btnEdit:hover { background: rgba(146, 16, 38, 0.14); }
 .btnEdit:disabled { opacity: 0.5; cursor: not-allowed; }
 
 /* ─────────────────────────────────────────
@@ -250,8 +250,8 @@
 .spinnerDark {
   width: 15px;
   height: 15px;
-  border: 2px solid rgba(132, 48, 56, 0.15);
-  border-top-color: #782e36;
+  border: 2px solid rgba(146, 16, 38, 0.15);
+  border-top-color: #860f23;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
   flex-shrink: 0;
@@ -287,9 +287,9 @@
   border-radius: 10px;
   background: linear-gradient(
     90deg,
-    rgba(132, 48, 56, 0.05) 25%,
-    rgba(132, 48, 56, 0.10) 50%,
-    rgba(132, 48, 56, 0.05) 75%
+    rgba(146, 16, 38, 0.05) 25%,
+    rgba(146, 16, 38, 0.10) 50%,
+    rgba(146, 16, 38, 0.05) 75%
   );
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite;
@@ -319,7 +319,7 @@
   direction: rtl;
 }
 
-.toastOk    { background: #431217; color: white; }
+.toastOk    { background: #470a14; color: white; }
 .toastError { background: #dc2626; color: white; }
 
 /* ─────────────────────────────────────────
@@ -330,11 +330,11 @@
 
 .sectionCard {
   background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(132, 48, 56, 0.08);
+  border: 1px solid rgba(146, 16, 38, 0.08);
   border-radius: 20px;
   padding: 22px 24px;
   margin-bottom: 18px;
-  box-shadow: 0 2px 12px rgba(132, 48, 56, 0.05);
+  box-shadow: 0 2px 12px rgba(146, 16, 38, 0.05);
 }
 
 @media (max-width: 600px) {
@@ -345,7 +345,7 @@
   font-family: 'Amiri', serif;
   font-size: 1.05rem;
   font-weight: 700;
-  color: #612c31;
+  color: #751122;
   margin-bottom: 6px;
   display: flex;
   align-items: center;
@@ -354,7 +354,7 @@
 
 .sectionSubtitle {
   font-size: 0.78rem;
-  color: #7f333a;
+  color: #901025;
   margin-bottom: 18px;
 }
 
@@ -367,7 +367,7 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #7f333a;
+  color: #901025;
   margin-bottom: 8px;
   display: block;
 }
@@ -378,11 +378,11 @@
   width: 100%;
   padding: 12px 16px;
   border-radius: 13px;
-  border: 1.5px solid rgba(132, 48, 56, 0.12);
+  border: 1.5px solid rgba(146, 16, 38, 0.12);
   background: rgba(255, 241, 236, 0.5);
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.88rem;
-  color: #431217;
+  color: #470a14;
   direction: rtl;
   outline: none;
   transition: all 0.2s ease;
@@ -393,9 +393,9 @@
 .input:focus,
 .select:focus,
 .textarea:focus {
-  border-color: rgba(131, 83, 85, 0.45);
+  border-color: rgba(158, 35, 55, 0.45);
   background: white;
-  box-shadow: 0 0 0 3px rgba(132, 48, 56, 0.07);
+  box-shadow: 0 0 0 3px rgba(146, 16, 38, 0.07);
 }
 
 .input::placeholder,
@@ -410,7 +410,7 @@
 /* Character counter below a textarea */
 .charCount {
   font-size: 0.68rem;
-  color: #7f333a;
+  color: #901025;
   text-align: left;
   margin-top: 5px;
 }
@@ -420,7 +420,7 @@
 /* Hint text below a field */
 .hint {
   font-size: 0.7rem;
-  color: #7f333a;
+  color: #901025;
   margin-top: 3px;
   padding-right: 4px;
 }
@@ -455,10 +455,10 @@
   overflow-x: hidden;
   box-sizing: border-box;
   background: rgba(255, 255, 255, 0.98);
-  border: 1px solid rgba(132, 48, 56, 0.12);
+  border: 1px solid rgba(146, 16, 38, 0.12);
   border-radius: 22px;
   padding: 24px;
-  box-shadow: 0 20px 60px rgba(132, 48, 56, 0.18);
+  box-shadow: 0 20px 60px rgba(146, 16, 38, 0.18);
   direction: rtl;
 }
 
@@ -481,7 +481,7 @@
   font-family: 'Amiri', serif;
   font-size: 1.1rem;
   font-weight: 700;
-  color: #612c31;
+  color: #751122;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -491,9 +491,9 @@
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  border: 1px solid rgba(132, 48, 56, 0.14);
+  border: 1px solid rgba(146, 16, 38, 0.14);
   background: rgba(255, 241, 236, 0.9);
-  color: #782e36;
+  color: #860f23;
   cursor: pointer;
   font-size: 1.1rem;
   display: flex;
@@ -502,7 +502,7 @@
   transition: all 0.18s ease;
 }
 
-.modalClose:hover { background: rgba(132, 48, 56, 0.08); }
+.modalClose:hover { background: rgba(146, 16, 38, 0.08); }
 
 /* ─────────────────────────────────────────
    11. Unsaved changes warning bar

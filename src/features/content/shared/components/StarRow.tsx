@@ -40,7 +40,7 @@ const StarRow: React.FC<Props> = ({ value, onChange, readonly = false, size = '1
           style={{
             fontSize: size,
             // Filled if <= hovered (preview) or <= value (committed)
-            color: n <= (hovered || value) ? '#F59E0B' : 'rgba(131, 83, 85,0.18)',
+            color: n <= (hovered || value) ? '#F59E0B' : 'rgba(158, 35, 55,0.18)',
             cursor: readonly ? 'default' : 'pointer',
           }}
         >

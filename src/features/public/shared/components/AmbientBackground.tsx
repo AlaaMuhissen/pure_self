@@ -34,7 +34,7 @@ const LANDING_ORBS: OrbDef[] = [
 ];
 
 const AUTH_ORBS: OrbDef[] = [
-  { top: '8%',  left: '60%',  w: '55vw', h: '55vw', color: 'rgba(132, 48, 56,0.22)',  dur: 22, delay: 0 },
+  { top: '8%',  left: '60%',  w: '55vw', h: '55vw', color: 'rgba(146, 16, 38,0.22)',  dur: 22, delay: 0 },
   { top: '55%', left: '-10%', w: '60vw', h: '60vw', color: 'rgba(216, 185, 175,0.18)', dur: 28, delay: 4 },
   { top: '70%', left: '55%',  w: '40vw', h: '40vw', color: 'rgba(216, 185, 175,0.15)', dur: 18, delay: 8 },
 ];
@@ -94,9 +94,9 @@ const AmbientBackground: React.FC<Props> = ({ variant = 'landing' }) => {
             top: p.top, left: p.left,
             width: p.size, height: p.size,
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(131, 83, 85,0.6) 0%, rgba(216, 185, 175,0.2) 100%)',
+            background: 'radial-gradient(circle, rgba(158, 35, 55,0.6) 0%, rgba(216, 185, 175,0.2) 100%)',
             filter: 'blur(1px)',
-            boxShadow: '0 0 12px rgba(132, 48, 56,0.4)',
+            boxShadow: '0 0 12px rgba(146, 16, 38,0.4)',
           }}
         />
       ))}

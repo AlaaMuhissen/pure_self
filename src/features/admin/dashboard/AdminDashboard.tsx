@@ -38,10 +38,10 @@ const AdminDashboard: React.FC = () => {
   const draftCount     = library.filter(x => !x.is_published).length;
 
   const stats = useMemo(() => [
-    { label: 'المشتركات',      value: String(subscribers),    icon: '👥', bg: 'rgba(255,255,255,0.92)', color: '#4f151b' },
-    { label: 'المحتوى النشط',  value: String(publishedCount), icon: '📚', bg: 'rgba(255,255,255,0.92)', color: '#711e26' },
-    { label: 'المسودات',       value: String(draftCount),     icon: '📝', bg: 'rgba(255,255,255,0.92)', color: '#945558' },
-    { label: 'جلسات اليوم',    value: String(todaySessions),  icon: '🗓', bg: 'rgba(255,255,255,0.92)', color: '#945558' },
+    { label: 'المشتركات',      value: String(subscribers),    icon: '👥', bg: 'rgba(255,255,255,0.92)', color: '#530c18' },
+    { label: 'المحتوى النشط',  value: String(publishedCount), icon: '📚', bg: 'rgba(255,255,255,0.92)', color: '#771122' },
+    { label: 'المسودات',       value: String(draftCount),     icon: '📝', bg: 'rgba(255,255,255,0.92)', color: '#8f3040' },
+    { label: 'جلسات اليوم',    value: String(todaySessions),  icon: '🗓', bg: 'rgba(255,255,255,0.92)', color: '#8f3040' },
   ], [subscribers, publishedCount, draftCount, todaySessions]);
 
   return (

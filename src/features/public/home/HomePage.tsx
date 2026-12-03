@@ -163,7 +163,7 @@ const HomePage: React.FC = () => {
                   <div className={shared.skeleton} style={{ width: '90%', height: 14 }} />
                   <div className={shared.skeleton} style={{ width: '55%', height: 14 }} />
                 </div>
-                <div style={{ padding: '12px 18px 16px', borderTop: '1px solid rgba(132, 48, 56,0.07)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div style={{ padding: '12px 18px 16px', borderTop: '1px solid rgba(146, 16, 38,0.07)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
                     <div className={shared.skeleton} style={{ width: 40, height: 9 }} />
                     <div className={shared.skeleton} style={{ width: 70, height: 16 }} />

@@ -68,12 +68,12 @@ const ReviewsSection: React.FC<Props> = ({
             {/* Average rating summary */}
             {stats.review_count > 0 && (
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span style={{ fontFamily: "'Amiri', serif", fontSize: '2rem', fontWeight: 700, color: '#431217', lineHeight: 1 }}>
+                <span style={{ fontFamily: "'Amiri', serif", fontSize: '2rem', fontWeight: 700, color: '#470a14', lineHeight: 1 }}>
                   {stats.avg_rating}
                 </span>
                 <div>
                   <StarRow value={Math.round(stats.avg_rating ?? 0)} readonly />
-                  <div style={{ fontSize: '0.78rem', color: '#b17577', marginTop: 2 }}>
+                  <div style={{ fontSize: '0.78rem', color: '#b63b4f', marginTop: 2 }}>
                     {stats.review_count} تقييم
                   </div>
                 </div>

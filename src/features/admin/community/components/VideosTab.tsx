@@ -195,7 +195,7 @@ const VideosTab: React.FC<{ onOpenMember: (id: string) => void; isAdmin: boolean
                   <tr key={s.user_id}>
                     <td>{s.name ?? s.email}</td><td>{s.ips}</td><td>{s.devices}</td><td>{s.replaced}</td>
                     <td>{formatDate(s.last_play)}</td>
-                    <td>{s.member_id && <button className={styles.linkBtn} style={{ color: '#782e36' }} onClick={() => onOpenMember(s.member_id!)}>الملف</button>}</td>
+                    <td>{s.member_id && <button className={styles.linkBtn} style={{ color: '#860f23' }} onClick={() => onOpenMember(s.member_id!)}>الملف</button>}</td>
                   </tr>
                 ))}
               </tbody>

@@ -25,7 +25,7 @@ interface Props {
 
 const RatingBar: React.FC<Props> = ({ star, count, total }) => (
   <div className={styles.ratingBar}>
-    <span style={{ fontSize: '0.78rem', color: '#835355', width: 14, textAlign: 'center', fontWeight: 700 }}>
+    <span style={{ fontSize: '0.78rem', color: '#9e2337', width: 14, textAlign: 'center', fontWeight: 700 }}>
       {star}
     </span>
     <span style={{ fontSize: '0.78rem', color: '#F59E0B' }}>★</span>
@@ -35,7 +35,7 @@ const RatingBar: React.FC<Props> = ({ star, count, total }) => (
         style={{ width: total > 0 ? `${(count / total) * 100}%` : '0%' }}
       />
     </div>
-    <span style={{ fontSize: '0.75rem', color: '#b17577', width: 20, textAlign: 'left' }}>
+    <span style={{ fontSize: '0.75rem', color: '#b63b4f', width: 20, textAlign: 'left' }}>
       {count}
     </span>
   </div>

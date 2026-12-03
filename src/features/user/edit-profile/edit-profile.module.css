@@ -16,7 +16,7 @@
   font-family: 'Noto Naskh Arabic', serif;
   min-height: 100dvh;
   background:
-    radial-gradient(circle at 85% 10%, rgba(132, 48, 56, 0.22), transparent 32%),
+    radial-gradient(circle at 85% 10%, rgba(146, 16, 38, 0.22), transparent 32%),
     radial-gradient(circle at 10% 35%, rgba(216, 185, 175, 0.24), transparent 34%),
     #fff1ec;
   padding: clamp(18px, 8vw, 100px) clamp(14px, 4vw, 24px);
@@ -51,8 +51,8 @@
 
 .sideCard {
   background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(132, 48, 56, 0.09);
-  box-shadow: 0 6px 32px rgba(132, 48, 56, 0.08), 0 1px 4px rgba(0, 0, 0, 0.035);
+  border: 1px solid rgba(146, 16, 38, 0.09);
+  box-shadow: 0 6px 32px rgba(146, 16, 38, 0.08), 0 1px 4px rgba(0, 0, 0, 0.035);
   backdrop-filter: blur(18px);
   border-radius: 30px;
   overflow: hidden;
@@ -76,17 +76,17 @@
   font-family: 'Amiri', serif;
   font-size: 1.45rem;
   font-weight: 700;
-  color: #612c31;
+  color: #751122;
   line-height: 1.15;
 }
 
-.sideUsername { font-size: 0.82rem; color: #b17577; font-weight: 700; }
+.sideUsername { font-size: 0.82rem; color: #b63b4f; font-weight: 700; }
 
 /* "رفع صورة جديدة" button in side card */
 .uploadBtn {
-  border: 1.5px solid rgba(131, 83, 85, 0.16);
+  border: 1.5px solid rgba(158, 35, 55, 0.16);
   background: rgba(255, 241, 236, 0.8);
-  color: #782e36;
+  color: #860f23;
   border-radius: 14px;
   padding: 11px 14px;
   font-family: 'Noto Naskh Arabic', serif;
@@ -96,8 +96,8 @@
 }
 
 .uploadBtn:hover {
-  background: rgba(132, 48, 56, 0.07);
-  border-color: rgba(132, 48, 56, 0.3);
+  background: rgba(146, 16, 38, 0.07);
+  border-color: rgba(146, 16, 38, 0.3);
 }
 
 /* ─────────────────────────────────────────
@@ -106,8 +106,8 @@
 
 .mainCard {
   background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(132, 48, 56, 0.09);
-  box-shadow: 0 6px 32px rgba(132, 48, 56, 0.08), 0 1px 4px rgba(0, 0, 0, 0.035);
+  border: 1px solid rgba(146, 16, 38, 0.09);
+  box-shadow: 0 6px 32px rgba(146, 16, 38, 0.08), 0 1px 4px rgba(0, 0, 0, 0.035);
   backdrop-filter: blur(18px);
   border-radius: 30px;
   padding: clamp(18px, 4vw, 28px);
@@ -131,22 +131,22 @@
 .pageTitle {
   font-family: 'Amiri', serif;
   font-size: clamp(1.6rem, 5vw, 2.35rem);
-  color: #612c31;
+  color: #751122;
   line-height: 1.1;
   margin: 0;
 }
 
 .pageSubtitle {
   margin: 6px 0 0;
-  color: #b17577;
+  color: #b63b4f;
   font-size: 0.88rem;
   line-height: 1.6;
 }
 
 .backBtn {
   border: none;
-  background: rgba(132, 48, 56, 0.08);
-  color: #782e36;
+  background: rgba(146, 16, 38, 0.08);
+  color: #860f23;
   width: 42px;
   height: 42px;
   border-radius: 16px;
@@ -156,7 +156,7 @@
   transition: background 0.18s ease;
 }
 
-.backBtn:hover { background: rgba(132, 48, 56, 0.14); }
+.backBtn:hover { background: rgba(146, 16, 38, 0.14); }
 
 /* ─────────────────────────────────────────
    Responsive sticky actions (mobile)
@@ -339,7 +339,7 @@
 /* Section card wrapper */
 .sectionCard {
   background: rgba(255, 241, 236, 0.7);
-  border: 1px solid rgba(132, 48, 56, 0.12);
+  border: 1px solid rgba(146, 16, 38, 0.12);
   border-radius: 20px;
   padding: clamp(16px, 3vw, 24px);
   display: flex;
@@ -365,13 +365,13 @@
   font-family: 'Amiri', serif;
   font-size: 1.15rem;
   font-weight: 700;
-  color: #612c31;
+  color: #751122;
   margin: 0 0 4px;
 }
 
 .sectionDesc {
   font-size: 0.84rem;
-  color: #b17577;
+  color: #b63b4f;
   margin: 0;
   line-height: 1.6;
 }
@@ -386,16 +386,16 @@
 .label {
   font-size: 0.85rem;
   font-weight: 700;
-  color: #782e36;
+  color: #860f23;
 }
 
 .input {
   width: 100%;
   padding: 0.6rem 0.9rem;
-  border: 1.5px solid rgba(132, 48, 56, 0.2);
+  border: 1.5px solid rgba(146, 16, 38, 0.2);
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.85);
-  color: #421b1f;
+  color: #4d0b16;
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.95rem;
   outline: none;
@@ -404,8 +404,8 @@
 }
 
 .input:focus {
-  border-color: rgba(132, 48, 56, 0.55);
-  box-shadow: 0 0 0 3px rgba(132, 48, 56, 0.1);
+  border-color: rgba(146, 16, 38, 0.55);
+  box-shadow: 0 0 0 3px rgba(146, 16, 38, 0.1);
 }
 
 .input:disabled {
@@ -424,7 +424,7 @@
 /* Primary button */
 .primaryBtn {
   padding: 0.55rem 1.4rem;
-  background: #843038;
+  background: #921026;
   color: #fff;
   border: none;
   border-radius: 12px;
@@ -435,7 +435,7 @@
   transition: background 0.18s, transform 0.12s;
 }
 
-.primaryBtn:hover:not(:disabled) { background: #752a31; }
+.primaryBtn:hover:not(:disabled) { background: #810e21; }
 .primaryBtn:active:not(:disabled) { transform: scale(0.97); }
 .primaryBtn:disabled { opacity: 0.55; cursor: not-allowed; }
 
@@ -443,8 +443,8 @@
 .ghostBtn {
   padding: 0.55rem 1.1rem;
   background: transparent;
-  color: #843038;
-  border: 1.5px solid rgba(132, 48, 56, 0.25);
+  color: #921026;
+  border: 1.5px solid rgba(146, 16, 38, 0.25);
   border-radius: 12px;
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.9rem;
@@ -454,8 +454,8 @@
 }
 
 .ghostBtn:hover:not(:disabled) {
-  background: rgba(132, 48, 56, 0.07);
-  border-color: rgba(132, 48, 56, 0.4);
+  background: rgba(146, 16, 38, 0.07);
+  border-color: rgba(146, 16, 38, 0.4);
 }
 
 .ghostBtn:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -467,7 +467,7 @@
   gap: 10px;
   padding: 1.25rem;
   background: rgba(254, 235, 230, 0.85);
-  border: 1.5px solid rgba(132, 48, 56, 0.2);
+  border: 1.5px solid rgba(146, 16, 38, 0.2);
   border-radius: 16px;
 }
 
@@ -477,13 +477,13 @@
   font-family: 'Amiri', serif;
   font-size: 1.05rem;
   font-weight: 700;
-  color: #612c31;
+  color: #751122;
   margin: 0;
 }
 
 .reverifyDesc {
   font-size: 0.85rem;
-  color: #b17577;
+  color: #b63b4f;
   line-height: 1.6;
   margin: 0;
 }
@@ -508,8 +508,8 @@
   font-size: 1rem;
   line-height: 1;
   padding: 0.2rem;
-  color: #b17577;
+  color: #b63b4f;
   transition: color 0.15s;
 }
 
-.pwdToggle:hover { color: #612c31; }
+.pwdToggle:hover { color: #751122; }
