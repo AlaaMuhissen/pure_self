@@ -117,7 +117,7 @@ const PathsSection: React.FC<Props> = ({ latest, specialists, community }) => (
             ) : specialists === undefined ? (
               <div className={styles.latestSkeleton} style={{ width: '60%' }} />
             ) : null}
-            <span className={styles.pathLink}>تعرّفي على المختصات</span>
+            <span className={styles.pathLink}>تعرّفي على المختصة</span>
           </Link>
         </motion.div>
       </motion.div>
