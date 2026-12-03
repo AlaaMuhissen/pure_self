@@ -68,7 +68,7 @@ export const InkWords: React.FC<{
   className?: string;
   color?: string;
   faded?: string;
-}> = ({ text, as = 'p', className, color = '#4a2c1a', faded = '#e2d0c5' }) => {
+}> = ({ text, as = 'p', className, color = '#4f151b', faded = '#e1ccc6' }) => {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.9', 'end 0.55'] });
@@ -136,7 +136,7 @@ export const FillBar: React.FC<{ percent: number; className?: string; delay?: nu
 
 /* ── HeartBurst ─────────────────────────────────────────── */
 
-const DOT_COLORS = ['#7e5646', '#b89088', '#e2b4a6', '#8f6352'];
+const DOT_COLORS = ['#782e36', '#b17577', '#e0b5a7', '#88373f'];
 
 /**
  * Centered over its positioned parent. Mount it (with a new key) each time
@@ -152,7 +152,7 @@ export const HeartBurst: React.FC<{ onDone?: () => void }> = ({ onDone }) => {
   return (
     <span className={styles.burstLayer} aria-hidden="true">
       <motion.svg
-        width="84" height="84" viewBox="0 0 24 24" fill="#7e5646"
+        width="84" height="84" viewBox="0 0 24 24" fill="#782e36"
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: [0, 1.3, 1, 1.5], opacity: [0, 1, 1, 0], y: [0, 0, 0, -20] }}
         transition={{ duration: 0.9, times: [0, 0.2, 0.55, 1], ease: 'easeOut' }}

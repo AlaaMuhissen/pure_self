@@ -27,7 +27,7 @@
   direction: rtl;
   font-family: 'Noto Naskh Arabic', serif;
   min-height: 100dvh;
-  background: #fff7f2;
+  background: #fff1ec;
   padding: clamp(18px, 8vw, 100px) clamp(14px, 3vw, 24px);
   padding-bottom: max(env(safe-area-inset-bottom, 0px), 100px);
   margin: 0 auto;
@@ -45,17 +45,17 @@
 
 .headerCard {
   background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(138, 96, 73, 0.11);
+  border: 1px solid rgba(132, 48, 56, 0.11);
   border-radius: 24px;
   overflow: hidden;
-  box-shadow: 0 4px 24px rgba(138, 96, 73, 0.07);
+  box-shadow: 0 4px 24px rgba(132, 48, 56, 0.07);
   margin-bottom: 24px;
 }
 
 /* Gradient cover with decorative leaf pattern */
 .headerCover {
   height: 56px;
-  background: linear-gradient(135deg, #7e5646 0%, #b89088 55%, #fff7f2 100%);
+  background: linear-gradient(135deg, #782e36 0%, #b17577 55%, #fff1ec 100%);
   position: relative;
 }
 
@@ -82,18 +82,18 @@
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #b89088;
+  color: #b17577;
 }
 
 .headerTitle {
   font-family: 'Amiri', serif;
   font-size: clamp(1.4rem, 5vw, 2rem);
   font-weight: 700;
-  color: #664f40;
+  color: #612c31;
   line-height: 1.1;
 }
 
-.headerSub { font-size: 0.82rem; color: #7e5646; margin-top: 2px; }
+.headerSub { font-size: 0.82rem; color: #782e36; margin-top: 2px; }
 
 /* ─────────────────────────────────────────
    3. Buttons
@@ -104,14 +104,14 @@
   width: 100%;
   padding: 13px;
   border-radius: 13px;
-  background: linear-gradient(135deg, #7e5646 0%, #b89088 100%);
+  background: linear-gradient(135deg, #782e36 0%, #b17577 100%);
   color: white;
   border: none;
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.9rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(138, 96, 73, 0.2);
+  box-shadow: 0 4px 14px rgba(132, 48, 56, 0.2);
   transition: all 0.22s ease;
   display: flex;
   align-items: center;
@@ -130,7 +130,7 @@
 }
 
 .btnSave:hover:not(:disabled) {
-  box-shadow: 0 6px 20px rgba(138, 96, 73, 0.3);
+  box-shadow: 0 6px 20px rgba(132, 48, 56, 0.3);
   transform: translateY(-1px);
 }
 
@@ -140,9 +140,9 @@
 .btnEdit {
   padding: 8px 16px;
   border-radius: 11px;
-  background: rgba(138, 96, 73, 0.07);
-  border: 1px solid rgba(138, 96, 73, 0.14);
-  color: #7e5646;
+  background: rgba(132, 48, 56, 0.07);
+  border: 1px solid rgba(132, 48, 56, 0.14);
+  color: #782e36;
   font-size: 0.78rem;
   font-weight: 700;
   font-family: 'Noto Naskh Arabic', serif;
@@ -150,7 +150,7 @@
   transition: all 0.18s ease;
 }
 
-.btnEdit:hover { background: rgba(138, 96, 73, 0.12); }
+.btnEdit:hover { background: rgba(132, 48, 56, 0.12); }
 
 /* Danger delete button */
 .btnDelete {
@@ -179,9 +179,9 @@
   gap: 5px;
   padding: 7px 12px;
   border-radius: 10px;
-  background: rgba(140, 106, 93, 0.08);
-  color: #8c6a5d;
-  border: 1px solid rgba(140, 106, 93, 0.15);
+  background: rgba(131, 83, 85, 0.08);
+  color: #835355;
+  border: 1px solid rgba(131, 83, 85, 0.15);
   font-size: 0.75rem;
   font-weight: 700;
   font-family: 'Noto Naskh Arabic', serif;
@@ -236,16 +236,16 @@
   padding: 7px 14px;
   border-radius: 100px;
   background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(138, 96, 73, 0.11);
+  border: 1px solid rgba(132, 48, 56, 0.11);
   font-size: 0.75rem;
   font-weight: 700;
-  color: #7e5646;
+  color: #782e36;
   display: flex;
   align-items: center;
   gap: 5px;
 }
 
-.statPill strong { font-family: 'Amiri', serif; font-size: 1rem; color: #664f40; }
+.statPill strong { font-family: 'Amiri', serif; font-size: 1rem; color: #612c31; }
 
 /* Alert variant — pending count badge */
 .statPillAlert { border-color: rgba(245, 158, 11, 0.25); color: #92400e; }
@@ -259,9 +259,9 @@
   border-radius: 10px;
   background: linear-gradient(
     90deg,
-    rgba(138, 96, 73, 0.05) 25%,
-    rgba(138, 96, 73, 0.09) 50%,
-    rgba(138, 96, 73, 0.05) 75%
+    rgba(132, 48, 56, 0.05) 25%,
+    rgba(132, 48, 56, 0.09) 50%,
+    rgba(132, 48, 56, 0.05) 75%
   );
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite;
@@ -288,8 +288,8 @@
 .spinnerDark {
   width: 16px;
   height: 16px;
-  border: 2px solid rgba(74, 44, 26, 0.2);
-  border-top-color: #7b4a2d;
+  border: 2px solid rgba(79, 21, 27, 0.2);
+  border-top-color: #711e26;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
   flex-shrink: 0;
@@ -319,7 +319,7 @@
 .backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(20, 8, 4, 0.5);
+  background: rgba(19, 5, 6, 0.5);
   z-index: 50;
   backdrop-filter: blur(4px);
 }
@@ -330,12 +330,12 @@
   left: 0;
   bottom: 0;
   width: min(520px, 100vw);
-  background: #fff7f2;
+  background: #fff1ec;
   z-index: 51;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  box-shadow: 4px 0 32px rgba(138, 96, 73, 0.12);
+  box-shadow: 4px 0 32px rgba(132, 48, 56, 0.12);
   direction: rtl;
 }
 
@@ -356,7 +356,7 @@
   width: 40px;
   height: 4px;
   border-radius: 100px;
-  background: rgba(138, 96, 73, 0.18);
+  background: rgba(132, 48, 56, 0.18);
   margin: 10px auto 0;
   display: none;
 }
@@ -368,9 +368,9 @@
   padding: 18px 22px 14px;
   position: sticky;
   top: 0;
-  background: #fff7f2;
+  background: #fff1ec;
   z-index: 1;
-  border-bottom: 1px solid rgba(138, 96, 73, 0.08);
+  border-bottom: 1px solid rgba(132, 48, 56, 0.08);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -381,19 +381,19 @@
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: rgba(138, 96, 73, 0.07);
-  border: 1px solid rgba(138, 96, 73, 0.12);
+  background: rgba(132, 48, 56, 0.07);
+  border: 1px solid rgba(132, 48, 56, 0.12);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 0.85rem;
-  color: #7e5646;
+  color: #782e36;
   cursor: pointer;
   transition: all 0.18s ease;
   flex-shrink: 0;
 }
 
-.drawerClose:hover { background: rgba(138, 96, 73, 0.12); }
+.drawerClose:hover { background: rgba(132, 48, 56, 0.12); }
 
 .drawerBody { padding: 18px 22px; display: flex; flex-direction: column; gap: 16px; }
 
@@ -406,7 +406,7 @@
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #b89088;
+  color: #b17577;
   margin-bottom: 2px;
 }
 
@@ -414,11 +414,11 @@
   width: 100%;
   padding: 12px 14px;
   border-radius: 13px;
-  border: 1.5px solid rgba(138, 96, 73, 0.12);
-  background: rgba(255, 247, 242, 0.6);
+  border: 1.5px solid rgba(132, 48, 56, 0.12);
+  background: rgba(255, 241, 236, 0.6);
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.88rem;
-  color: #664f40;
+  color: #612c31;
   resize: vertical;
   outline: none;
   direction: rtl;
@@ -429,22 +429,22 @@
 }
 
 .textarea:focus {
-  border-color: #7e5646;
+  border-color: #782e36;
   background: white;
-  box-shadow: 0 0 0 3px rgba(138, 96, 73, 0.07);
+  box-shadow: 0 0 0 3px rgba(132, 48, 56, 0.07);
 }
 
-.textarea::placeholder { color: #b89088; }
+.textarea::placeholder { color: #b17577; }
 
 .input {
   width: 100%;
   padding: 12px 14px;
   border-radius: 13px;
-  border: 1.5px solid rgba(138, 96, 73, 0.12);
-  background: rgba(255, 247, 242, 0.5);
+  border: 1.5px solid rgba(132, 48, 56, 0.12);
+  background: rgba(255, 241, 236, 0.5);
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.88rem;
-  color: #664f40;
+  color: #612c31;
   outline: none;
   direction: rtl;
   -webkit-appearance: none;
@@ -453,12 +453,12 @@
 }
 
 .input:focus {
-  border-color: #7e5646;
+  border-color: #782e36;
   background: white;
-  box-shadow: 0 0 0 3px rgba(138, 96, 73, 0.07);
+  box-shadow: 0 0 0 3px rgba(132, 48, 56, 0.07);
 }
 
-.input::placeholder { color: #b89088; }
+.input::placeholder { color: #b17577; }
 
 /* datetime-local inputs need light color-scheme */
 .input[type="datetime-local"],
@@ -480,8 +480,8 @@
 }
 
 .emptyIcon  { font-size: 2.8rem; opacity: 0.22; }
-.emptyTitle { font-family: 'Amiri', serif; font-size: 1.05rem; font-weight: 700; color: #664f40; opacity: 0.38; }
-.emptySub   { font-size: 0.8rem; color: #b89088; opacity: 0.6; max-width: 28ch; line-height: 1.6; }
+.emptyTitle { font-family: 'Amiri', serif; font-size: 1.05rem; font-weight: 700; color: #612c31; opacity: 0.38; }
+.emptySub   { font-size: 0.8rem; color: #b17577; opacity: 0.6; max-width: 28ch; line-height: 1.6; }
 
 /* ─────────────────────────────────────────
    11. Section count badge (used in panel headers)
@@ -492,9 +492,9 @@
   font-weight: 700;
   padding: 3px 10px;
   border-radius: 100px;
-  background: rgba(138, 96, 73, 0.07);
-  color: #7e5646;
-  border: 1px solid rgba(138, 96, 73, 0.12);
+  background: rgba(132, 48, 56, 0.07);
+  color: #782e36;
+  border: 1px solid rgba(132, 48, 56, 0.12);
 }
 
 /* ─────────────────────────────────────────
@@ -516,5 +516,5 @@
   white-space: nowrap;
 }
 
-.toastOk  { background: #3d2218; color: white; }
+.toastOk  { background: #431217; color: white; }
 .toastErr { background: #dc2626; color: white; }

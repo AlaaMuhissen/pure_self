@@ -48,7 +48,7 @@
 }
 
 .burstLayer svg {
-  filter: drop-shadow(0 6px 18px rgba(126, 86, 70, 0.35));
+  filter: drop-shadow(0 6px 18px rgba(120, 46, 54, 0.35));
 }
 
 .burstDot {

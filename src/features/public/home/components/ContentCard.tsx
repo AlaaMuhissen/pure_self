@@ -41,7 +41,7 @@ const TypeEffect: React.FC<{ type: string }> = ({ type }) => {
   if (type !== 'video') return null;
   return (
     <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', pointerEvents: 'none' }}>
-      <div style={{ width: 52, height: 52, background: 'rgba(40, 24, 16, 0.38)', backdropFilter: 'blur(4px)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid rgba(255,255,255,0.35)' }}>
+      <div style={{ width: 52, height: 52, background: 'rgba(44, 12, 15, 0.38)', backdropFilter: 'blur(4px)', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid rgba(255,255,255,0.35)' }}>
         <div style={{ width: 0, height: 0, borderTop: '8px solid transparent', borderBottom: '8px solid transparent', borderLeft: '14px solid white', marginLeft: 4 }} />
       </div>
     </div>
@@ -68,7 +68,7 @@ const RatingBadge: React.FC<{ rating: RatingSummary }> = ({ rating }) => {
           return <span key={n} style={{ fontSize: '0.72rem', color, lineHeight: 1 }}>★</span>;
         })}
       </div>
-      <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#8A6049', fontFamily: "'Amiri', serif", lineHeight: 1 }}>
+      <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#843038', fontFamily: "'Amiri', serif", lineHeight: 1 }}>
         {avg.toFixed(1)}
       </span>
       <span style={{ fontSize: '0.7rem', color: '#f59e0b', lineHeight: 1 }}>

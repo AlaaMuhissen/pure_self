@@ -87,7 +87,7 @@ const AccountStatusCard: React.FC<Props> = ({
             exit={{ opacity: 0 }}
             style={{
               position: 'fixed', inset: 0, zIndex: 999,
-              background: 'rgba(45,31,26,0.18)',
+              background: 'rgba(50, 21, 24,0.18)',
               backdropFilter: 'blur(8px)',
               display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20,
             }}
@@ -103,8 +103,8 @@ const AccountStatusCard: React.FC<Props> = ({
                 width: 'min(92vw, 360px)',
                 background: 'rgba(255,255,255,0.96)',
                 borderRadius: 28, padding: 24,
-                boxShadow: '0 20px 50px rgba(123,74,45,0.18)',
-                border: '1px solid rgba(201,107,82,0.12)',
+                boxShadow: '0 20px 50px rgba(113, 30, 38,0.18)',
+                border: '1px solid rgba(175, 85, 88,0.12)',
                 direction: 'rtl', position: 'relative',
                 fontFamily: "'Noto Naskh Arabic', serif",
               }}
@@ -115,19 +115,19 @@ const AccountStatusCard: React.FC<Props> = ({
                 style={{
                   position: 'absolute', top: 14, left: 14,
                   width: 38, height: 38, borderRadius: 999,
-                  border: '1px solid rgba(201,107,82,0.14)',
-                  background: 'rgba(253,248,245,0.9)',
-                  cursor: 'pointer', fontSize: '1rem', color: '#8a6055',
+                  border: '1px solid rgba(175, 85, 88,0.14)',
+                  background: 'rgba(252, 243, 240,0.9)',
+                  cursor: 'pointer', fontSize: '1rem', color: '#833a42',
                 }}
               >✕</button>
 
               <div style={{ fontSize: '2.4rem', marginBottom: 14, textAlign: 'center' }}>💬</div>
 
-              <h3 style={{ margin: 0, textAlign: 'center', color: '#664f40', fontSize: '1.2rem', fontWeight: 700, marginBottom: 10 }}>
+              <h3 style={{ margin: 0, textAlign: 'center', color: '#612c31', fontSize: '1.2rem', fontWeight: 700, marginBottom: 10 }}>
                 تم إرسال طلب الإلغاء
               </h3>
 
-              <p style={{ margin: 0, textAlign: 'center', color: '#9E7660', fontSize: '0.92rem', lineHeight: 1.7 }}>
+              <p style={{ margin: 0, textAlign: 'center', color: '#945558', fontSize: '0.92rem', lineHeight: 1.7 }}>
                 سيتواصل معكِ فريق أنا عبر واتساب لإتمام الإلغاء. يبقى اشتراككِ فعالاً حتى ذلك الحين 🌷
               </p>
 
@@ -135,10 +135,10 @@ const AccountStatusCard: React.FC<Props> = ({
                 onClick={onCloseCancelPopup}
                 style={{
                   marginTop: 22, width: '100%', border: 'none', borderRadius: 16, padding: 14,
-                  background: 'linear-gradient(135deg,#c96b52,#b85940)',
+                  background: 'linear-gradient(135deg,#af5558,#9b494c)',
                   color: 'white', fontWeight: 700, cursor: 'pointer',
                   fontFamily: "'Noto Naskh Arabic', serif",
-                  boxShadow: '0 8px 24px rgba(201,107,82,0.25)',
+                  boxShadow: '0 8px 24px rgba(175, 85, 88,0.25)',
                 }}
               >حسناً</button>
             </motion.div>

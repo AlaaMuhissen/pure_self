@@ -14,7 +14,7 @@
 .backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(31, 18, 11, 0.45);
+  background: rgba(33, 9, 11, 0.45);
 }
 
 .panel {
@@ -27,7 +27,7 @@
   flex-direction: column;
   background: #fff;
   border-radius: 28px 28px 0 0;
-  box-shadow: 0 -12px 40px rgba(74, 44, 26, 0.18);
+  box-shadow: 0 -12px 40px rgba(79, 21, 27, 0.18);
   outline: none;
   font-family: 'Noto Naskh Arabic', serif;
 }
@@ -57,7 +57,7 @@
   height: 5px;
   margin: 0 auto;
   border-radius: 3px;
-  background: #e3d3c8;
+  background: #e2cfc9;
 }
 
 .close {
@@ -69,12 +69,12 @@
   border: none;
   border-radius: 50%;
   background: transparent;
-  color: #85604c;
+  color: #7f333a;
   font-size: 1rem;
   cursor: pointer;
 }
 
-.close:focus-visible { outline: 3px solid rgba(126, 86, 70, 0.35); }
+.close:focus-visible { outline: 3px solid rgba(120, 46, 54, 0.35); }
 
 .body {
   flex: 1;

@@ -36,10 +36,10 @@
   width: 95%;
   max-width: 440px;
   background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(123, 74, 45, 0.1);
+  border: 1px solid rgba(113, 30, 38, 0.1);
   border-radius: 28px;
   padding: clamp(20px, 5vw, 44px) clamp(18px, 5vw, 40px);
-  box-shadow: 0 8px 30px rgba(138, 96, 73, 0.35), 0 2px 8px rgba(138, 96, 73, 0.2);
+  box-shadow: 0 8px 30px rgba(132, 48, 56, 0.35), 0 2px 8px rgba(132, 48, 56, 0.2);
   backdrop-filter: blur(20px);
   display: flex;
   flex-direction: column;
@@ -58,7 +58,7 @@
   font-family: 'Amiri', serif;
   font-size: clamp(2.2rem, 9vw, 3.2rem);
   font-weight: 700;
-  color: #4a2c1a;
+  color: #4f151b;
   line-height: 1;
   text-align: center;
   letter-spacing: 0.02em;
@@ -78,7 +78,7 @@
 
 .tabs {
   display: flex;
-  background: rgba(74, 44, 26, 0.07);
+  background: rgba(79, 21, 27, 0.07);
   border-radius: 16px;
   padding: 4px;
   gap: 4px;
@@ -100,8 +100,8 @@
 
 .tabActive {
   background: white;
-  color: #4a2c1a;
-  box-shadow: 0 2px 12px rgba(74, 44, 26, 0.1);
+  color: #4f151b;
+  box-shadow: 0 2px 12px rgba(79, 21, 27, 0.1);
 }
 
 /* ─────────────────────────────────────────
@@ -142,11 +142,11 @@
   padding: 13px 16px;
   box-sizing: border-box;
   border-radius: 14px;
-  border: 1.5px solid rgba(74, 44, 26, 0.12);
-  background: rgba(253, 249, 244, 0.7);
+  border: 1.5px solid rgba(79, 21, 27, 0.12);
+  background: rgba(252, 242, 239, 0.7);
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.92rem;
-  color: #664f40;
+  color: #612c31;
   outline: none;
   transition: all 0.22s ease;
   direction: rtl;
@@ -154,9 +154,9 @@
 }
 
 .input:focus {
-  border-color: rgba(123, 74, 45, 0.45);
+  border-color: rgba(113, 30, 38, 0.45);
   background: white;
-  box-shadow: 0 0 0 4px rgba(74, 44, 26, 0.07);
+  box-shadow: 0 0 0 4px rgba(79, 21, 27, 0.07);
 }
 
 .input::placeholder { color: var(--text-soft); }
@@ -187,20 +187,20 @@
   line-height: 1;
 }
 
-.pwToggle:hover { color: #7b4a2d; }
+.pwToggle:hover { color: #711e26; }
 
 /* ─────────────────────────────────────────
    Divider ("أو سجّلي بـ")
 ───────────────────────────────────────── */
 
 .divider { display: flex; align-items: center; gap: 12px;  margin-top: 12px;}
-.dividerLine { flex: 1; height: 1px; background: rgba(74, 44, 26, 0.1); }
+.dividerLine { flex: 1; height: 1px; background: rgba(79, 21, 27, 0.1); }
 .dividerText {
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #b09080;
+  color: #a96e70;
 }
 
 /* ─────────────────────────────────────────
@@ -212,12 +212,12 @@
 .socialBtn {
   padding: 12px 8px;
   background: white;
-  border: 1.5px solid rgba(74, 44, 26, 0.12);
+  border: 1.5px solid rgba(79, 21, 27, 0.12);
   border-radius: 13px;
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.8rem;
   font-weight: 700;
-  color: #4a2c1a;
+  color: #4f151b;
   cursor: pointer;
   transition: all 0.2s ease;
   display: flex;
@@ -228,9 +228,9 @@
 }
 
 .socialBtn:hover {
-  border-color: rgba(74, 44, 26, 0.28);
-  background: rgba(253, 249, 244, 0.9);
-  box-shadow: 0 4px 12px rgba(74, 44, 26, 0.1);
+  border-color: rgba(79, 21, 27, 0.28);
+  background: rgba(252, 242, 239, 0.9);
+  box-shadow: 0 4px 12px rgba(79, 21, 27, 0.1);
 }
 
 /* ─────────────────────────────────────────
@@ -248,7 +248,7 @@
   font-family: 'Amiri', 'Noto Naskh Arabic', serif;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 8px 30px rgba(138, 96, 73, 0.35), 0 2px 8px rgba(138, 96, 73, 0.2);
+  box-shadow: 0 8px 30px rgba(132, 48, 56, 0.35), 0 2px 8px rgba(132, 48, 56, 0.2);
   transition: box-shadow 0.3s ease, transform 0.2s ease;
   position: relative;
   overflow: hidden;
@@ -269,7 +269,7 @@
 }
 
 .submitBtn:hover:not(:disabled) {
-  box-shadow: 0 12px 40px rgba(140, 106, 93, 0.45), 0 4px 12px rgba(138, 96, 73, 0.25);
+  box-shadow: 0 12px 40px rgba(131, 83, 85, 0.45), 0 4px 12px rgba(132, 48, 56, 0.25);
 }
 
 .submitBtn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
@@ -308,18 +308,18 @@
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.72rem;
   font-weight: 700;
-  color: #8a6049;
+  color: #843038;
   text-decoration: underline;
   text-underline-offset: 3px;
   transition: color 0.15s;
 }
 
-.forgotLink:hover { color: #664f40; }
+.forgotLink:hover { color: #612c31; }
 
 /* Hint text above OTP input */
 .forgotHint {
   font-size: 0.85rem;
-  color: #b89088;
+  color: #b17577;
   line-height: 1.6;
   margin: 0 0 8px;
 }
@@ -348,7 +348,7 @@
 .forgotDoneText {
   font-size: 0.95rem;
   font-weight: 700;
-  color: #664f40;
+  color: #612c31;
   margin: 0;
 }
 
@@ -367,13 +367,13 @@
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.88rem;
   font-weight: 700;
-  color: #b89088;
+  color: #b17577;
   text-align: center;
   padding: 4px 0;
   transition: color 0.15s;
 }
 
-.backToLoginBtn:hover { color: #664f40; }
+.backToLoginBtn:hover { color: #612c31; }
 
 /* ─────────────────────────────────────────
    Responsive

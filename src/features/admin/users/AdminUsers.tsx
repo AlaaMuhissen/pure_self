@@ -104,7 +104,7 @@ const AdminUsersPage: React.FC = () => {
         {searching && users.length === 0 && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} style={{ background: 'rgba(255,255,255,0.9)', borderRadius: 18, border: '1px solid rgba(74,44,26,0.08)', padding: '14px 16px', display: 'flex', gap: 12, alignItems: 'center' }}>
+              <div key={i} style={{ background: 'rgba(255,255,255,0.9)', borderRadius: 18, border: '1px solid rgba(79, 21, 27,0.08)', padding: '14px 16px', display: 'flex', gap: 12, alignItems: 'center' }}>
                 <div className={shared.skeleton} style={{ width: 50, height: 50, borderRadius: 14, flexShrink: 0, animationDelay: `${i * 0.08}s` }} />
                 <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 7 }}>
                   <div className={shared.skeleton} style={{ width: '42%', height: 16 }} />

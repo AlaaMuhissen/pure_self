@@ -67,7 +67,7 @@ const SpecialistReportsTabPage: React.FC = () => {
           <div className={styles.patientsList}>
             {r.patientsLoading ? (
               Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 14px', background: 'rgba(255,255,255,0.88)', borderRadius: 16, border: '1.5px solid rgba(138,96,73,0.08)', minWidth: 200 }}>
+                <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '10px 14px', background: 'rgba(255,255,255,0.88)', borderRadius: 16, border: '1.5px solid rgba(132, 48, 56,0.08)', minWidth: 200 }}>
                   <div className={shared.skeleton} style={{ width: 44, height: 44, borderRadius: 13, flexShrink: 0, animationDelay: `${i * 0.08}s` }} />
                   <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 7 }}>
                     <div className={shared.skeleton} style={{ width: '60%', height: 14 }} />
@@ -200,7 +200,7 @@ const SpecialistReportsTabPage: React.FC = () => {
                     <div className={styles.reportSummaryPreview}>{rep.summary}</div>
                     {rep.recommendations && (
                       <div className={styles.reportRecPreview}>
-                        <strong style={{ fontWeight: 700, color: '#7e5646' }}>توصيات: </strong>
+                        <strong style={{ fontWeight: 700, color: '#782e36' }}>توصيات: </strong>
                         {rep.recommendations}
                       </div>
                     )}

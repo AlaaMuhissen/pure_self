@@ -28,9 +28,9 @@ interface Props {
   height?: number;
 }
 
-export const SERIES_COLOR = '#a0522d';
-const GRID = 'rgba(138, 96, 73, 0.12)';
-const AXIS_TEXT = '#85604c';
+export const SERIES_COLOR = '#8a252f';
+const GRID = 'rgba(132, 48, 56, 0.12)';
+const AXIS_TEXT = '#7f333a';
 const SURFACE = '#ffffff';
 
 const M = { top: 14, right: 44, bottom: 26, left: 44 };
@@ -153,7 +153,7 @@ const TimeChart: React.FC<Props> = ({ kind, points, format, ariaLabel, height = 
             <path d={areaPath} fill={SERIES_COLOR} opacity={0.1} />
             <path d={linePath} fill="none" stroke={SERIES_COLOR} strokeWidth={2} strokeLinejoin="round" strokeLinecap="round" />
             <circle cx={cx(lastIdx)} cy={y(points[lastIdx].value ?? 0)} r={4} fill={SERIES_COLOR} stroke={SURFACE} strokeWidth={2} />
-            <text x={cx(lastIdx) + 8} y={y(points[lastIdx].value ?? 0)} dy="0.32em" fill="#4a2c1a" fontSize={12} fontWeight={700}>
+            <text x={cx(lastIdx) + 8} y={y(points[lastIdx].value ?? 0)} dy="0.32em" fill="#4f151b" fontSize={12} fontWeight={700}>
               {compact(points[lastIdx].value ?? 0)}
             </text>
           </>
@@ -163,7 +163,7 @@ const TimeChart: React.FC<Props> = ({ kind, points, format, ariaLabel, height = 
         {active !== null && (
           <>
             {kind === 'line' && (
-              <line x1={cx(active)} x2={cx(active)} y1={M.top} y2={y(0)} stroke="rgba(74, 44, 26, 0.35)" strokeWidth={1} />
+              <line x1={cx(active)} x2={cx(active)} y1={M.top} y2={y(0)} stroke="rgba(79, 21, 27, 0.35)" strokeWidth={1} />
             )}
             {kind === 'line' && points[active].value !== null && (
               <circle cx={cx(active)} cy={y(points[active].value ?? 0)} r={4} fill={SERIES_COLOR} stroke={SURFACE} strokeWidth={2} />
@@ -172,7 +172,7 @@ const TimeChart: React.FC<Props> = ({ kind, points, format, ariaLabel, height = 
         )}
 
         {/* Baseline */}
-        <line x1={M.left} x2={width - M.right} y1={y(0)} y2={y(0)} stroke="rgba(138, 96, 73, 0.3)" strokeWidth={1} />
+        <line x1={M.left} x2={width - M.right} y1={y(0)} y2={y(0)} stroke="rgba(132, 48, 56, 0.3)" strokeWidth={1} />
       </svg>
 
       {tip && (
