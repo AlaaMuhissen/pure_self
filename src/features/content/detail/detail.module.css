@@ -337,7 +337,7 @@
 
 .viewAllBtn {
   background: none;
-  border: 1.5px solid rgba(158, 35, 55, 0.2);
+  border: 1.5px solid #860f23;
   border-radius: 100px;
   padding: 6px 16px;
   cursor: pointer;

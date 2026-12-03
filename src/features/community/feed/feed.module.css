@@ -35,7 +35,7 @@
 .chipBtn {
   padding: 6px 14px;
   border-radius: 100px;
-  border: 1px solid rgba(146, 16, 38, 0.16);
+  border: 1px solid #860f23;
   background: white;
   color: #860f23;
   font-family: 'Noto Naskh Arabic', serif;
@@ -385,7 +385,7 @@
   gap: 8px;
   padding: 10px 22px;
   border-radius: 100px;
-  border: 1.5px solid rgba(146, 16, 38, 0.18);
+  border: 1.5px solid #860f23;
   background: white;
   color: #860f23;
   font-family: 'Noto Naskh Arabic', serif;
@@ -404,7 +404,7 @@
   padding: 9px 20px;
   border-radius: 100px;
   border: none;
-  background: linear-gradient(135deg, #860f23, #b63b4f);
+  background: linear-gradient(135deg, #6e0c1c, #9b1128);
   color: white;
   font-family: 'Noto Naskh Arabic', serif;
   font-weight: 700;
@@ -542,7 +542,7 @@
   height: 34px;
   border-radius: 50%;
   flex-shrink: 0;
-  background: linear-gradient(135deg, #b63b4f, #d6c4b5);
+  background: linear-gradient(135deg, #6e0c1c, #9b1128);
   color: white;
   display: flex;
   align-items: center;
@@ -673,7 +673,7 @@
   flex: none;
   border-radius: 50%;
   object-fit: cover;
-  background: linear-gradient(135deg, #b63b4f, #d6c4b5);
+  background: linear-gradient(135deg, #6e0c1c, #9b1128);
   color: white;
   display: flex;
   align-items: center;

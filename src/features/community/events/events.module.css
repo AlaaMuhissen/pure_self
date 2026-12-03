@@ -426,7 +426,7 @@
   min-height: 40px;
   padding: 8px 14px;
   border-radius: 100px;
-  border: 1px solid #e6d8cc;
+  border: 1px solid #860f23;
   background: #fdf7f2;
   color: #560c19;
   font: inherit;
@@ -457,7 +457,7 @@
   cursor: pointer;
 }
 
-.ghost { border: 1px solid #e6d8cc; background: #fff; color: #751122; }
+.ghost { border: 1px solid #860f23; background: #fff; color: #751122; }
 .danger { border: none; background: #991b1b; color: #fff; }
 .primary { border: none; background: linear-gradient(135deg, #560c19, #860f23); color: #fff; padding: 12px 22px; }
 .ghost:disabled,

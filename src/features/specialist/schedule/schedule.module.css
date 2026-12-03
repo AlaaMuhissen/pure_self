@@ -72,7 +72,7 @@
 }
 
 .modeBtnActive {
-  background: linear-gradient(135deg, #860f23, #b63b4f);
+  background: linear-gradient(135deg, #6e0c1c, #9b1128);
   color: white;
   box-shadow: 0 2px 8px rgba(146, 16, 38, 0.2);
 }

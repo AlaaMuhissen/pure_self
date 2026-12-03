@@ -44,7 +44,7 @@
 .btnNew {
   display: inline-flex; align-items: center; gap: 7px;
   padding: 11px 20px; border-radius: 14px;
-  background: linear-gradient(135deg, #ac293f 0%, #b91530 100%);
+  background: linear-gradient(135deg, #8e1025 0%, #b0142e 100%);
   color: white; border: none;
   font-size: 0.82rem; font-weight: 700;
   font-family: 'Noto Naskh Arabic', serif; cursor: pointer;
@@ -105,7 +105,7 @@
 .chipInactive:hover { background: rgba(190, 160, 136, 0.14); border-color: rgba(172, 41, 63,0.25); color: #ac293f; }
 
 .chipActive {
-  background: linear-gradient(135deg, #ac293f 0%, #b91530 100%);
+  background: linear-gradient(135deg, #8e1025 0%, #b0142e 100%);
   color: white;
   box-shadow: 0 3px 12px rgba(172, 41, 63, 0.3);
 }
@@ -187,7 +187,7 @@
 
 .actionDetails {
   padding: 9px 16px; border-radius: 12px;
-  border: 1.5px solid rgba(172, 41, 63, 0.12);
+  border: 1.5px solid #860f23;
   background: rgba(251, 245, 241, 0.5);
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.78rem; font-weight: 700; color: #912f40;

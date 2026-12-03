@@ -73,7 +73,7 @@ a.card:focus-visible {
 .thumb {
   position: relative;
   aspect-ratio: 16 / 9;
-  background: linear-gradient(135deg, #b63b4f, #860f23);
+  background: linear-gradient(135deg, #9b1128, #6e0c1c);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -249,7 +249,7 @@ a.card:focus-visible {
 }
 
 .viewBtnOn {
-  background: linear-gradient(135deg, #860f23, #b63b4f);
+  background: linear-gradient(135deg, #6e0c1c, #9b1128);
   color: white;
 }
 
@@ -263,7 +263,7 @@ a.card:focus-visible {
   position: absolute;
   inset: 0;
   border-radius: 100px;
-  background: linear-gradient(135deg, #860f23, #b63b4f);
+  background: linear-gradient(135deg, #6e0c1c, #9b1128);
   z-index: 0;
 }
 
@@ -442,7 +442,7 @@ a.card:focus-visible {
 .fsBtn {
   padding: 6px 14px;
   border-radius: 100px;
-  border: 1px solid rgba(146, 16, 38, 0.18);
+  border: 1px solid #860f23;
   background: white;
   color: #860f23;
   font-family: 'Noto Naskh Arabic', serif;

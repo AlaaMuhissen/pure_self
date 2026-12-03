@@ -261,7 +261,7 @@
 }
 
 .smallBtn {
-  border: 1.5px solid rgba(134, 15, 35, 0.35);
+  border: 1.5px solid #860f23;
   background: white;
   color: #860f23;
   font-family: inherit;
@@ -277,5 +277,5 @@
 .smallBtnPrimary {
   border-color: transparent;
   color: white;
-  background: linear-gradient(135deg, #860f23, #b63b4f);
+  background: linear-gradient(135deg, #6e0c1c, #9b1128);
 }

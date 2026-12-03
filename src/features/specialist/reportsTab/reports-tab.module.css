@@ -58,7 +58,7 @@
   gap: 12px;
   padding: 12px 14px;
   border-radius: 16px;
-  border: 1.5px solid rgba(146, 16, 38, 0.12);
+  border: 1.5px solid #860f23;
   background: rgba(255, 255, 255, 0.9);
   cursor: pointer;
   font-family: 'Noto Naskh Arabic', serif;
@@ -73,7 +73,7 @@
 .patientBtn:hover { border-color: #860f23; background: #f6ebe1; }
 
 .patientBtnActive {
-  background: linear-gradient(135deg, #860f23 0%, #b63b4f 100%);
+  background: linear-gradient(135deg, #6e0c1c 0%, #9b1128 100%);
   border-color: transparent;
   color: white;
   box-shadow: 0 4px 16px rgba(146, 16, 38, 0.28);

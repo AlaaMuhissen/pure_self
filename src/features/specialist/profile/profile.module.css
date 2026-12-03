@@ -70,7 +70,7 @@
   transition: background 0.25s ease;
 }
 
-.toggleOn  { background: linear-gradient(135deg, #860f23, #b63b4f); }
+.toggleOn  { background: linear-gradient(135deg, #6e0c1c, #9b1128); }
 .toggleOff { background: rgba(190, 160, 136, 0.36); }
 
 .toggleThumb {
@@ -138,7 +138,7 @@
   padding: 12px 18px;
   border-radius: 13px;
   background: rgba(190, 160, 136, 0.19);
-  border: 1.5px solid rgba(146, 16, 38, 0.15);
+  border: 1.5px solid #860f23;
   color: #860f23;
   font-weight: 700;
   font-family: 'Noto Naskh Arabic', serif;
@@ -149,7 +149,7 @@
   white-space: nowrap;
 }
 
-.tagAddBtn:hover { background: rgba(190, 160, 136, 0.34); border-color: rgba(146, 16, 38, 0.28); }
+.tagAddBtn:hover { background: rgba(190, 160, 136, 0.34); border-color: #860f23; }
 
 .tagsWrap { display: flex; flex-wrap: wrap; gap: 8px; min-height: 36px; }
 
@@ -291,7 +291,7 @@
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  border: 1px solid rgba(146, 16, 38, 0.14);
+  border: 1px solid #860f23;
   background: rgba(253, 245, 238, 0.9);
   color: #860f23;
   cursor: pointer;

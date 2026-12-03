@@ -240,7 +240,7 @@
 .submitBtn {
   width: 100%;
   padding: 18px 32px;
-  background: linear-gradient(135deg, var(--rose) 0%, var(--rose-light) 100%);
+  background: linear-gradient(135deg, #6e0c1c 0%, #9b1128 100%);
   color: var(--rose-pale);
   border: none;
   border-radius: 100px;

@@ -140,7 +140,7 @@
 .bookBtn {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 12px 24px; border-radius: 14px;
-  background: linear-gradient(135deg, #860f23 0%, #b63b4f 100%);
+  background: linear-gradient(135deg, #6e0c1c 0%, #9b1128 100%);
   color: white; border: none;
   font-family: 'Noto Naskh Arabic', serif; font-size: 0.88rem; font-weight: 700;
   cursor: pointer; box-shadow: 0 4px 16px rgba(146, 16, 38,0.28);

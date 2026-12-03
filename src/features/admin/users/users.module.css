@@ -149,7 +149,7 @@
   width: 50px;
   height: 50px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #860f23, #b63b4f);
+  background: linear-gradient(135deg, #6e0c1c, #9b1128);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -201,7 +201,7 @@
   white-space: nowrap;
 }
 
-.toggleOn  { background: linear-gradient(135deg, #860f23, #b63b4f); color: white; box-shadow: 0 3px 10px rgba(146, 16, 38, 0.2); }
+.toggleOn  { background: linear-gradient(135deg, #6e0c1c, #9b1128); color: white; box-shadow: 0 3px 10px rgba(146, 16, 38, 0.2); }
 .toggleOn:hover:not(:disabled)  { box-shadow: 0 5px 16px rgba(146, 16, 38, 0.3); transform: translateY(-1px); }
 .toggleOff { background: rgba(190, 160, 136, 0.14); color: #860f23; border-color: rgba(190, 160, 136, 0.36); }
 .toggleOff:hover:not(:disabled) { background: rgba(190, 160, 136, 0.26); }
@@ -211,7 +211,7 @@
 .accessBtn {
   padding: 9px 16px;
   border-radius: 11px;
-  border: 1.5px solid rgba(158, 35, 55, 0.16);
+  border: 1.5px solid #860f23;
   background: rgba(253, 245, 238, 0.75);
   color: #860f23;
   font-family: 'Noto Naskh Arabic', serif;
@@ -262,7 +262,7 @@
   border: none;
   border-radius: 999px;
   padding: 8px 13px;
-  background: linear-gradient(135deg, #860f23, #b63b4f);
+  background: linear-gradient(135deg, #6e0c1c, #9b1128);
   color: white;
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.72rem;

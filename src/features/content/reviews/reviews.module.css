@@ -24,7 +24,7 @@
   gap: 6px;
   padding: 9px 18px;
   border-radius: 100px;
-  border: 1.5px solid rgba(158, 35, 55, 0.22);
+  border: 1.5px solid #860f23;
   background: rgba(253, 245, 238, 0.9);
   color: #9e2337;
   font-size: 0.82rem;
@@ -227,7 +227,7 @@
   cursor: pointer;
   font-family: 'Noto Naskh Arabic', serif;
   transition: all 0.18s ease;
-  border: 1.5px solid rgba(158, 35, 55, 0.18);
+  border: 1.5px solid #860f23;
 }
 
 .sortBtnActive {

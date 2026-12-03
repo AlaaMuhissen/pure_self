@@ -121,7 +121,7 @@
   height: 38px;
   border-radius: 999px;
   border: 2px solid white;
-  background: linear-gradient(135deg, #860f23, #b63b4f);
+  background: linear-gradient(135deg, #6e0c1c, #9b1128);
   color: white;
   display: flex;
   align-items: center;
@@ -142,7 +142,7 @@
   gap: 7px;
   padding: 13px 20px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #860f23 0%, #b63b4f 100%);
+  background: linear-gradient(135deg, #6e0c1c 0%, #9b1128 100%);
   color: white;
   border: none;
   font-family: 'Noto Naskh Arabic', serif;
@@ -185,7 +185,7 @@
   border-radius: 14px;
   background: rgba(253, 245, 238, 0.8);
   color: #860f23;
-  border: 1.5px solid rgba(146, 16, 38, 0.2);
+  border: 1.5px solid #860f23;
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.85rem;
   font-weight: 700;
@@ -196,7 +196,7 @@
 
 .btnOutline:hover {
   background: rgba(190, 160, 136, 0.14);
-  border-color: rgba(146, 16, 38, 0.32);
+  border-color: #860f23;
 }
 
 /* Danger button — destructive actions */

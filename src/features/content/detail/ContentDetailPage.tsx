@@ -136,7 +136,7 @@ const ContentDetailPage: React.FC = () => {
                   style={{
                     display: 'inline-flex', alignItems: 'center', gap: 7,
                     padding: '11px 20px', borderRadius: 14,
-                    background: 'linear-gradient(135deg, #9e2337 0%, #d6c2b1 100%)',
+                    background: 'linear-gradient(135deg, #6e0c1c 0%, #9b1128 100%)',
                     color: 'white', fontWeight: 700, fontSize: '0.875rem',
                     fontFamily: "'Noto Naskh Arabic', serif",
                     textDecoration: 'none',
