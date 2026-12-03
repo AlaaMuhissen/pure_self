@@ -95,7 +95,7 @@ const LandingPage: React.FC = () => {
           </motion.h1>
 
           <motion.p variants={arrive} className={styles.heroLead}>
-            مقالات وكتب وجلسات مع مختصات، ومجتمع خاص بالمشتركات، لتقتربي من نفسكِ خطوة بخطوة.
+            مقالات وكتب وجلسات مع مختصة، ومجتمع خاص بالمشتركات، لتقتربي من نفسكِ خطوة بخطوة.
           </motion.p>
 
           <motion.div variants={arrive} className={styles.heroActions}>

@@ -52,7 +52,7 @@ window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
   if (p === '/landing/why') return raw({ items: [
     { icon: '🌿', title: 'محتوى مكتوب بعناية', description: 'كل مقال وكتاب كُتب من تجربة حقيقية، بلغة قريبة منكِ.' },
     { icon: '🤍', title: 'مساحة آمنة', description: 'لا ملفات عامة ولا متابعين، خصوصيتكِ أولًا.' },
-    { icon: '🕊️', title: 'مختصات موثوقات', description: 'جلسات خاصة مع مختصات في الصحة النفسية والعلاقات.' },
+    { icon: '🕊️', title: 'مختصة موثوقة', description: 'جلسات خاصة مع مختصة في الصحة النفسية والعلاقات.' },
     { icon: '📿', title: 'بخطواتكِ أنتِ', description: 'تقدّمكِ محفوظ، وتعودين إليه متى شئتِ.' } ] });
   if (p === '/content') return raw({ success: true, data: [
     { id: 'c1', type: 'article', title: 'كيف تضعين حدودًا دون أن تشعري بالذنب', is_free: true, image_url: null },

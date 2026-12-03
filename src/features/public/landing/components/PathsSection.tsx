@@ -163,8 +163,8 @@ const PathsSection: React.FC<Props> = ({ latest, specialists, community }) => {
           whileTap={press.whileTap}
           {...hover}
         >
-          <h3 className={styles.pathTitle}>جلسات مع مختصات</h3>
-          <p className={styles.pathText}>جلسات خاصة عبر الإنترنت، تختارين المختصة والوقت المناسب لكِ.</p>
+          <h3 className={styles.pathTitle}>جلسات مع المختصة</h3>
+          <p className={styles.pathText}>جلسات خاصة عبر الإنترنت، احجزي جلستكِ في الوقت المناسب لكِ.</p>
           {specialists && specialists.length > 0 ? (
             <div className={styles.faces}>
               <div className={styles.faceStack} aria-hidden="true">
@@ -190,7 +190,7 @@ const PathsSection: React.FC<Props> = ({ latest, specialists, community }) => {
           ) : specialists === undefined ? (
             <div className={styles.latestSkeleton} style={{ width: '60%' }} />
           ) : null}
-          <span className={styles.pathLink}>تعرّفي على المختصات</span>
+          <span className={styles.pathLink}>تعرّفي على المختصة</span>
         </MotionLink>
 
         {/* ── Community ───────────────────────── */}

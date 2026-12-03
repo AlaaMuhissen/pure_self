@@ -56,7 +56,7 @@ const PrivateSectionPage: React.FC = () => {
         <h1 className={styles.heroTitle}>{UI_STRINGS.privateSection}</h1>
 
         <p className={styles.heroSub}>
-          مساحة آمنة وخاصة جداً للحديث عما يدور في خاطركِ مع نخبة من المختصات في جو من السرية التامة.
+  مساحة آمنة وخاصة جداً للحديث عما يدور في خاطركِ مع مختصة تستمع إليكِ وترافقكِ في جو من الخصوصية والسرية التامة.
         </p>
       </motion.header>
 
@@ -103,8 +103,8 @@ const PrivateSectionPage: React.FC = () => {
         ) : items.length === 0 ? (
           <div className={shared.emptyState}>
             <div className={shared.emptyIcon}>👩‍⚕️</div>
-            <div className={shared.emptyTitle}>لا يوجد مختصات متاحات حالياً</div>
-            <p className={shared.emptySub}>يُرجى المحاولة لاحقاً</p>
+            <div className={shared.emptyTitle}>المختصة غير متاحة حالياً</div>
+            <p className={shared.emptySub}>يمكنكِ العودة لاحقاً للاطّلاع على المواعيد المتاحة.</p>
           </div>
         ) : (
           items.map((sp, idx) => {
@@ -134,16 +134,16 @@ const PrivateSectionPage: React.FC = () => {
                       <div className={`${styles.availDot} ${sp.available ? styles.availDotOn : styles.availDotOff}`} />
                     </div>
                     <div className={styles.profileInfo}>
-                      <div className={styles.name}>{sp.name ?? 'مستشارة'}</div>
+                      <div className={styles.name}>{sp.name ?? 'مختصة'}</div>
                       <div className={styles.specialty}>
                         {sp.tags?.slice(0, 3)?.join(' • ') || 'جلسات استشارة خاصة'}
                       </div>
-                      <span className={styles.expertBadge}>★ مستشارة معتمدة</span>
+                      <span className={styles.expertBadge}>★ مختصة معتمدة</span>
                     </div>
                   </div>
 
                   {/* Bio */}
-                  <p className={styles.bio}>{sp.bio ?? 'وصف المستشارة غير متوفر حالياً.'}</p>
+                  <p className={styles.bio}>{sp.bio ?? 'نبذة عن المختصة ستتوفر قريباً.'}</p>
 
                   {/* Tags */}
                   {sp.tags && sp.tags.length > 0 && (

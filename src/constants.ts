@@ -66,7 +66,7 @@ export const UI_STRINGS = {
   edit: 'تعديل',
   delete: 'حذف',
   addContent: 'إضافة محتوى جديد',
-  chooseTherapist: 'اختاري المختصة المناسبة لكِ',
+  chooseTherapist: 'تعرّفي على المختصة',
   availableSlots: 'المواعيد المتاحة',
   specialistDashboard: 'لوحة إدارة المختصة',
   mySessions: 'جلساتي الخاصة',
