@@ -71,7 +71,7 @@ const AuditTab: React.FC<Props> = ({ onOpenMember }) => {
                   <td>{ACTION_LABEL[e.action] ?? e.action}</td>
                   <td>
                     {e.target_type === 'member' && e.target_id ? (
-                      <button className={styles.linkBtn} style={{ color: '#7e5646' }} onClick={() => onOpenMember(e.target_id!)}>
+                      <button className={styles.linkBtn} style={{ color: '#782e36' }} onClick={() => onOpenMember(e.target_id!)}>
                         {e.member_name ?? 'عرض'}
                       </button>
                     ) : '—'}

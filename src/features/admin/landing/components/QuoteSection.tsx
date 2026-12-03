@@ -77,7 +77,7 @@ const QuoteSection: React.FC<Props> = ({
           <label className={shared.label}>التوقيع / المصدر</label>
           <input
             className={shared.input}
-            placeholder="أنا"
+            placeholder="Lubna Space"
             value={quoteAuthor}
             onChange={e => onAuthorChange(e.target.value)}
           />
@@ -88,7 +88,7 @@ const QuoteSection: React.FC<Props> = ({
           <span className={styles.quoteMark}>"</span>
           <p className={styles.quoteText}>{quoteText || 'نص الاقتباس سيظهر هنا...'}</p>
           <div className={styles.quoteDivider} />
-          <p className={styles.quoteAuthor}>{quoteAuthor || 'أنا'}</p>
+          <p className={styles.quoteAuthor}>{quoteAuthor || 'Lubna Space'}</p>
           <span className={styles.quoteMarkEnd}>"</span>
         </div>
 
@@ -107,7 +107,7 @@ const QuoteSection: React.FC<Props> = ({
 
         {/* Last updated timestamp */}
         {updatedAt && (
-          <p style={{ fontSize: '0.68rem', color: '#d9b8ae', marginTop: 10, textAlign: 'left' }}>
+          <p style={{ fontSize: '0.68rem', color: '#d8b9af', marginTop: 10, textAlign: 'left' }}>
             آخر تعديل: {new Date(updatedAt).toLocaleString('ar-SA')}
           </p>
         )}

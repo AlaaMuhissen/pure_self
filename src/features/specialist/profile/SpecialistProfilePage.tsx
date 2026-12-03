@@ -37,8 +37,8 @@ const SpecialistProfilePage: React.FC = () => {
   /* ── Loading skeleton ── */
   if (p.loading) return (
     <div className={styles.root}>
-      <div style={{ background: 'rgba(255,255,255,0.92)', borderRadius: 22, border: '1px solid rgba(138,96,73,0.11)', overflow: 'hidden', marginBottom: 22 }}>
-        <div style={{ height: 54, background: 'linear-gradient(135deg,rgba(138,96,73,0.15),rgba(184,144,136,0.1))' }} />
+      <div style={{ background: 'rgba(255,255,255,0.92)', borderRadius: 22, border: '1px solid rgba(132, 48, 56,0.11)', overflow: 'hidden', marginBottom: 22 }}>
+        <div style={{ height: 54, background: 'linear-gradient(135deg,rgba(132, 48, 56,0.15),rgba(177, 117, 119,0.1))' }} />
         <div style={{ padding: '16px 22px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             <div className={shared.skeleton} style={{ width: 80,  height: 10 }} />
@@ -47,7 +47,7 @@ const SpecialistProfilePage: React.FC = () => {
         </div>
       </div>
       {Array.from({ length: 4 }).map((_, i) => (
-        <div key={i} style={{ background: 'rgba(255,255,255,0.92)', borderRadius: 18, border: '1px solid rgba(138,96,73,0.08)', padding: '20px 22px', marginBottom: 14 }}>
+        <div key={i} style={{ background: 'rgba(255,255,255,0.92)', borderRadius: 18, border: '1px solid rgba(132, 48, 56,0.08)', padding: '20px 22px', marginBottom: 14 }}>
           <div className={shared.skeleton} style={{ width: 90, height: 10, marginBottom: 14, animationDelay: `${i * 0.08}s` }} />
           <div className={shared.skeleton} style={{ width: '100%', height: [28, 110, 60, 52][i], borderRadius: 13, animationDelay: `${i * 0.1}s` }} />
         </div>
@@ -120,7 +120,7 @@ const SpecialistProfilePage: React.FC = () => {
         <div className={`${styles.charCount} ${p.bio.length > 500 ? styles.charCountWarn : ''}`}>
           {p.bio.length} / 600 حرف
         </div>
-        <p style={{ fontSize: '0.72rem', color: '#c4a898', marginTop: 6 }}>
+        <p style={{ fontSize: '0.72rem', color: '#c3a399', marginTop: 6 }}>
           تظهر للمستخدمات عند اختيار مختصة للجلسة
         </p>
       </motion.div>
@@ -155,7 +155,7 @@ const SpecialistProfilePage: React.FC = () => {
             }
           </AnimatePresence>
         </div>
-        <p style={{ fontSize: '0.72rem', color: '#c4a898', marginTop: 6 }}>
+        <p style={{ fontSize: '0.72rem', color: '#c3a399', marginTop: 6 }}>
           اضغطي Enter أو زر الإضافة لإدراج كل مجال
         </p>
       </motion.div>
@@ -176,7 +176,7 @@ const SpecialistProfilePage: React.FC = () => {
           />
           <span className={styles.priceUnit}>{currencyLabel(DEFAULT_CURRENCY)} / جلسة</span>
         </div>
-        <p style={{ fontSize: '0.72rem', color: '#c4a898', marginTop: 6 }}>
+        <p style={{ fontSize: '0.72rem', color: '#c3a399', marginTop: 6 }}>
           اتركي الحقل فارغاً إذا لم يكن السعر ثابتاً
         </p>
       </motion.div>
@@ -199,17 +199,17 @@ const SpecialistProfilePage: React.FC = () => {
       {/* ════ Why Choose Us section ════ */}
       <div className={styles.divider}>
         <div className={styles.dividerLine} />
-        <span className={styles.dividerLabel}>✦ لماذا تختارين "أنا"؟</span>
+        <span className={styles.dividerLabel}>✦ لماذا تختارين الاستشارة معنا؟</span>
         <div className={styles.dividerLine} />
       </div>
 
-      <p style={{ fontSize: '0.78rem', color: '#b89088', marginBottom: 16, marginTop: -8 }}>
+      <p style={{ fontSize: '0.78rem', color: '#b17577', marginBottom: 16, marginTop: -8 }}>
         هذه البطاقات تظهر للزوار في صفحة الاستشارة. يمكنكِ حذف أي بطاقة لا تريدينها.
       </p>
 
       <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 12 }}>
         <button
-          style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '10px 18px', borderRadius: 13, background: 'linear-gradient(135deg,#7e5646,#b89088)', color: 'white', border: 'none', fontFamily: "'Noto Naskh Arabic',serif", fontSize: '0.82rem', fontWeight: 700, cursor: 'pointer', boxShadow: '0 3px 12px rgba(138,96,73,0.22)' }}
+          style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '10px 18px', borderRadius: 13, background: 'linear-gradient(135deg,#782e36,#b17577)', color: 'white', border: 'none', fontFamily: "'Noto Naskh Arabic',serif", fontSize: '0.82rem', fontWeight: 700, cursor: 'pointer', boxShadow: '0 3px 12px rgba(132, 48, 56,0.22)' }}
           onClick={p.openAdd}
         >
           + إضافة بطاقة
@@ -218,7 +218,7 @@ const SpecialistProfilePage: React.FC = () => {
 
       {p.cardsLoading ? (
         Array.from({ length: 3 }).map((_, i) => (
-          <div key={i} style={{ background: 'rgba(255,255,255,0.92)', borderRadius: 16, border: '1px solid rgba(138,96,73,0.08)', padding: '14px 16px', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 14 }}>
+          <div key={i} style={{ background: 'rgba(255,255,255,0.92)', borderRadius: 16, border: '1px solid rgba(132, 48, 56,0.08)', padding: '14px 16px', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 14 }}>
             <div className={shared.skeleton} style={{ width: 44, height: 44, borderRadius: 12, flexShrink: 0, animationDelay: `${i * 0.08}s` }} />
             <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 7 }}>
               <div className={shared.skeleton} style={{ width: '40%', height: 13 }} />
@@ -253,7 +253,7 @@ const SpecialistProfilePage: React.FC = () => {
                 ) : (
                   <>
                     <button
-                      style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '7px 12px', borderRadius: 10, background: 'rgba(138,96,73,0.07)', color: '#7e5646', border: '1px solid rgba(138,96,73,0.15)', fontSize: '0.75rem', fontWeight: 700, fontFamily: "'Noto Naskh Arabic',serif", cursor: 'pointer' }}
+                      style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '7px 12px', borderRadius: 10, background: 'rgba(132, 48, 56,0.07)', color: '#782e36', border: '1px solid rgba(132, 48, 56,0.15)', fontSize: '0.75rem', fontWeight: 700, fontFamily: "'Noto Naskh Arabic',serif", cursor: 'pointer' }}
                       onClick={() => p.openEdit(card)}
                     >
                       ✏️ تعديل

@@ -12,8 +12,8 @@
   direction: rtl;
   font-family: 'Noto Naskh Arabic', serif;
   min-height: 100dvh;
-  background: #fff7f2;
-  color: #664f40;
+  background: #fff1ec;
+  color: #612c31;
   padding: clamp(84px, 12vw, 104px) clamp(14px, 4vw, 28px) max(env(safe-area-inset-bottom, 0px), 110px);
   box-sizing: border-box;
   overflow-x: hidden;
@@ -45,9 +45,9 @@
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: #85604c;
+  color: #7f333a;
   background: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(138, 96, 73, 0.14);
+  border: 1px solid rgba(132, 48, 56, 0.14);
   border-radius: 100px;
   padding: 5px 14px;
 }
@@ -56,7 +56,7 @@
   font-family: 'Amiri', serif;
   font-size: clamp(2rem, 8vw, 3rem);
   font-weight: 700;
-  color: #4a2c1a;
+  color: #4f151b;
   margin: 14px 0 8px;
   line-height: 1.15;
 }
@@ -66,7 +66,7 @@
   margin: 0 auto;
   font-size: clamp(0.92rem, 3.6vw, 1.05rem);
   line-height: 1.9;
-  color: #7e5646;
+  color: #782e36;
 }
 
 .pricePill {
@@ -76,9 +76,9 @@
   margin-top: 18px;
   padding: 10px 22px;
   border-radius: 100px;
-  background: linear-gradient(135deg, #7e5646, #b89088);
+  background: linear-gradient(135deg, #782e36, #b17577);
   color: white;
-  box-shadow: 0 8px 26px rgba(126, 86, 70, 0.28);
+  box-shadow: 0 8px 26px rgba(120, 46, 54, 0.28);
 }
 
 .pricePill strong {
@@ -93,10 +93,10 @@
 
 .card {
   background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(138, 96, 73, 0.1);
+  border: 1px solid rgba(132, 48, 56, 0.1);
   border-radius: 24px;
   padding: clamp(18px, 4vw, 28px);
-  box-shadow: 0 4px 24px rgba(138, 96, 73, 0.07);
+  box-shadow: 0 4px 24px rgba(132, 48, 56, 0.07);
   backdrop-filter: blur(6px);
 }
 
@@ -104,7 +104,7 @@
   font-family: 'Amiri', serif;
   font-size: 1.25rem;
   font-weight: 700;
-  color: #4a2c1a;
+  color: #4f151b;
   margin: 0 0 14px;
 }
 
@@ -119,7 +119,7 @@
 .statusRow .cardTitle { margin: 0; }
 
 .muted {
-  color: #85604c;
+  color: #7f333a;
   font-size: 0.9rem;
   line-height: 1.8;
   margin: 6px 0 14px;
@@ -142,7 +142,7 @@
 }
 
 .benefitDot {
-  color: #85604c;
+  color: #7f333a;
   flex-shrink: 0;
   margin-top: 2px;
 }
@@ -154,7 +154,7 @@
   gap: 8px;
   font-size: 0.92rem;
   line-height: 1.8;
-  color: #7e5646;
+  color: #782e36;
 }
 
 /* ── Facts (membership details) ───────── */
@@ -167,8 +167,8 @@
 }
 
 .facts > div {
-  background: #fff7f2;
-  border: 1px solid rgba(138, 96, 73, 0.08);
+  background: #fff1ec;
+  border: 1px solid rgba(132, 48, 56, 0.08);
   border-radius: 16px;
   padding: 12px 14px;
 }
@@ -178,7 +178,7 @@
 .facts dt {
   font-size: 0.72rem;
   font-weight: 700;
-  color: #85604c;
+  color: #7f333a;
   margin-bottom: 4px;
 }
 
@@ -187,7 +187,7 @@
   font-family: 'Amiri', serif;
   font-size: 1.1rem;
   font-weight: 700;
-  color: #4a2c1a;
+  color: #4f151b;
 }
 
 .progressTrack {
@@ -195,7 +195,7 @@
   height: 5px;
   margin-top: 8px;
   border-radius: 100px;
-  background: rgba(126, 86, 70, 0.14);
+  background: rgba(120, 46, 54, 0.14);
   overflow: hidden;
 }
 
@@ -203,7 +203,7 @@
   display: block;
   height: 100%;
   border-radius: 100px;
-  background: #7e5646;
+  background: #782e36;
 }
 
 /* ── Chips ────────────────────────────── */
@@ -220,9 +220,9 @@
 
 .chip_ok     { background: rgba(22, 163, 74, 0.1);  color: #166534; }
 .chip_warn   { background: rgba(245, 158, 11, 0.12); color: #b45309; }
-.chip_muted  { background: rgba(138, 96, 73, 0.1);  color: #7e5646; }
+.chip_muted  { background: rgba(132, 48, 56, 0.1);  color: #782e36; }
 .chip_danger { background: rgba(220, 38, 38, 0.1);  color: #b91c1c; }
-.chip_info   { background: rgba(74, 44, 26, 0.09);  color: #4a2c1a; }
+.chip_info   { background: rgba(79, 21, 27, 0.09);  color: #4f151b; }
 
 /* ── Notices ──────────────────────────── */
 
@@ -236,32 +236,32 @@
   margin: 0 0 14px;
 }
 
-.notice       { background: rgba(138, 96, 73, 0.07); color: #664f40; }
+.notice       { background: rgba(132, 48, 56, 0.07); color: #612c31; }
 .noticeWarn   { background: rgba(245, 158, 11, 0.1); color: #92400e; }
 .noticeDanger { background: rgba(220, 38, 38, 0.07); color: #b91c1c; }
 
 /* ── Terms ────────────────────────────── */
 
 .terms {
-  border: 1px solid rgba(138, 96, 73, 0.12);
+  border: 1px solid rgba(132, 48, 56, 0.12);
   border-radius: 14px;
   padding: 10px 14px;
   margin-bottom: 12px;
-  background: #fffaf7;
+  background: #fff4f1;
 }
 
 .terms summary {
   cursor: pointer;
   font-weight: 700;
   font-size: 0.88rem;
-  color: #7e5646;
+  color: #782e36;
 }
 
 .terms p {
   white-space: pre-line;
   font-size: 0.85rem;
   line-height: 1.9;
-  color: #7e5646;
+  color: #782e36;
   margin: 10px 0 2px;
 }
 
@@ -271,7 +271,7 @@
   align-items: flex-start;
   font-size: 0.86rem;
   line-height: 1.7;
-  color: #664f40;
+  color: #612c31;
   margin-bottom: 16px;
   cursor: pointer;
 }
@@ -280,13 +280,13 @@
   width: 18px;
   height: 18px;
   margin-top: 4px;
-  accent-color: #7e5646;
+  accent-color: #782e36;
   flex-shrink: 0;
 }
 
 .hint {
   font-size: 0.78rem;
-  color: #85604c;
+  color: #7f333a;
   text-align: center;
   margin: 10px 0 0;
 }
@@ -312,8 +312,8 @@
 .btnPrimary {
   border: none;
   color: white;
-  background: linear-gradient(135deg, #7e5646, #b89088);
-  box-shadow: 0 8px 26px rgba(126, 86, 70, 0.3);
+  background: linear-gradient(135deg, #782e36, #b17577);
+  box-shadow: 0 8px 26px rgba(120, 46, 54, 0.3);
 }
 
 .btnPrimary:hover:not(:disabled) { transform: translateY(-1px); }
@@ -321,17 +321,17 @@
 
 .btnOutline {
   background: white;
-  color: #7e5646;
-  border: 1.5px solid rgba(138, 96, 73, 0.2);
+  color: #782e36;
+  border: 1.5px solid rgba(132, 48, 56, 0.2);
 }
 
-.btnOutline:hover { background: #fff7f2; }
+.btnOutline:hover { background: #fff1ec; }
 
 .btnPrimary:focus-visible,
 .btnOutline:focus-visible,
 .checkRow input:focus-visible,
 .terms summary:focus-visible {
-  outline: 3px solid rgba(126, 86, 70, 0.35);
+  outline: 3px solid rgba(120, 46, 54, 0.35);
   outline-offset: 2px;
 }
 
@@ -348,7 +348,7 @@
 
 .skeleton {
   border-radius: 10px;
-  background: linear-gradient(90deg, rgba(138, 96, 73, 0.05) 25%, rgba(138, 96, 73, 0.1) 50%, rgba(138, 96, 73, 0.05) 75%);
+  background: linear-gradient(90deg, rgba(132, 48, 56, 0.05) 25%, rgba(132, 48, 56, 0.1) 50%, rgba(132, 48, 56, 0.05) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite;
 }

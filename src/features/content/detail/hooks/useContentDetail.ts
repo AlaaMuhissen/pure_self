@@ -34,10 +34,10 @@ import { apiFetch } from '../../../../lib/api';
 import { formatPrice, normalizeCurrency } from '../../../../lib/currency';
 
 export const TYPE_META: Record<string, { label: string; icon: string; color: string }> = {
-  video:   { label: 'فيديو',      icon: '🎬', color: '#8C6A5D' },
-  book:    { label: 'كتاب',       icon: '📖', color: '#D9B8AE' },
-  article: { label: 'مقال',       icon: '📝', color: '#8C6A5D' },
-  session: { label: 'جلسة خاصة', icon: '🧘‍♀️', color: '#8C6A5D' },
+  video:   { label: 'فيديو',      icon: '🎬', color: '#835355' },
+  book:    { label: 'كتاب',       icon: '📖', color: '#d8b9af' },
+  article: { label: 'مقال',       icon: '📝', color: '#835355' },
+  session: { label: 'جلسة خاصة', icon: '🧘‍♀️', color: '#835355' },
 };
 
 /** Safely converts price to number, returning null if invalid. */

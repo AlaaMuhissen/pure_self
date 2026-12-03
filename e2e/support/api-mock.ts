@@ -37,6 +37,17 @@ declare global {
 }
 window.__apiCalls = [];
 
+// Calendar events, made relative to now so the tests never go stale
+const at = (days: number, h: number, mi = 0) => { const d = new Date(); d.setDate(d.getDate() + days); d.setHours(h, mi, 0, 0); return d; };
+const liveStart = new Date(Date.now() - 10 * 60_000);
+let events: any[] = [
+  { id: 'ev-live', title: 'جلسة تأمل صباحية', description: 'نبدأ بتمرين تنفّس قصير ثم تأمل موجّه.', starts_at: liveStart.toISOString(), ends_at: new Date(+liveStart + 3600_000).toISOString(), meeting_url: 'https://us02web.zoom.us/j/111', provider: 'zoom', host_name: 'لبنى', status: 'scheduled', cancelled_at: null },
+  { id: 'ev-next', title: 'لقاء الحدود الصحية', description: 'كيف نقول لا دون شعور بالذنب. أحضري دفترًا.', starts_at: at(2, 19).toISOString(), ends_at: at(2, 20, 30).toISOString(), meeting_url: 'https://meet.google.com/abc-defg-hij', provider: 'meet', host_name: 'لبنى', status: 'scheduled', cancelled_at: null },
+  { id: 'ev-cancel', title: 'ورشة الكتابة العلاجية', description: '', starts_at: at(4, 18).toISOString(), ends_at: at(4, 19).toISOString(), meeting_url: 'https://zoom.us/j/222', provider: 'zoom', host_name: null, status: 'cancelled', cancelled_at: new Date().toISOString() },
+];
+const staffScenario = () => ['admin', 'specialist'].includes(localStorage.getItem('e2e-scenario') || '');
+const withEdit = (e: any) => ({ ...e, can_edit: staffScenario() });
+
 window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
   const url = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url, location.href);
   if (url.hostname !== API_HOST) return real(input as any, init);
@@ -90,6 +101,21 @@ window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
   if (p === '/admin/community/bans') return ok(fx.bans);
   const ex = p.match(/^\/admin\/community\/members\/([^/]+)\/extras$/); if (ex) return ok({ user_id: 'u', ban: null, grantable_posts: fx.adminPosts.items.filter((x:any)=>x.status==='published').slice(0,3).map((x:any)=>({ id: x.id, title: x.title, publish_at: x.publish_at, granted: false })) });
   if (p === '/admin/community/analytics') { const f = new Date(url.searchParams.get('from')!), t = new Date(url.searchParams.get('to')!); return ok((+t - +f) / 864e5 > 62 ? an.m12 : an.d30); }
+  if (p === '/community/events') {
+    if (!['active', 'expiring', 'admin', 'specialist'].includes(s)) return ok({ locked: true, items: [] });
+    const f = new Date(url.searchParams.get('from')!), t = new Date(url.searchParams.get('to')!);
+    return ok({ locked: false, items: events.filter(e => new Date(e.ends_at) > f && new Date(e.starts_at) < t).map(withEdit) });
+  }
+  if (p === '/community/events/upcoming') {
+    if (!['active', 'expiring', 'admin', 'specialist'].includes(s)) return ok({ locked: true, items: [] });
+    return ok({ locked: false, items: events.filter(e => e.status === 'scheduled' && new Date(e.ends_at) > new Date()).slice(0, 3).map(withEdit) });
+  }
+  const evm = p.match(/^\/community\/events\/([^/]+)$/); if (evm) { const e = events.find(x => x.id === evm[1]); return e ? ok(withEdit(e)) : ok('Not found', 404); }
+  if (p === '/admin/community/events' && m === 'POST') { const b: any = body; const e = { id: 'ev-' + (events.length + 1), ...b, provider: String(b.meeting_url).includes('zoom') ? 'zoom' : 'meet', status: 'scheduled', cancelled_at: null }; delete e.notify; events = [...events, e]; return ok({ ...withEdit(e), notified: b.notify }, 201); }
+  const aev = p.match(/^\/admin\/community\/events\/([^/]+)(\/cancel)?$/);
+  if (aev && m === 'PUT') { const b: any = body; events = events.map(e => e.id === aev[1] ? { ...e, ...b } : e); return ok({ ...withEdit(events.find(e => e.id === aev[1])), notified: b.notify }); }
+  if (aev && aev[2] && m === 'POST') { events = events.map(e => e.id === aev[1] ? { ...e, status: 'cancelled', cancelled_at: new Date().toISOString() } : e); return ok({ ...withEdit(events.find(e => e.id === aev[1])), notified: true }); }
+  if (aev && m === 'DELETE') { events = events.filter(e => e.id !== aev[1]); return ok(null); }
   if (p === '/community/notifications/unread') return ok({ unread: s === 'visitor' ? 0 : nf.list.unread });
   if (p === '/community/notifications') return ok(nf.list);
   if (p === '/community/notifications/read') return ok({ unread: 0 });

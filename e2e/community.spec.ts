@@ -12,7 +12,7 @@ test.describe('signed out', () => {
   test('sees the price and is asked to sign in to join', async ({ page }) => {
     await as(page, 'visitor');
     await page.goto('/community');
-    await expect(page.getByRole('heading', { name: 'مجتمع أنا' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'المجتمع', exact: true })).toBeVisible();
     await expect(page.getByText('30 دولار')).toBeVisible();
     await expect(page.getByRole('button', { name: 'سجّلي الدخول للانضمام' })).toBeVisible();
   });
@@ -51,11 +51,46 @@ test.describe('active member', () => {
   test('likes a post', async ({ page }) => {
     await page.goto('/community');
     const post = page.locator('article').filter({ hasText: 'سؤال الأسبوع' });
-    await post.getByRole('button', { name: /إعجاب/ }).click();
+    await post.getByRole('button', { name: /^(\d+ )?إعجاب$/ }).click();
     await expect.poll(async () =>
       (await apiCalls(page)).some(c => c.method === 'POST' && /\/community\/posts\/[^/]+\/like$/.test(c.path)),
     ).toBe(true);
     await expect(post.getByRole('button', { name: /3 إعجاب/ })).toBeVisible();
+  });
+
+  test('shows the first comments under a post, and each one can be liked', async ({ page }) => {
+    await page.goto('/community');
+    const post = page.locator('article').filter({ hasText: 'تمرين تنفس لخمس دقائق قبل النوم' });
+    const preview = post.getByRole('group', { name: 'أول التعليقات' });
+    await expect(preview.getByText('جربته أمس ونمت أسرع بكثير', { exact: false })).toBeVisible();
+    await expect(preview.getByRole('button', { name: /^إعجاب بتعليق/ })).toHaveCount(3);
+    await preview.getByRole('button', { name: 'إعجاب بتعليق ريم سالم' }).click();
+    await expect.poll(async () =>
+      (await apiCalls(page)).some(c => c.method === 'POST' && /\/community\/comments\/[^/]+\/like$/.test(c.path)),
+    ).toBe(true);
+    await expect(preview.getByRole('button', { name: 'إعجاب بتعليق ريم سالم' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('a double tap on a post likes it', async ({ page }) => {
+    await page.goto('/community');
+    const post = page.locator('article').filter({ hasText: 'سؤال الأسبوع' });
+    await post.locator('[class*="prose"]').first().dblclick();
+    await expect.poll(async () =>
+      (await apiCalls(page)).some(c => c.method === 'POST' && /\/community\/posts\/[^/]+\/like$/.test(c.path)),
+    ).toBe(true);
+  });
+
+  test('on a phone, the comments open in a sheet that closes again', async ({ page }, info) => {
+    test.skip(info.project.name !== 'phone', 'the sheet is for phones; wide screens open the post page');
+    await page.goto('/community');
+    const post = page.locator('article').filter({ hasText: 'تمرين تنفس لخمس دقائق قبل النوم' });
+    await post.getByRole('button', { name: '3 تعليق' }).click();
+    const sheet = page.getByRole('dialog', { name: 'التعليقات' });
+    await expect(sheet).toBeVisible();
+    await expect(sheet.getByRole('textbox', { name: 'اكتبي تعليقًا...' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(sheet).toBeHidden();
+    await expect(page).toHaveURL(/\/community$/);
   });
 
   test('opens a post with its comments, and the comment box counts characters', async ({ page }) => {

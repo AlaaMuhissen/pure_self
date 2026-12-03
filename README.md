@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="public/ana_logo_2.jpeg" alt="ANA Logo" width="180" />
+<img src="public/ana_logo_2.jpeg" alt="Lubna Space logo" width="180" />
 
-# أنا · ANA
+# Lubna Space
 
 **A modern Arabic mental wellness platform**
 
@@ -21,7 +21,7 @@ Connecting Arabic-speaking women with certified specialists and a library of sel
 
 ## ✨ Overview
 
-ANA is built for Arabic-speaking women who want a private, stigma-free environment to work on their mental wellness. Users can book one-on-one sessions with specialists, explore a curated content library, and track their progress, all in Arabic.
+Lubna Space is built for Arabic-speaking women who want a private, stigma-free environment to work on their mental wellness. Users can book one-on-one sessions with specialists, explore a curated content library, and track their progress, all in Arabic.
 
 ---
 
@@ -138,7 +138,7 @@ feature/
 
 ### Prerequisites
 - Node.js 22 (the test tools need it; the app itself builds on 18+)
-- A running [ANA backend](https://github.com/AlaaMuhissen/pure_self_backend)
+- A running [backend](https://github.com/AlaaMuhissen/pure_self_backend)
 
 ### 1. Clone and install
 
@@ -195,7 +195,7 @@ For the first end-to-end run, install the browser once with `npx playwright inst
 
 ## 📄 License
 
-Private, all rights reserved © 2025 ANA
+Private, all rights reserved © 2025 Lubna Space
 
 ---
 

@@ -1,14 +1,14 @@
 body {
   margin: 0;
-  background: #fff7f2;
+  background: #fff1ec;
 }
 
 html,
 body {
-  background: #fff7f2;
+  background: #fff1ec;
 }
 :root {
-  background-color: #fff7f2;
+  background-color: #fff1ec;
 }
 
 /* Less motion for people who ask for it: CSS animations and transitions.

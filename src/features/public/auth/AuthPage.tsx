@@ -17,7 +17,7 @@
 
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { UI_STRINGS } from '../../../constants';
+import Wordmark from '../../../shared/brand/Wordmark';
 
 import AmbientBackground       from '../shared/components/AmbientBackground';
 import { useAuthPage }         from './hooks/useAuthPage';
@@ -52,7 +52,7 @@ const AuthPage: React.FC = () => {
       >
         {/* ── Logo + subtitle ── */}
         <div style={{ textAlign: 'center' }}>
-          <div className={styles.logo}>{UI_STRINGS.appName}</div>
+          <div className={styles.logo}><Wordmark size="md" /></div>
           <AnimatePresence mode="wait">
             <motion.p
               key={showForgot ? 'forgot' : p.isLogin ? 'login' : 'signup'}

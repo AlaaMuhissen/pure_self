@@ -301,7 +301,7 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
         <section className={styles.section}>
           <div className={styles.sectionHead}>
             منح منشورات بعد نهاية اشتراكها{' '}
-            <button className={styles.linkBtn} style={{ color: '#7e5646' }} onClick={() => setShowGrants(v => !v)}>
+            <button className={styles.linkBtn} style={{ color: '#782e36' }} onClick={() => setShowGrants(v => !v)}>
               {showGrants ? 'إخفاء' : `عرض (${extras.grantable_posts.length})`}
             </button>
           </div>
@@ -348,7 +348,7 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
         <div className={styles.sectionHead}>
           آخر المشاهدات{' '}
           {playback === null && (
-            <button className={styles.linkBtn} style={{ color: '#7e5646' }}
+            <button className={styles.linkBtn} style={{ color: '#782e36' }}
               onClick={() => call(t => fetchMemberPlayback(t, memberId)).then(setPlayback).catch(e => showToast(errMsg(e), false))}>
               عرض
             </button>

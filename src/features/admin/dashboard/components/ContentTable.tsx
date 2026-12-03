@@ -83,7 +83,7 @@ const PublishToggle: React.FC<{
       transition: 'all 0.18s ease',
       ...(published
         ? { background: 'rgba(5,150,105,0.08)', color: '#059669', boxShadow: 'inset 0 0 0 1px rgba(5,150,105,0.18)' }
-        : { background: 'rgba(217,184,174,0.12)', color: '#b89088', boxShadow: 'inset 0 0 0 1px rgba(217,184,174,0.2)' }
+        : { background: 'rgba(216, 185, 175,0.12)', color: '#b17577', boxShadow: 'inset 0 0 0 1px rgba(216, 185, 175,0.2)' }
       ),
       ...style,
     }}

@@ -72,7 +72,7 @@ const PrivateSectionPage: React.FC = () => {
       {/* Ornament divider */}
       <div className={styles.ornament}>
         <div className={styles.ornLine} />
-        <span style={{ fontSize: 16, color: '#c96b52', opacity: 1 }}>✦</span>
+        <span style={{ fontSize: 16, color: '#af5558', opacity: 1 }}>✦</span>
         <div className={`${styles.ornLine} ${styles.ornLineRev}`} />
       </div>
 
@@ -187,7 +187,7 @@ const PrivateSectionPage: React.FC = () => {
         viewport={{ once: true }}
         transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
       >
-        <h3 className={styles.trustTitle}>لماذا تختارين "أنا" للاستشارة؟</h3>
+        <h3 className={styles.trustTitle}>لماذا تختارين الاستشارة معنا؟</h3>
         <div className={styles.trustGrid}>
           {trustItems.map((item, i) => (
             <motion.div

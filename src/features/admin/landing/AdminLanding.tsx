@@ -46,7 +46,7 @@ const AdminLandingPage: React.FC = () => {
 
       <AdminHeader
         title="🖋 محتوى الصفحة الرئيسية"
-        subtitle='تعديل الاقتباس وبطاقات "لماذا أنا؟"'
+        subtitle='تعديل الاقتباس وبطاقات "لماذا هذه المساحة؟"'
       />
 
       {/* Quote section — slight entrance delay */}

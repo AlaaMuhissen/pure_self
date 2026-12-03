@@ -19,7 +19,7 @@ const DangerSection: React.FC = () => {
         <span className={shared.sectionHint}>إجراءات الحساب</span>
       </div>
 
-      <p style={{ margin: 0, color: '#9E7660', lineHeight: 1.7 }}>
+      <p style={{ margin: 0, color: '#945558', lineHeight: 1.7 }}>
         يمكنكِ الرجوع دون حفظ، أو التواصل مع الإدارة لحذف الحساب بالكامل.
       </p>
 

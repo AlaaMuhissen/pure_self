@@ -40,7 +40,7 @@ export const CLERK_ERRORS: Record<string, string> = {
 
 
 export const UI_STRINGS = {
-  appName: 'أنا',
+  appName: 'Lubna Space',
   tagline: 'مساحة آمنة لاكتشاف ذاتكِ والنمو بهدوء',
   startJourney: 'ابدئي رحلتكِ الآن',
   browseContent: 'تصفحي المكتبة',

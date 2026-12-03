@@ -79,7 +79,7 @@ const VideoPage: React.FC = () => {
 
         {isLoaded && !isSignedIn ? (
           <div className={pageStyles.card}>
-            <p className={pageStyles.muted}>هذا المحتوى للمشتركات في مجتمع أنا.</p>
+            <p className={pageStyles.muted}>هذا المحتوى للمشتركات في المجتمع.</p>
             <Link to="/community" className={pageStyles.btnPrimary}>تعرّفي على المجتمع</Link>
           </div>
         ) : error && !video ? (

@@ -63,7 +63,7 @@ const ProfilePage: React.FC = () => {
             {isSpecialist ? (
               <span className={`${styles.badge} ${styles.badgeSpecialist}`}>
                 <span className={styles.badgeDot} style={{ background: '#0d9488' }} />
-                مختصة أنا
+                مختصة
               </span>
             ) : isAdmin ? (
               <span className={`${styles.badge} ${styles.badgeAdmin}`}>

@@ -76,11 +76,11 @@ const ContentDetailPage: React.FC = () => {
   // ── Error state ──
   if (detail.error || !detail.item) return (
     <div className={shared.root}>
-      <div style={{ background: 'white', borderRadius: 20, border: '1px solid rgba(140,106,93,0.1)', padding: 24 }}>
-        <div style={{ fontFamily: "'Amiri',serif", fontSize: '1.2rem', fontWeight: 700, color: '#3D2218' }}>
+      <div style={{ background: 'white', borderRadius: 20, border: '1px solid rgba(131, 83, 85,0.1)', padding: 24 }}>
+        <div style={{ fontFamily: "'Amiri',serif", fontSize: '1.2rem', fontWeight: 700, color: '#431217' }}>
           المحتوى غير متوفر
         </div>
-        <div style={{ color: '#B89088', fontSize: '0.875rem', marginTop: 6 }}>{detail.error}</div>
+        <div style={{ color: '#b17577', fontSize: '0.875rem', marginTop: 6 }}>{detail.error}</div>
       </div>
     </div>
   );
@@ -136,11 +136,11 @@ const ContentDetailPage: React.FC = () => {
                   style={{
                     display: 'inline-flex', alignItems: 'center', gap: 7,
                     padding: '11px 20px', borderRadius: 14,
-                    background: 'linear-gradient(135deg, #8C6A5D 0%, #D9B8AE 100%)',
+                    background: 'linear-gradient(135deg, #835355 0%, #d8b9af 100%)',
                     color: 'white', fontWeight: 700, fontSize: '0.875rem',
                     fontFamily: "'Noto Naskh Arabic', serif",
                     textDecoration: 'none',
-                    boxShadow: '0 4px 16px rgba(140,106,93,0.28)',
+                    boxShadow: '0 4px 16px rgba(131, 83, 85,0.28)',
                     transition: 'all 0.22s ease',
                   }}
                 >

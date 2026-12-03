@@ -48,9 +48,9 @@ export const RatingBar: React.FC<{ star: number; count: number; total: number }>
   star, count, total,
 }) => (
   <div style={{ display: 'flex', alignItems: 'center', gap: 6, direction: 'ltr' }}>
-    <span style={{ fontSize: '0.68rem', fontWeight: 700, color: '#8C6A5D', width: 10, textAlign: 'center', flexShrink: 0 }}>{star}</span>
+    <span style={{ fontSize: '0.68rem', fontWeight: 700, color: '#835355', width: 10, textAlign: 'center', flexShrink: 0 }}>{star}</span>
     <span style={{ fontSize: '0.68rem', color: '#F59E0B', flexShrink: 0 }}>★</span>
-    <div style={{ flex: 1, height: 5, borderRadius: 99, background: 'rgba(140,106,93,0.08)', overflow: 'hidden' }}>
+    <div style={{ flex: 1, height: 5, borderRadius: 99, background: 'rgba(131, 83, 85,0.08)', overflow: 'hidden' }}>
       <motion.div
         initial={{ width: 0 }}
         animate={{ width: total > 0 ? `${(count / total) * 100}%` : '0%' }}
@@ -58,7 +58,7 @@ export const RatingBar: React.FC<{ star: number; count: number; total: number }>
         style={{ height: '100%', background: 'linear-gradient(90deg,#F59E0B,#FBBF24)', borderRadius: 99 }}
       />
     </div>
-    <span style={{ fontSize: '0.68rem', color: '#B89088', width: 14, textAlign: 'right', flexShrink: 0 }}>{count}</span>
+    <span style={{ fontSize: '0.68rem', color: '#b17577', width: 14, textAlign: 'right', flexShrink: 0 }}>{count}</span>
   </div>
 );
 
@@ -173,7 +173,7 @@ export const ContentStatsGrid: React.FC<StatsGridProps> = ({
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 10 }}>
                 <div style={{ position: 'relative', flexShrink: 0, width: 48, height: 48 }}>
                   <svg width="48" height="48" viewBox="0 0 64 64" style={{ transform: 'rotate(-90deg)' }}>
-                    <circle cx="32" cy="32" r="22" fill="none" stroke="rgba(140,106,93,0.1)" strokeWidth="7" />
+                    <circle cx="32" cy="32" r="22" fill="none" stroke="rgba(131, 83, 85,0.1)" strokeWidth="7" />
                     <circle cx="32" cy="32" r="22" fill="none"
                       stroke={`url(#dg-${s.content_id})`} strokeWidth="7"
                       strokeDasharray={`${(s.avg_rating / 5) * 2 * Math.PI * 22} ${2 * Math.PI * 22}`}
@@ -186,7 +186,7 @@ export const ContentStatsGrid: React.FC<StatsGridProps> = ({
                       </linearGradient>
                     </defs>
                   </svg>
-                  <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Amiri', serif", fontSize: '0.78rem', fontWeight: 700, color: '#3D2218' }}>
+                  <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'Amiri', serif", fontSize: '0.78rem', fontWeight: 700, color: '#431217' }}>
                     {s.avg_rating.toFixed(1)}
                   </div>
                 </div>
@@ -208,11 +208,11 @@ export const ContentStatsGrid: React.FC<StatsGridProps> = ({
               </div>
 
               {/* Footer: stars + count + selected indicator */}
-              <div style={{ marginTop: 8, fontSize: '0.68rem', color: '#B89088', display: 'flex', alignItems: 'center', gap: 4 }}>
+              <div style={{ marginTop: 8, fontSize: '0.68rem', color: '#b17577', display: 'flex', alignItems: 'center', gap: 4 }}>
                 <Stars value={s.avg_rating} size="0.65rem" />
                 <span>{s.review_count} تقييم</span>
                 {selectedContent === s.content_id && (
-                  <span style={{ marginRight: 'auto', color: '#7e5646', fontWeight: 700 }}>✓ محدد</span>
+                  <span style={{ marginRight: 'auto', color: '#782e36', fontWeight: 700 }}>✓ محدد</span>
                 )}
               </div>
             </motion.div>
@@ -267,7 +267,7 @@ export const ReviewsList: React.FC<ReviewsListProps> = ({
 
       {/* Skeleton during lazy load */}
       {loadingMore && Array.from({ length: 3 }).map((_, i) => (
-        <div key={i} style={{ padding: '18px 22px', borderBottom: '1px solid rgba(138,96,73,0.05)', display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div key={i} style={{ padding: '18px 22px', borderBottom: '1px solid rgba(132, 48, 56,0.05)', display: 'flex', flexDirection: 'column', gap: 10 }}>
           <div className={shared.skeleton} style={{ width: '60%', height: 14 }} />
           <div className={shared.skeleton} style={{ width: '80%', height: 14 }} />
           <div className={shared.skeleton} style={{ width: 64, height: 28, borderRadius: 10 }} />
@@ -342,7 +342,7 @@ export const ReviewsList: React.FC<ReviewsListProps> = ({
 
       {/* Load more button */}
       {filtered.length > reviewsPage * REVIEWS_PAGE_SIZE && (
-        <div style={{ padding: '16px 22px', borderTop: '1px solid rgba(138,96,73,0.07)', textAlign: 'center' }}>
+        <div style={{ padding: '16px 22px', borderTop: '1px solid rgba(132, 48, 56,0.07)', textAlign: 'center' }}>
           <button className={shared.btnOutline} style={{ width: '100%' }} onClick={onLoadMore}>
             تحميل المزيد — {filtered.length - reviewsPage * REVIEWS_PAGE_SIZE} تقييم متبقي
           </button>

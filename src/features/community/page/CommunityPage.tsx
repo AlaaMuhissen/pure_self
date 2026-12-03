@@ -22,13 +22,16 @@ import VideoLibrary, { ContinueWatching } from '../videos/VideoLibrary';
 import videoStyles from '../videos/videos.module.css';
 import { STATUS_META, formatDate, formatMoney } from '../format';
 import type { CommunityLanding, MyMembership } from '../api';
+import { ActivePill, CountUp, FillBar } from '../../../shared/motion/effects';
 
+import EventsView from '../events/EventsView';
+import NextEvent from '../events/NextEvent';
 import styles from './community.module.css';
 
 const DEFAULT_BENEFITS = [
-  'منشورات وإعلانات حصرية من فريق أنا',
+  'منشورات وإعلانات حصرية من الفريق',
   'مكتبة فيديوهات قصيرة تُضاف شهريًا',
-  'تعليقات ونقاشات مع فريق أنا',
+  'تعليقات ونقاشات مع الفريق',
 ];
 
 const fadeUp = {
@@ -62,7 +65,7 @@ const Landing: React.FC<{
   const navigate = useNavigate();
   const [accepted, setAccepted] = useState(false);
 
-  const title = landing.landing_content.title || 'مجتمع أنا';
+  const title = landing.landing_content.title || 'المجتمع';
   const subtitle =
     landing.landing_content.subtitle ||
     'مساحة خاصة وآمنة للمشتركات، بمحتوى جديد كل شهر.';
@@ -99,7 +102,7 @@ const Landing: React.FC<{
         <h2 className={styles.cardTitle}>كيف أنضم؟</h2>
         <ol className={styles.steps}>
           <li>اضغطي «انضمي الآن» وسيُفتح واتساب برسالة جاهزة.</li>
-          <li>أكملي الدفع مع فريق أنا عبر واتساب.</li>
+          <li>أكملي الدفع مع الفريق عبر واتساب.</li>
           <li>بعد تأكيد الدفع تُفعَّل عضويتكِ ويظهر لكِ كل المحتوى.</li>
         </ol>
 
@@ -108,8 +111,8 @@ const Landing: React.FC<{
         {blocked && (
           <div className={styles.noticeDanger}>
             {status === 'revoked'
-              ? 'عضويتكِ في المجتمع ملغاة. للاستفسار تواصلي مع فريق أنا.'
-              : 'عضويتكِ موقوفة حاليًا. للاستفسار تواصلي مع فريق أنا.'}
+              ? 'عضويتكِ في المجتمع ملغاة. للاستفسار تواصلي مع الفريق.'
+              : 'عضويتكِ موقوفة حاليًا. للاستفسار تواصلي مع الفريق.'}
           </div>
         )}
 
@@ -149,7 +152,7 @@ const Landing: React.FC<{
             </button>
             {!landing.whatsapp_available && (
               <p className={styles.hint}>
-                سيتم حفظ طلبكِ وسيتواصل معكِ فريق أنا.
+                سيتم حفظ طلبكِ وسيتواصل معكِ الفريق.
               </p>
             )}
           </>
@@ -172,8 +175,9 @@ const MemberHome: React.FC<{
 }> = ({ me, landing, joining, joinNotice, onRenew }) => {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
-  const view = params.get('view') === 'videos' ? 'videos' : 'posts';
-  const title = landing.landing_content.title || 'مجتمع أنا';
+  const v = params.get('view');
+  const view = v === 'videos' || v === 'events' ? v : 'posts';
+  const title = landing.landing_content.title || 'المجتمع';
   const lapsed = me.status === 'expired' || me.status === 'suspended';
   const showRenew = !me.is_admin && !me.is_specialist && (lapsed || me.expiring_soon) && me.status !== 'suspended';
 
@@ -211,7 +215,7 @@ const MemberHome: React.FC<{
             {me.status === 'active' && (
               <>
                 <div><dt>صالحة حتى</dt><dd>{formatDate(me.entitled_until)}</dd></div>
-                <div><dt>الأيام المتبقية</dt><dd>{me.days_left ?? '—'}</dd></div>
+                <div><dt>الأيام المتبقية</dt><dd>{me.days_left != null ? <CountUp value={me.days_left} /> : '—'}</dd></div>
               </>
             )}
             {me.status === 'expired' && (
@@ -240,9 +244,10 @@ const MemberHome: React.FC<{
                     aria-valuemax={me.progress.videos_available}
                     aria-valuenow={me.progress.videos_completed}
                   >
-                    <span
+                    <FillBar
                       className={styles.progressFill}
-                      style={{ width: `${Math.round((100 * me.progress.videos_completed) / me.progress.videos_available)}%` }}
+                      percent={Math.round((100 * me.progress.videos_completed) / me.progress.videos_available)}
+                      delay={0.4}
                     />
                   </span>
                 </dd>
@@ -272,20 +277,25 @@ const MemberHome: React.FC<{
         )}
       </motion.section>
 
+      <NextEvent onOpenCalendar={id => setParams({ view: 'events', event: id }, { replace: true })} />
+
       <ContinueWatching />
 
       <div className={videoStyles.viewSwitch} role="tablist" aria-label="عرض">
-        {([['posts', 'المنشورات'], ['videos', 'الفيديوهات']] as const).map(([v, label]) => (
+        {([['posts', 'المنشورات'], ['videos', 'الفيديوهات'], ['events', 'التقويم']] as const).map(([v, label]) => (
           <button key={v} role="tab" aria-selected={view === v}
             className={`${videoStyles.viewBtn} ${view === v ? videoStyles.viewBtnOn : ''}`}
             onClick={() => setParams(v === 'posts' ? {} : { view: v }, { replace: true })}>
-            {label}
+            {view === v && <ActivePill id="community-view-pill" className={videoStyles.viewPill} />}
+            <span className={videoStyles.viewLabel}>{label}</span>
           </button>
         ))}
       </div>
 
       <motion.div key={view} {...fadeUp} transition={{ ...fadeUp.transition, delay: 0.1 }}>
-        {view === 'videos' ? <VideoLibrary /> : <Feed canInteract={me.can_interact} />}
+        {view === 'videos' ? <VideoLibrary />
+          : view === 'events' ? <EventsView canManage={me.is_admin || me.is_specialist} />
+          : <Feed canInteract={me.can_interact} isAdmin={me.is_admin || me.is_specialist} />}
       </motion.div>
     </>
   );
