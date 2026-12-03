@@ -42,7 +42,7 @@ const QuickLinksCard: React.FC<Props> = ({ links }) => (
               <span className={styles.linkArrow}>←</span>
             </motion.button>
             {i < links.length - 1 && (
-              <div style={{ height: 1, background: 'rgba(175, 85, 88,0.05)', margin: '0 12px' }} />
+              <div style={{ height: 1, background: 'rgba(190, 160, 136, 0.12)', margin: '0 12px' }} />
             )}
           </React.Fragment>
         ))}

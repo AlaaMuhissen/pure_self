@@ -22,9 +22,9 @@ import { DEFAULT_CURRENCY, normalizeCurrency } from '../../lib/currency';
 
 export const TYPE_META: Record<string, { label: string; icon: string; color: string }> = {
   video:   { label: 'فيديو',      icon: '🎬', color: '#6366f1' },
-  book:    { label: 'كتاب',       icon: '📖', color: '#711e26' },
+  book:    { label: 'كتاب',       icon: '📖', color: '#771122' },
   article: { label: 'مقال',       icon: '📝', color: '#d97706' },
-  session: { label: 'جلسة خاصة', icon: '🧘‍♀️', color: '#4f151b' },
+  session: { label: 'جلسة خاصة', icon: '🧘‍♀️', color: '#530c18' },
 };
 
 // ─────────────────────────────────────────

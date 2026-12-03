@@ -72,7 +72,7 @@ const PrivateSectionPage: React.FC = () => {
       {/* Ornament divider */}
       <div className={styles.ornament}>
         <div className={styles.ornLine} />
-        <span style={{ fontSize: 16, color: '#af5558', opacity: 1 }}>✦</span>
+        <span style={{ fontSize: 16, color: '#ac293f', opacity: 1 }}>✦</span>
         <div className={`${styles.ornLine} ${styles.ornLineRev}`} />
       </div>
 

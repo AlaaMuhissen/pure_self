@@ -28,26 +28,26 @@
   width: 100%;
   padding: 14px 48px 14px 50px;
   border-radius: 16px;
-  border: 1.5px solid rgba(132, 48, 56, 0.15);
+  border: 1.5px solid rgba(146, 16, 38, 0.15);
   background: rgba(255, 255, 255, 0.94);
   box-sizing: border-box;
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.95rem;
-  color: #612c31;
+  color: #751122;
   outline: none;
   direction: rtl;
   -webkit-appearance: none;
-  box-shadow: 0 2px 12px rgba(132, 48, 56, 0.06);
+  box-shadow: 0 2px 12px rgba(146, 16, 38, 0.06);
   transition: all 0.22s ease;
 }
 
 .searchInput:focus {
-  border-color: rgba(131, 83, 85, 0.45);
+  border-color: rgba(158, 35, 55, 0.45);
   background: white;
-  box-shadow: 0 0 0 4px rgba(132, 48, 56, 0.07), 0 2px 12px rgba(132, 48, 56, 0.08);
+  box-shadow: 0 0 0 4px rgba(146, 16, 38, 0.07), 0 2px 12px rgba(146, 16, 38, 0.08);
 }
 
-.searchInput::placeholder { color: #b17577; }
+.searchInput::placeholder { color: #b63b4f; }
 
 /* Spinning indicator inside search bar while searching */
 .searchSpinner {
@@ -57,8 +57,8 @@
   transform: translateY(-50%);
   width: 18px;
   height: 18px;
-  border: 2px solid rgba(132, 48, 56, 0.12);
-  border-top-color: #782e36;
+  border: 2px solid rgba(146, 16, 38, 0.12);
+  border-top-color: #860f23;
   border-radius: 50%;
   animation: searchSpin 0.7s linear infinite;
 }
@@ -79,13 +79,13 @@
   align-items: center;
   gap: 10px;
   background: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(79, 21, 27, 0.08);
+  border: 1px solid rgba(83, 12, 24, 0.08);
   border-radius: 20px;
 }
 
 .hintIcon  { font-size: 2.8rem; opacity: 0.22; }
-.hintTitle { font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #612c31; opacity: 0.38; }
-.hintSub   { font-size: 0.8rem; color: #945558; opacity: 0.6; }
+.hintTitle { font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #751122; opacity: 0.38; }
+.hintSub   { font-size: 0.8rem; color: #8f3040; opacity: 0.6; }
 
 /* ─────────────────────────────────────────
    Results count
@@ -94,7 +94,7 @@
 .count {
   font-size: 0.78rem;
   font-weight: 700;
-  color: #b17577;
+  color: #b63b4f;
   margin-bottom: 12px;
   padding: 0 4px;
   display: flex;
@@ -103,7 +103,7 @@
 }
 
 .count strong {
-  color: #782e36;
+  color: #860f23;
   font-family: 'Amiri', serif;
   font-size: 1rem;
 }
@@ -114,16 +114,16 @@
 
 .card {
   background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(132, 48, 56, 0.1);
+  border: 1px solid rgba(146, 16, 38, 0.1);
   border-radius: 18px;
-  box-shadow: 0 2px 12px rgba(132, 48, 56, 0.05);
+  box-shadow: 0 2px 12px rgba(146, 16, 38, 0.05);
   overflow: hidden;
   transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .card:hover {
-  box-shadow: 0 4px 20px rgba(132, 48, 56, 0.1);
-  border-color: rgba(132, 48, 56, 0.18);
+  box-shadow: 0 4px 20px rgba(146, 16, 38, 0.1);
+  border-color: rgba(146, 16, 38, 0.18);
 }
 
 .cardTop {
@@ -140,8 +140,8 @@
   border-radius: 14px;
   object-fit: cover;
   flex-shrink: 0;
-  border: 1.5px solid rgba(132, 48, 56, 0.12);
-  box-shadow: 0 2px 8px rgba(132, 48, 56, 0.1);
+  border: 1.5px solid rgba(146, 16, 38, 0.12);
+  box-shadow: 0 2px 8px rgba(146, 16, 38, 0.1);
 }
 
 /* Avatar — initial fallback */
@@ -149,7 +149,7 @@
   width: 50px;
   height: 50px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #782e36, #b17577);
+  background: linear-gradient(135deg, #860f23, #b63b4f);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -158,21 +158,21 @@
   font-weight: 700;
   color: white;
   flex-shrink: 0;
-  border: 1.5px solid rgba(132, 48, 56, 0.18);
+  border: 1.5px solid rgba(146, 16, 38, 0.18);
 }
 
 .userInfo    { flex: 1; min-width: 0; }
-.userName    { font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #612c31; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.userEmail   { font-size: 0.72rem; color: #b17577; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
-.userUsername { font-size: 0.68rem; color: #b17577; margin-top: 1px; }
+.userName    { font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #751122; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.userEmail   { font-size: 0.72rem; color: #b63b4f; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.userUsername { font-size: 0.68rem; color: #b63b4f; margin-top: 1px; }
 
 .badges    { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; flex-shrink: 0; }
 .roleBadge { font-size: 0.62rem; font-weight: 800; padding: 3px 9px; border-radius: 100px; white-space: nowrap; }
 .subBadge  { font-size: 0.62rem; font-weight: 800; padding: 3px 9px; border-radius: 100px; white-space: nowrap; }
 .subOn     { background: rgba(5, 150, 105, 0.08);  color: #059669; border: 1px solid rgba(5, 150, 105, 0.18); }
-.subOff    { background: rgba(150, 85, 87, 0.08); color: #945558; border: 1px solid rgba(150, 85, 87, 0.18); }
+.subOff    { background: rgba(190, 160, 136, 0.19); color: #8f3040; border: 1px solid rgba(190, 160, 136, 0.42); }
 
-.divider { height: 1px; background: rgba(132, 48, 56, 0.06); margin: 0 16px; }
+.divider { height: 1px; background: rgba(190, 160, 136, 0.14); margin: 0 16px; }
 
 .actions {
   padding: 11px 16px;
@@ -183,7 +183,7 @@
   flex-wrap: wrap;
 }
 
-.joinedDate { font-size: 0.68rem; color: #b17577; font-weight: 600; }
+.joinedDate { font-size: 0.68rem; color: #b63b4f; font-weight: 600; }
 
 /* Subscription toggle button */
 .toggleBtn {
@@ -201,19 +201,19 @@
   white-space: nowrap;
 }
 
-.toggleOn  { background: linear-gradient(135deg, #782e36, #b17577); color: white; box-shadow: 0 3px 10px rgba(132, 48, 56, 0.2); }
-.toggleOn:hover:not(:disabled)  { box-shadow: 0 5px 16px rgba(132, 48, 56, 0.3); transform: translateY(-1px); }
-.toggleOff { background: rgba(132, 48, 56, 0.06); color: #782e36; border-color: rgba(132, 48, 56, 0.15); }
-.toggleOff:hover:not(:disabled) { background: rgba(132, 48, 56, 0.11); }
+.toggleOn  { background: linear-gradient(135deg, #860f23, #b63b4f); color: white; box-shadow: 0 3px 10px rgba(146, 16, 38, 0.2); }
+.toggleOn:hover:not(:disabled)  { box-shadow: 0 5px 16px rgba(146, 16, 38, 0.3); transform: translateY(-1px); }
+.toggleOff { background: rgba(190, 160, 136, 0.14); color: #860f23; border-color: rgba(190, 160, 136, 0.36); }
+.toggleOff:hover:not(:disabled) { background: rgba(190, 160, 136, 0.26); }
 .toggleBtn:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important; }
 
 /* Access panel button */
 .accessBtn {
   padding: 9px 16px;
   border-radius: 11px;
-  border: 1.5px solid rgba(131, 83, 85, 0.16);
-  background: rgba(255, 241, 236, 0.75);
-  color: #782e36;
+  border: 1.5px solid rgba(158, 35, 55, 0.16);
+  background: rgba(253, 245, 238, 0.75);
+  color: #860f23;
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.8rem;
   font-weight: 800;
@@ -221,16 +221,16 @@
   transition: all 0.18s ease;
 }
 
-.accessBtn:hover { background: rgba(132, 48, 56, 0.08); }
+.accessBtn:hover { background: rgba(190, 160, 136, 0.19); }
 
 /* ─────────────────────────────────────────
    Content access panel (expandable)
 ───────────────────────────────────────── */
 
 .accessPanel {
-  border-top: 1px solid rgba(132, 48, 56, 0.07);
+  border-top: 1px solid rgba(146, 16, 38, 0.07);
   padding: 12px 16px 16px;
-  background: rgba(255, 241, 236, 0.58);
+  background: rgba(253, 245, 238, 0.58);
   overflow: hidden;
 }
 
@@ -238,7 +238,7 @@
   font-family: 'Amiri', serif;
   font-size: 0.98rem;
   font-weight: 700;
-  color: #612c31;
+  color: #751122;
   margin-bottom: 10px;
 }
 
@@ -248,21 +248,21 @@
   justify-content: space-between;
   gap: 10px;
   padding: 10px 0;
-  border-top: 1px solid rgba(79, 21, 27, 0.06);
+  border-top: 1px solid rgba(83, 12, 24, 0.06);
 }
 
 .contentRow:first-of-type { border-top: none; }
 
 .contentInfo  { min-width: 0; }
-.contentTitle { font-size: 0.84rem; font-weight: 800; color: #612c31; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.contentMeta  { font-size: 0.7rem; color: #b17577; margin-top: 2px; }
+.contentTitle { font-size: 0.84rem; font-weight: 800; color: #751122; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.contentMeta  { font-size: 0.7rem; color: #b63b4f; margin-top: 2px; }
 
 /* Grant/revoke toggle */
 .contentToggle {
   border: none;
   border-radius: 999px;
   padding: 8px 13px;
-  background: linear-gradient(135deg, #782e36, #b17577);
+  background: linear-gradient(135deg, #860f23, #b63b4f);
   color: white;
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.72rem;

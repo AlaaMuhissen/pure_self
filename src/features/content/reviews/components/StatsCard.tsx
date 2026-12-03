@@ -35,7 +35,7 @@ const StatsCard: React.FC<Props> = ({ stats, reviews }) => {
   if (stats.review_count === 0) {
     return (
       <div className={styles.statsCard}>
-        <div style={{ textAlign: 'center', color: '#b17577', fontSize: '0.875rem', padding: '8px 0' }}>
+        <div style={{ textAlign: 'center', color: '#b63b4f', fontSize: '0.875rem', padding: '8px 0' }}>
           لا توجد تقييمات بعد
         </div>
       </div>

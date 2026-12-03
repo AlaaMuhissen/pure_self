@@ -80,7 +80,7 @@ const ReportDrawer: React.FC<Props> = ({ open, details, loading, onClose }) => (
               ))}
             </div>
           ) : !details ? (
-            <div style={{ padding: '48px 24px', textAlign: 'center', color: '#945558', fontSize: '0.875rem' }}>
+            <div style={{ padding: '48px 24px', textAlign: 'center', color: '#8f3040', fontSize: '0.875rem' }}>
               لا يوجد تفاصيل.
             </div>
           ) : (

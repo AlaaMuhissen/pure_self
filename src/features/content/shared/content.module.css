@@ -26,7 +26,7 @@
 .root {
   direction: rtl;
   font-family: 'Noto Naskh Arabic', serif;
-  background: #fff1ec;
+  background: #f6ebe1;
   min-height: 100dvh;
   padding: clamp(20px, 5vw, 40px) clamp(16px, 4vw, 24px);
   padding-bottom: max(env(safe-area-inset-bottom, 0px), 100px);
@@ -45,14 +45,14 @@
   gap: 8px;
   padding: 12px 24px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #835355 0%, #d8b9af 100%);
+  background: linear-gradient(135deg, #9e2337 0%, #d6c2b1 100%);
   color: white;
   border: none;
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.875rem;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(131, 83, 85, 0.28);
+  box-shadow: 0 4px 16px rgba(158, 35, 55, 0.28);
   transition: all 0.22s ease;
   position: relative;
   overflow: hidden;
@@ -68,7 +68,7 @@
 }
 
 .btnPrimary:hover:not(:disabled) {
-  box-shadow: 0 6px 24px rgba(131, 83, 85, 0.38);
+  box-shadow: 0 6px 24px rgba(158, 35, 55, 0.38);
   transform: translateY(-1px);
 }
 
@@ -86,9 +86,9 @@
   gap: 7px;
   padding: 11px 20px;
   border-radius: 14px;
-  background: rgba(255, 241, 236, 0.8);
-  color: #431217;
-  border: 1.5px solid rgba(131, 83, 85, 0.2);
+  background: rgba(253, 245, 238, 0.8);
+  color: #470a14;
+  border: 1.5px solid rgba(158, 35, 55, 0.2);
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.875rem;
   font-weight: 700;
@@ -97,8 +97,8 @@
 }
 
 .btnOutline:hover {
-  background: rgba(131, 83, 85, 0.06);
-  border-color: rgba(131, 83, 85, 0.35);
+  background: rgba(190, 160, 136, 0.14);
+  border-color: rgba(158, 35, 55, 0.35);
 }
 
 /* WhatsApp purchase button */
@@ -138,9 +138,9 @@
   transition: all 0.18s ease;
 }
 
-.btnXsEdit   { background: rgba(131, 83, 85, 0.1);  color: #835355; }
+.btnXsEdit   { background: rgba(190, 160, 136, 0.24);  color: #9e2337; }
 .btnXsDelete { background: rgba(239, 68, 68, 0.08);  color: #dc2626; }
-.btnXsEdit:hover   { background: rgba(131, 83, 85, 0.18); }
+.btnXsEdit:hover   { background: rgba(190, 160, 136, 0.42); }
 .btnXsDelete:hover { background: rgba(239, 68, 68, 0.15); }
 .btnXs:disabled    { opacity: 0.5; cursor: not-allowed; }
 
@@ -169,8 +169,8 @@
 ───────────────────────────────────────── */
 
 .reviewCard {
-  background: rgba(255, 241, 236, 0.5);
-  border: 1px solid rgba(131, 83, 85, 0.08);
+  background: rgba(253, 245, 238, 0.5);
+  border: 1px solid rgba(158, 35, 55, 0.08);
   border-radius: 16px;
   padding: 16px 18px;
   display: flex;
@@ -180,8 +180,8 @@
 
 /* Highlighted card for the current user's own review */
 .reviewCardMine {
-  border-color: rgba(131, 83, 85, 0.25);
-  background: rgba(255, 241, 236, 0.6);
+  border-color: rgba(158, 35, 55, 0.25);
+  background: rgba(253, 245, 238, 0.6);
 }
 
 .reviewHeader {
@@ -192,13 +192,13 @@
   flex-wrap: wrap;
 }
 
-.reviewerName { font-weight: 700; color: #431217; font-size: 0.9rem; }
+.reviewerName { font-weight: 700; color: #470a14; font-size: 0.9rem; }
 
 /* "أنتِ" pill shown next to own review name */
 .reviewerYou {
   font-size: 0.7rem;
-  background: rgba(131, 83, 85, 0.1);
-  color: #835355;
+  background: rgba(190, 160, 136, 0.24);
+  color: #9e2337;
   padding: 2px 8px;
   border-radius: 100px;
   font-weight: 700;
@@ -206,8 +206,8 @@
   vertical-align: middle;
 }
 
-.reviewDate    { font-size: 0.75rem; color: #b17577; white-space: nowrap; }
-.reviewComment { color: #431217; font-size: 0.9rem; line-height: 1.75; white-space: pre-wrap; }
+.reviewDate    { font-size: 0.75rem; color: #b63b4f; white-space: nowrap; }
+.reviewComment { color: #470a14; font-size: 0.9rem; line-height: 1.75; white-space: pre-wrap; }
 .reviewActions { display: flex; gap: 6px; }
 
 /* ─────────────────────────────────────────
@@ -216,8 +216,8 @@
 ───────────────────────────────────────── */
 
 .reviewForm {
-  background: rgba(255, 241, 236, 0.6);
-  border: 1px solid rgba(131, 83, 85, 0.12);
+  background: rgba(253, 245, 238, 0.6);
+  border: 1px solid rgba(158, 35, 55, 0.12);
   border-radius: 18px;
   padding: 20px;
   display: flex;
@@ -229,19 +229,19 @@
   font-family: 'Amiri', serif;
   font-size: 1rem;
   font-weight: 700;
-  color: #431217;
+  color: #470a14;
 }
 
 .reviewTextarea {
   width: 100%;
   min-height: 80px;
   resize: vertical;
-  border: 1.5px solid rgba(131, 83, 85, 0.18);
+  border: 1.5px solid rgba(158, 35, 55, 0.18);
   border-radius: 12px;
   padding: 12px;
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.9rem;
-  color: #431217;
+  color: #470a14;
   background: rgba(255, 255, 255, 0.8);
   box-sizing: border-box;
   direction: rtl;
@@ -249,7 +249,7 @@
   transition: border-color 0.2s ease;
 }
 
-.reviewTextarea:focus { border-color: rgba(131, 83, 85, 0.45); }
+.reviewTextarea:focus { border-color: rgba(158, 35, 55, 0.45); }
 
 .reviewFormActions { display: flex; gap: 8px; flex-wrap: wrap; }
 
@@ -281,7 +281,7 @@
 /* Character counter below textarea */
 .charCount {
   font-size: 0.72rem;
-  color: #d8b9af;
+  color: #d6c2b1;
   text-align: left;
 }
 
@@ -293,9 +293,9 @@
   border-radius: 10px;
   background: linear-gradient(
     90deg,
-    rgba(131, 83, 85, 0.05) 25%,
-    rgba(131, 83, 85, 0.09) 50%,
-    rgba(131, 83, 85, 0.05) 75%
+    rgba(158, 35, 55, 0.05) 25%,
+    rgba(158, 35, 55, 0.09) 50%,
+    rgba(158, 35, 55, 0.05) 75%
   );
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite;
@@ -309,7 +309,7 @@
 
 .emptyState {
   text-align: center;
-  color: #b17577;
+  color: #b63b4f;
   font-size: 0.875rem;
   padding: 20px 0;
 }
@@ -329,7 +329,7 @@
   flex: 1;
   height: 6px;
   border-radius: 99px;
-  background: rgba(131, 83, 85, 0.1);
+  background: rgba(190, 160, 136, 0.24);
   overflow: hidden;
 }
 

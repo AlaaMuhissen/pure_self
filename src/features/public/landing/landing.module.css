@@ -22,10 +22,10 @@
 ───────────────────────────────────────── */
 
 .root {
-  --ink: #4f151b;
-  --body: #612c31;
-  --muted: #7f333a;
-  --line: rgba(132, 48, 56, 0.14);
+  --ink: #530c18;
+  --body: #751122;
+  --muted: #901025;
+  --line: rgba(146, 16, 38, 0.14);
   --paper: rgba(255, 255, 255, 0.72);
 
   position: relative;
@@ -101,14 +101,14 @@
   align-items: center;
   gap: 14px;
   padding: 8px 0 4px;
-  color: #52161c;
+  color: #560c19;
   line-height: 1;
 }
 
 .heroBrand > svg {
   width: 18px;
   height: 18px;
-  fill: #af5558;
+  fill: #ac293f;
 }
 
 .heroTagline {
@@ -118,7 +118,7 @@
   font-family: 'Amiri', serif;
   font-size: clamp(1.05rem, 4.4vw, 1.3rem);
   font-weight: 400;
-  color: #835355;
+  color: #9e2337;
   line-height: 1.6;
 }
 
@@ -127,11 +127,11 @@
   content: '';
   width: clamp(28px, 10vw, 56px);
   height: 1px;
-  background: linear-gradient(90deg, transparent, #c7a89f);
+  background: linear-gradient(90deg, transparent, #c5b1a1);
 }
 
 .heroTagline::after {
-  background: linear-gradient(270deg, transparent, #c7a89f);
+  background: linear-gradient(270deg, transparent, #c5b1a1);
 }
 
 .heroLead {
@@ -175,31 +175,31 @@
 .btnPrimary {
   border: none;
   color: #fff;
-  background: linear-gradient(135deg, #782e36 0%, #88373f 100%);
-  box-shadow: 0 10px 30px rgba(120, 46, 54, 0.3);
+  background: linear-gradient(135deg, #860f23 0%, #9b1128 100%);
+  box-shadow: 0 10px 30px rgba(134, 15, 35, 0.3);
   transition: box-shadow 0.3s ease;
 }
 
 .btnPrimary:hover {
-  box-shadow: 0 14px 40px rgba(120, 46, 54, 0.4);
+  box-shadow: 0 14px 40px rgba(134, 15, 35, 0.4);
 }
 
 .btnSecondary {
-  color: #782e36;
+  color: #860f23;
   background: var(--paper);
-  border: 1.5px solid rgba(120, 46, 54, 0.3);
+  border: 1.5px solid rgba(134, 15, 35, 0.3);
   backdrop-filter: blur(12px);
   transition: border-color 0.3s ease, background 0.3s ease;
 }
 
 .btnSecondary:hover {
-  border-color: rgba(120, 46, 54, 0.55);
+  border-color: rgba(134, 15, 35, 0.55);
   background: #fff;
 }
 
 .btnPrimary:focus-visible,
 .btnSecondary:focus-visible {
-  outline: 2px solid #4f151b;
+  outline: 2px solid #530c18;
   outline-offset: 3px;
 }
 
@@ -237,12 +237,12 @@
   height: auto;
   transform-origin: 50% 0;
   backdrop-filter: none;
-  box-shadow: 0 -10px 30px rgba(120, 46, 54, 0.08);
+  box-shadow: 0 -10px 30px rgba(134, 15, 35, 0.08);
 }
 
 .pathsStack > .path:nth-child(1) { top: 36px; background: #fff; }
-.pathsStack > .path:nth-child(2) { top: 52px; background: #fcf4f1; }
-.pathsStack > .path:nth-child(3) { top: 68px; background: linear-gradient(160deg, #f3e5e1, #fff 70%); }
+.pathsStack > .path:nth-child(2) { top: 52px; background: #fbf6f2; }
+.pathsStack > .path:nth-child(3) { top: 68px; background: linear-gradient(160deg, #f2e9e2, #fff 70%); }
 
 @media (min-width: 820px) {
   .pathsGrid {
@@ -275,12 +275,12 @@ a.path {
 }
 
 a.path:hover {
-  border-color: rgba(120, 46, 54, 0.32);
-  box-shadow: 0 18px 44px rgba(120, 46, 54, 0.1);
+  border-color: rgba(134, 15, 35, 0.32);
+  box-shadow: 0 18px 44px rgba(134, 15, 35, 0.1);
 }
 
 a.path:focus-visible {
-  outline: 2px solid #4f151b;
+  outline: 2px solid #530c18;
   outline-offset: 3px;
 }
 
@@ -289,7 +289,7 @@ a.path:focus-visible {
 }
 
 .pathCommunity {
-  background: linear-gradient(160deg, rgba(120, 46, 54, 0.1), rgba(255, 255, 255, 0.7) 70%);
+  background: linear-gradient(160deg, rgba(190, 160, 136, 0.24), rgba(255, 255, 255, 0.7) 70%);
 }
 
 .pathTitle {
@@ -316,13 +316,13 @@ a.path:focus-visible {
   font-family: 'Amiri', serif;
   font-size: 1.08rem;
   font-weight: 700;
-  color: #782e36;
+  color: #860f23;
   text-decoration: underline;
-  text-decoration-color: rgba(120, 46, 54, 0.35);
+  text-decoration-color: rgba(134, 15, 35, 0.35);
   text-underline-offset: 6px;
 }
 
-a.pathLink:hover { text-decoration-color: #782e36; }
+a.pathLink:hover { text-decoration-color: #860f23; }
 
 /* Newest library items */
 .latestLabel {
@@ -353,10 +353,10 @@ a.pathLink:hover { text-decoration-color: #782e36; }
   transition: background 0.2s ease;
 }
 
-.latestItem:hover { background: rgba(120, 46, 54, 0.05); }
+.latestItem:hover { background: rgba(190, 160, 136, 0.12); }
 
 .latestItem:focus-visible {
-  outline: 2px solid #4f151b;
+  outline: 2px solid #530c18;
   outline-offset: 2px;
 }
 
@@ -392,7 +392,7 @@ a.pathLink:hover { text-decoration-color: #782e36; }
   height: 18px;
   margin: 14px 0;
   border-radius: 8px;
-  background: linear-gradient(90deg, rgba(120, 46, 54, 0.07), rgba(120, 46, 54, 0.13), rgba(120, 46, 54, 0.07));
+  background: linear-gradient(90deg, rgba(190, 160, 136, 0.17), rgba(190, 160, 136, 0.31), rgba(190, 160, 136, 0.17));
   background-size: 200% 100%;
   animation: shimmer 1.4s ease-in-out infinite;
 }
@@ -420,7 +420,7 @@ a.pathLink:hover { text-decoration-color: #782e36; }
   border-radius: 50%;
   object-fit: cover;
   border: 2px solid #fff;
-  box-shadow: 0 2px 8px rgba(120, 46, 54, 0.15);
+  box-shadow: 0 2px 8px rgba(134, 15, 35, 0.15);
 }
 
 .faceWrap {
@@ -434,8 +434,8 @@ a.pathLink:hover { text-decoration-color: #782e36; }
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  background: #e8d5d0;
-  color: #4f151b;
+  background: #e7dbd1;
+  color: #530c18;
   font-family: 'Amiri', serif;
   font-weight: 700;
   font-size: 0.95rem;
@@ -508,7 +508,7 @@ a.pathLink:hover { text-decoration-color: #782e36; }
   position: absolute;
   width: 94%;
   height: 94%;
-  border: 2px solid rgba(120, 46, 54, 0.14);
+  border: 2px solid rgba(134, 15, 35, 0.14);
   border-radius: 42% 58% 46% 54% / 48% 42% 58% 52%;
   transform: rotate(-24deg);
 }
@@ -519,7 +519,7 @@ a.pathLink:hover { text-decoration-color: #782e36; }
   height: 88%;
   border-radius: 999px 999px 34px 34px;
   border: 3px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 0 24px 60px rgba(120, 46, 54, 0.14);
+  box-shadow: 0 24px 60px rgba(134, 15, 35, 0.14);
   overflow: hidden;
 }
 
@@ -539,7 +539,7 @@ a.pathLink:hover { text-decoration-color: #782e36; }
   border-radius: 999px;
   background: #fff;
   border: 1px solid var(--line);
-  box-shadow: 0 10px 30px rgba(120, 46, 54, 0.14);
+  box-shadow: 0 10px 30px rgba(134, 15, 35, 0.14);
   font-weight: 700;
   color: var(--ink);
 }
@@ -573,7 +573,7 @@ a.pathLink:hover { text-decoration-color: #782e36; }
 .bioQuote {
   margin: 0;
   padding: 4px 22px 4px 0;
-  border-right: 3px solid #782e36;
+  border-right: 3px solid #860f23;
   font-family: 'Amiri', serif;
   font-size: clamp(1.15rem, 4vw, 1.3rem);
   font-weight: 700;
@@ -586,7 +586,7 @@ a.pathLink:hover { text-decoration-color: #782e36; }
   font-family: 'Amiri', serif;
   font-size: clamp(1.3rem, 4.5vw, 1.6rem);
   font-weight: 700;
-  color: #782e36;
+  color: #860f23;
 }
 
 /* ─────────────────────────────────────────
@@ -629,7 +629,7 @@ a.pathLink:hover { text-decoration-color: #782e36; }
   align-items: center;
   justify-content: center;
   font-size: 1.4rem;
-  background: rgba(120, 46, 54, 0.08);
+  background: rgba(190, 160, 136, 0.19);
 }
 
 .whyTitle {
@@ -665,7 +665,7 @@ a.pathLink:hover { text-decoration-color: #782e36; }
   font-size: clamp(1.6rem, 5.4vw, 2.4rem);
   font-weight: 700;
   line-height: 1.75;
-  color: #782e36;
+  color: #860f23;
 }
 
 
@@ -752,3 +752,69 @@ a.pathLink:hover { text-decoration-color: #782e36; }
   .closingBtn { margin-top: 28px; }
   .footerCopy { margin-top: 36px; }
 }
+
+/* ─────────────────────────────────────────
+   10. Strong burgundy blocks
+   The hero and the quote sit on deep wine, like the dark tiles of the
+   Lubna Space logo, with blush lettering. Everything else stays light.
+───────────────────────────────────────── */
+
+.hero {
+  position: relative;
+  color: #faeee4;
+  background:
+    radial-gradient(120% 70% at 50% 0%, rgba(176, 20, 46, 0.45), transparent 60%),
+    radial-gradient(90% 60% at 50% 110%, rgba(30, 2, 7, 0.7), transparent 70%),
+    linear-gradient(170deg, #4c0b16 0%, #3b0811 55%, #2a040b 100%);
+  border-radius: 0 0 36px 36px;
+  overflow: hidden;
+}
+
+/* Fine light lines, like the logo's paper texture */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 20%, rgba(250, 238, 228, 0.08), transparent 40%);
+  pointer-events: none;
+}
+
+.hero .heroBrand { color: #faeee4; }
+.hero .heroBrand > svg { fill: #e4c5ac; }
+.hero .heroTagline { color: #edd8c6; }
+.hero .heroTagline::before { background: linear-gradient(90deg, transparent, rgba(237, 216, 198, 0.7)); }
+.hero .heroTagline::after { background: linear-gradient(270deg, transparent, rgba(237, 216, 198, 0.7)); }
+.hero .heroLead { color: rgba(250, 238, 228, 0.88); }
+
+/* On wine: a blush button with wine text, and a light outline one */
+.hero .btnPrimary {
+  color: #4c0b16;
+  background: linear-gradient(135deg, #faeee4 0%, #f1dcca 100%);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.hero .btnSecondary {
+  color: #faeee4;
+  background: transparent;
+  border-color: rgba(250, 238, 228, 0.5);
+  backdrop-filter: none;
+}
+
+.hero .btnSecondary:hover {
+  background: rgba(250, 238, 228, 0.1);
+  border-color: #faeee4;
+}
+
+.hero .btnPrimary:focus-visible,
+.hero .btnSecondary:focus-visible { outline-color: #faeee4; }
+
+.quote {
+  margin: 0 clamp(12px, 4vw, 32px);
+  border-radius: 36px;
+  background:
+    radial-gradient(100% 80% at 50% 0%, rgba(176, 20, 46, 0.35), transparent 65%),
+    linear-gradient(165deg, #560c19 0%, #3b0811 100%);
+  box-shadow: 0 24px 60px rgba(59, 8, 17, 0.3);
+}
+
+.quoteText { color: #faeee4; }

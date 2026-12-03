@@ -13,7 +13,7 @@
   direction: rtl;
   font-family: 'Noto Naskh Arabic', serif;
   min-height: 100dvh;
-  background: #fcf3f0;
+  background: #fbf5f1;
   padding: clamp(20px, 5vw, 40px) clamp(16px, 4vw, 24px);
   padding-top: 64px;
   padding-bottom: max(env(safe-area-inset-bottom, 0px), 100px);
@@ -35,8 +35,8 @@
   .header { flex-direction: row; align-items: flex-start; justify-content: space-between; }
 }
 
-.title    { font-family: 'Amiri', serif; font-size: clamp(1.7rem, 6vw, 2.4rem); font-weight: 700; color: #321518; line-height: 1.1; }
-.subtitle { font-size: 0.875rem; color: #965557; margin-top: 4px; }
+.title    { font-family: 'Amiri', serif; font-size: clamp(1.7rem, 6vw, 2.4rem); font-weight: 700; color: #3b0811; line-height: 1.1; }
+.subtitle { font-size: 0.875rem; color: #912f40; margin-top: 4px; }
 
 .headerActions { display: flex; gap: 10px; flex-shrink: 0; justify-content: center; padding: 40px; }
 
@@ -44,16 +44,16 @@
 .btnNew {
   display: inline-flex; align-items: center; gap: 7px;
   padding: 11px 20px; border-radius: 14px;
-  background: linear-gradient(135deg, #af5558 0%, #9b494c 100%);
+  background: linear-gradient(135deg, #ac293f 0%, #b91530 100%);
   color: white; border: none;
   font-size: 0.82rem; font-weight: 700;
   font-family: 'Noto Naskh Arabic', serif; cursor: pointer;
-  box-shadow: 0 4px 16px rgba(175, 85, 88, 0.28);
+  box-shadow: 0 4px 16px rgba(172, 41, 63, 0.28);
   transition: all 0.22s ease; white-space: nowrap;
   position: relative; overflow: hidden;
 }
 .btnNew::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 60%); pointer-events: none; }
-.btnNew:hover  { box-shadow: 0 6px 24px rgba(175, 85, 88,0.38); transform: translateY(-1px); }
+.btnNew:hover  { box-shadow: 0 6px 24px rgba(172, 41, 63,0.38); transform: translateY(-1px); }
 
 /* ─── Error ─── */
 .error {
@@ -69,14 +69,14 @@
 .summaryPill {
   padding: 6px 14px; border-radius: 100px;
   font-size: 0.72rem; font-weight: 700;
-  background: rgba(252, 243, 240, 0.7);
-  border: 1px solid rgba(175, 85, 88, 0.1);
-  color: #833a42;
+  background: rgba(251, 245, 241, 0.7);
+  border: 1px solid rgba(172, 41, 63, 0.1);
+  color: #991128;
 }
 
 .summaryPill strong {
   font-family: 'Amiri', serif; font-size: 0.9rem;
-  color: #af5558; margin-left: 4px;
+  color: #ac293f; margin-left: 4px;
 }
 
 /* ─── Filter chips ─── */
@@ -99,15 +99,15 @@
 
 .chipInactive {
   background: rgba(255, 255, 255, 0.7);
-  color: #965557;
-  border-color: rgba(175, 85, 88, 0.12);
+  color: #912f40;
+  border-color: rgba(172, 41, 63, 0.12);
 }
-.chipInactive:hover { background: rgba(175, 85, 88,0.06); border-color: rgba(175, 85, 88,0.25); color: #af5558; }
+.chipInactive:hover { background: rgba(190, 160, 136, 0.14); border-color: rgba(172, 41, 63,0.25); color: #ac293f; }
 
 .chipActive {
-  background: linear-gradient(135deg, #af5558 0%, #9b494c 100%);
+  background: linear-gradient(135deg, #ac293f 0%, #b91530 100%);
   color: white;
-  box-shadow: 0 3px 12px rgba(175, 85, 88, 0.3);
+  box-shadow: 0 3px 12px rgba(172, 41, 63, 0.3);
 }
 
 /* ─── Card list ─── */
@@ -116,12 +116,12 @@
 /* ─── Booking card ─── */
 .card {
   background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(175, 85, 88, 0.08);
+  border: 1px solid rgba(172, 41, 63, 0.08);
   border-radius: 22px; overflow: hidden;
-  box-shadow: 0 2px 12px rgba(175, 85, 88, 0.05);
+  box-shadow: 0 2px 12px rgba(172, 41, 63, 0.05);
   transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
-.card:hover { box-shadow: 0 8px 32px rgba(175, 85, 88,0.1); border-color: rgba(175, 85, 88,0.15); }
+.card:hover { box-shadow: 0 8px 32px rgba(172, 41, 63,0.1); border-color: rgba(172, 41, 63,0.15); }
 
 .cardTop {
   display: flex; align-items: flex-start; gap: 14px;
@@ -131,8 +131,8 @@
 .avatar {
   width: 56px; height: 56px; border-radius: 16px;
   object-fit: cover; flex-shrink: 0;
-  border: 1.5px solid rgba(175, 85, 88, 0.12);
-  box-shadow: 0 2px 10px rgba(175, 85, 88, 0.1);
+  border: 1.5px solid rgba(172, 41, 63, 0.12);
+  box-shadow: 0 2px 10px rgba(172, 41, 63, 0.1);
 }
 
 .infoTop {
@@ -143,7 +143,7 @@
 
 .name {
   font-family: 'Amiri', serif;
-  font-size: 1.05rem; font-weight: 700; color: #321518; line-height: 1.2;
+  font-size: 1.05rem; font-weight: 700; color: #3b0811; line-height: 1.2;
 }
 
 .statusPill {
@@ -156,14 +156,14 @@
 .statusDot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
 
 .datetime {
-  font-size: 0.8rem; color: #833a42; font-weight: 600;
+  font-size: 0.8rem; color: #991128; font-weight: 600;
   display: flex; flex-wrap: wrap; gap: 4px; align-items: center;
 }
 
 .datetimeSep { opacity: 0.4; }
 
 .bookingId {
-  font-size: 0.68rem; color: #b97c7e; font-weight: 600;
+  font-size: 0.68rem; color: #c43a51; font-weight: 600;
   font-variant-numeric: tabular-nums; letter-spacing: 0.03em; margin-top: 4px;
 }
 
@@ -178,7 +178,7 @@
 }
 
 /* ─── Card divider + actions ─── */
-.cardDivider { height: 1px; background: rgba(175, 85, 88, 0.07); margin: 14px 0 0; }
+.cardDivider { height: 1px; background: rgba(190, 160, 136, 0.17); margin: 14px 0 0; }
 
 .cardActions {
   display: flex; align-items: center; gap: 8px;
@@ -187,10 +187,10 @@
 
 .actionDetails {
   padding: 9px 16px; border-radius: 12px;
-  border: 1.5px solid rgba(175, 85, 88, 0.12);
-  background: rgba(252, 243, 240, 0.5);
+  border: 1.5px solid rgba(172, 41, 63, 0.12);
+  background: rgba(251, 245, 241, 0.5);
   font-family: 'Noto Naskh Arabic', serif;
-  font-size: 0.78rem; font-weight: 700; color: #965557;
+  font-size: 0.78rem; font-weight: 700; color: #912f40;
   cursor: pointer; text-decoration: none;
 }
 
@@ -208,7 +208,7 @@
 /* ─── Skeleton ─── */
 .skelCard {
   background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(175, 85, 88, 0.07);
+  border: 1px solid rgba(172, 41, 63, 0.07);
   border-radius: 22px; padding: 18px;
   display: flex; gap: 14px; align-items: flex-start;
 }
@@ -217,9 +217,9 @@
   border-radius: 10px;
   background: linear-gradient(
     90deg,
-    rgba(175, 85, 88, 0.06) 25%,
-    rgba(175, 85, 88, 0.10) 50%,
-    rgba(175, 85, 88, 0.06) 75%
+    rgba(172, 41, 63, 0.06) 25%,
+    rgba(172, 41, 63, 0.10) 50%,
+    rgba(172, 41, 63, 0.06) 75%
   );
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite;
@@ -230,7 +230,7 @@
 /* ─── Empty state ─── */
 .empty {
   background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(175, 85, 88, 0.08);
+  border: 1px solid rgba(172, 41, 63, 0.08);
   border-radius: 22px;
   padding: clamp(48px, 10vw, 72px) 24px;
   text-align: center;
@@ -238,5 +238,5 @@
 }
 
 .emptyIcon  { font-size: 3rem; opacity: 0.3; }
-.emptyTitle { font-family: 'Amiri', serif; font-size: 1.2rem; font-weight: 700; color: #321518; opacity: 0.5; }
-.emptySub   { font-size: 0.85rem; color: #965557; opacity: 0.65; line-height: 1.65; max-width: 28ch; }
+.emptyTitle { font-family: 'Amiri', serif; font-size: 1.2rem; font-weight: 700; color: #3b0811; opacity: 0.5; }
+.emptySub   { font-size: 0.85rem; color: #912f40; opacity: 0.65; line-height: 1.65; max-width: 28ch; }

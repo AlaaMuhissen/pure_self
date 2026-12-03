@@ -20,9 +20,9 @@ import styles from '../users.module.css';
 import ContentAccessPanel from './ContentAccessPanel';
 
 const ROLE_META: Record<string, { label: string; bg: string; color: string }> = {
-  admin:      { label: 'مديرة',  bg: 'rgba(79, 21, 27,0.1)',    color: '#4f151b' },
-  specialist: { label: 'مختصة', bg: 'rgba(113, 30, 38,0.09)',  color: '#711e26' },
-  user:       { label: 'عضوة',  bg: 'rgba(150, 85, 87,0.09)', color: '#945558' },
+  admin:      { label: 'مديرة',  bg: 'rgba(83, 12, 24,0.1)',    color: '#530c18' },
+  specialist: { label: 'مختصة', bg: 'rgba(119, 17, 34,0.09)',  color: '#771122' },
+  user:       { label: 'عضوة',  bg: 'rgba(145, 47, 64,0.09)', color: '#8f3040' },
 };
 
 interface Props {

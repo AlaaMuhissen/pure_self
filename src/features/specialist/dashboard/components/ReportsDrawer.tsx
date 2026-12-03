@@ -109,7 +109,7 @@ const ReportsDrawer: React.FC<Props> = ({
                   <div key={i} className={shared.skeleton} style={{ height: 64, borderRadius: 14, animationDelay: `${i * 0.08}s` }} />
                 ))
               ) : reports.length === 0 ? (
-                <div style={{ textAlign: 'center', padding: '24px 0', fontSize: '0.82rem', color: '#945558' }}>
+                <div style={{ textAlign: 'center', padding: '24px 0', fontSize: '0.82rem', color: '#8f3040' }}>
                   لا يوجد تقارير سابقة.
                 </div>
               ) : (

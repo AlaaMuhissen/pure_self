@@ -25,46 +25,46 @@
 
 .avatar {
   width: 58px; height: 58px; border-radius: 17px;
-  background: linear-gradient(135deg, #782e36, #b17577);
+  background: linear-gradient(135deg, #860f23, #b63b4f);
   color: white; font-family: 'Amiri', serif;
   font-size: 1.5rem; font-weight: 700;
   display: flex; align-items: center; justify-content: center;
   border: 2.5px solid white;
-  box-shadow: 0 4px 14px rgba(132, 48, 56, 0.22);
+  box-shadow: 0 4px 14px rgba(146, 16, 38, 0.22);
   flex-shrink: 0;
 }
 
-.specTitle   { font-family: 'Amiri', serif; font-size: clamp(1.2rem, 4vw, 1.7rem); font-weight: 700; color: #612c31; line-height: 1.1; }
-.specGreet   { font-size: 0.82rem; color: #782e36; font-weight: 700; margin-top: 3px; }
+.specTitle   { font-family: 'Amiri', serif; font-size: clamp(1.2rem, 4vw, 1.7rem); font-weight: 700; color: #751122; line-height: 1.1; }
+.specGreet   { font-size: 0.82rem; color: #860f23; font-weight: 700; margin-top: 3px; }
 
 /* Date range filter pill */
 .dateFilter {
   display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap;
-  background: rgba(255, 241, 236, 0.85);
-  border: 1px solid rgba(132, 48, 56, 0.11);
+  background: rgba(253, 245, 238, 0.85);
+  border: 1px solid rgba(146, 16, 38, 0.11);
   border-radius: 16px; padding: 12px 14px;
 }
 
 .dateGroup  { display: flex; flex-direction: column; gap: 4px; }
-.dateLabel  { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #b17577; }
+.dateLabel  { font-size: 9px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #b63b4f; }
 .dateInput  {
   padding: 9px 12px; border-radius: 11px;
-  border: 1.5px solid rgba(132, 48, 56, 0.18);
+  border: 1.5px solid rgba(146, 16, 38, 0.18);
   background: white; font-family: 'Noto Naskh Arabic', serif;
-  font-size: 0.82rem; color: #612c31; outline: none;
+  font-size: 0.82rem; color: #751122; outline: none;
   transition: border-color 0.2s ease; -webkit-appearance: none; color-scheme: light;
 }
-.dateInput:focus { border-color: #782e36; box-shadow: 0 0 0 3px rgba(132, 48, 56, 0.07); }
+.dateInput:focus { border-color: #860f23; box-shadow: 0 0 0 3px rgba(146, 16, 38, 0.07); }
 
 .weekBtn {
   padding: 10px 18px; border-radius: 11px;
-  background: linear-gradient(135deg, #782e36 0%, #b17577 100%);
+  background: linear-gradient(135deg, #860f23 0%, #b63b4f 100%);
   color: white; border: none; font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.82rem; font-weight: 700; cursor: pointer;
-  box-shadow: 0 3px 12px rgba(132, 48, 56, 0.2);
+  box-shadow: 0 3px 12px rgba(146, 16, 38, 0.2);
   transition: all 0.2s ease; white-space: nowrap;
 }
-.weekBtn:hover { box-shadow: 0 5px 18px rgba(132, 48, 56, 0.3); transform: translateY(-1px); }
+.weekBtn:hover { box-shadow: 0 5px 18px rgba(146, 16, 38, 0.3); transform: translateY(-1px); }
 
 /* ─────────────────────────────────────────
    Two-column grid
@@ -78,7 +78,7 @@
 ───────────────────────────────────────── */
 
 .daysPanel  { display: flex; flex-direction: column; gap: 8px; }
-.panelTitle { font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #612c31; padding: 0 4px; margin-bottom: 4px; }
+.panelTitle { font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #751122; padding: 0 4px; margin-bottom: 4px; }
 
 @media (max-width: 899px) {
   .daysPanel  { flex-direction: row; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; padding-bottom: 4px; }
@@ -88,7 +88,7 @@
 
 .dayBtn {
   flex-shrink: 0; padding: 12px 16px; border-radius: 16px;
-  border: 1.5px solid rgba(132, 48, 56, 0.12);
+  border: 1.5px solid rgba(146, 16, 38, 0.12);
   background: rgba(255, 255, 255, 0.88);
   cursor: pointer; font-family: 'Noto Naskh Arabic', serif;
   transition: all 0.2s ease; text-align: right; min-width: 140px;
@@ -97,12 +97,12 @@
 
 @media (min-width: 900px) { .dayBtn { min-width: unset; width: 100%; } }
 
-.dayBtn:hover { border-color: #782e36; background: #fff1ec; }
+.dayBtn:hover { border-color: #860f23; background: #f6ebe1; }
 
 .dayBtnActive {
-  background: linear-gradient(135deg, #782e36 0%, #b17577 100%);
+  background: linear-gradient(135deg, #860f23 0%, #b63b4f 100%);
   border-color: transparent; color: white;
-  box-shadow: 0 4px 16px rgba(132, 48, 56, 0.25);
+  box-shadow: 0 4px 16px rgba(146, 16, 38, 0.25);
 }
 
 .dayDate  { font-family: 'Amiri', serif; font-size: 0.95rem; font-weight: 700; }
@@ -110,7 +110,7 @@
 
 .dayCountBadge { padding: 2px 8px; border-radius: 100px; font-size: 0.65rem; font-weight: 800; }
 .dayBtnActive .dayCountBadge { background: rgba(255, 255, 255, 0.22); }
-.dayBtn:not(.dayBtnActive) .dayCountBadge { background: rgba(132, 48, 56, 0.08); color: #782e36; }
+.dayBtn:not(.dayBtnActive) .dayCountBadge { background: rgba(190, 160, 136, 0.19); color: #860f23; }
 
 /* ─────────────────────────────────────────
    Sessions panel (right column)
@@ -118,19 +118,19 @@
 
 .sessionsPanel {
   background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(132, 48, 56, 0.1);
+  border: 1px solid rgba(146, 16, 38, 0.1);
   border-radius: 22px; overflow: hidden;
-  box-shadow: 0 2px 16px rgba(132, 48, 56, 0.06);
+  box-shadow: 0 2px 16px rgba(146, 16, 38, 0.06);
   min-height: 340px; display: flex; flex-direction: column;
 }
 
 .sessionsHead {
   padding: 16px 20px;
-  border-bottom: 1px solid rgba(132, 48, 56, 0.07);
+  border-bottom: 1px solid rgba(146, 16, 38, 0.07);
   display: flex; align-items: center; justify-content: space-between;
 }
 
-.sessionsTitle { font-family: 'Amiri', serif; font-size: 1.05rem; font-weight: 700; color: #612c31; }
+.sessionsTitle { font-family: 'Amiri', serif; font-size: 1.05rem; font-weight: 700; color: #751122; }
 
 /* ─────────────────────────────────────────
    Session row
@@ -138,7 +138,7 @@
 
 .sessionRow {
   padding: 14px 18px;
-  border-top: 1px solid rgba(132, 48, 56, 0.05);
+  border-top: 1px solid rgba(146, 16, 38, 0.05);
   display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
 }
 .sessionRow:first-child { border-top: none; }
@@ -146,12 +146,12 @@
 .patientAvatar {
   width: 52px; height: 52px; border-radius: 15px;
   object-fit: cover; flex-shrink: 0;
-  border: 1.5px solid rgba(132, 48, 56, 0.12);
-  box-shadow: 0 2px 10px rgba(132, 48, 56, 0.1);
+  border: 1.5px solid rgba(146, 16, 38, 0.12);
+  box-shadow: 0 2px 10px rgba(146, 16, 38, 0.1);
 }
 
-.patientName { font-family: 'Amiri', serif; font-size: 0.95rem; font-weight: 700; color: #612c31; line-height: 1.2; }
-.sessionTime { font-size: 0.75rem; color: #b17577; font-weight: 600; margin-top: 2px; }
+.patientName { font-family: 'Amiri', serif; font-size: 0.95rem; font-weight: 700; color: #751122; line-height: 1.2; }
+.sessionTime { font-size: 0.75rem; color: #b63b4f; font-weight: 600; margin-top: 2px; }
 
 .statusPillInline {
   display: inline-flex; align-items: center; gap: 4px;
@@ -163,56 +163,56 @@
   font-size: 0.65rem; font-weight: 700; margin-top: 4px;
   display: inline-flex; align-items: center; gap: 4px;
   padding: 2px 8px; border-radius: 100px;
-  background: rgba(132, 48, 56, 0.07); color: #782e36;
-  border: 1px solid rgba(132, 48, 56, 0.11);
+  background: rgba(190, 160, 136, 0.17); color: #860f23;
+  border: 1px solid rgba(146, 16, 38, 0.11);
 }
 
 .sessionActions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
 .reportsBtn {
   padding: 8px 16px; border-radius: 12px;
-  background: linear-gradient(135deg, #782e36 0%, #b17577 100%);
+  background: linear-gradient(135deg, #860f23 0%, #b63b4f 100%);
   color: white; border: none; font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.78rem; font-weight: 700; cursor: pointer;
-  box-shadow: 0 3px 10px rgba(132, 48, 56, 0.18);
+  box-shadow: 0 3px 10px rgba(146, 16, 38, 0.18);
   transition: all 0.2s ease; white-space: nowrap;
 }
-.reportsBtn:hover { box-shadow: 0 5px 16px rgba(132, 48, 56, 0.28); transform: translateY(-1px); }
+.reportsBtn:hover { box-shadow: 0 5px 16px rgba(146, 16, 38, 0.28); transform: translateY(-1px); }
 
 .statusSelect {
   padding: 8px 10px; border-radius: 12px;
-  border: 1.5px solid rgba(132, 48, 56, 0.18);
-  background: #fff1ec;
+  border: 1.5px solid rgba(146, 16, 38, 0.18);
+  background: #f6ebe1;
   font-family: 'Noto Naskh Arabic', serif;
-  font-size: 0.75rem; font-weight: 700; color: #782e36;
+  font-size: 0.75rem; font-weight: 700; color: #860f23;
   outline: none; cursor: pointer; transition: border-color 0.2s ease;
 }
-.statusSelect:focus { border-color: #782e36; }
+.statusSelect:focus { border-color: #860f23; }
 
 /* ─────────────────────────────────────────
    Reports drawer internals
 ───────────────────────────────────────── */
 
 .drawerPatient      { display: flex; align-items: center; gap: 12px; }
-.drawerPatientAvatar { width: 44px; height: 44px; border-radius: 13px; object-fit: cover; flex-shrink: 0; border: 1.5px solid rgba(132, 48, 56, 0.18); box-shadow: 0 2px 10px rgba(132, 48, 56, 0.1); }
-.drawerPatientName  { font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #612c31; }
-.drawerPatientLabel { font-size: 0.68rem; font-weight: 700; color: #782e36; letter-spacing: 0.08em; margin-top: 2px; }
+.drawerPatientAvatar { width: 44px; height: 44px; border-radius: 13px; object-fit: cover; flex-shrink: 0; border: 1.5px solid rgba(146, 16, 38, 0.18); box-shadow: 0 2px 10px rgba(146, 16, 38, 0.1); }
+.drawerPatientName  { font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #751122; }
+.drawerPatientLabel { font-size: 0.68rem; font-weight: 700; color: #860f23; letter-spacing: 0.08em; margin-top: 2px; }
 
-.reportForm { background: rgba(255, 255, 255, 0.88); border: 1px solid rgba(132, 48, 56, 0.1); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.reportForm { background: rgba(255, 255, 255, 0.88); border: 1px solid rgba(190, 160, 136, 0.24); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
 
-.reportsSectionTitle { font-family: 'Amiri', serif; font-size: 0.9rem; font-weight: 700; color: #612c31; display: flex; align-items: center; gap: 7px; }
+.reportsSectionTitle { font-family: 'Amiri', serif; font-size: 0.9rem; font-weight: 700; color: #751122; display: flex; align-items: center; gap: 7px; }
 
 .reportRow {
   width: 100%; text-align: right; padding: 13px 15px;
-  border-radius: 14px; border: 1.5px solid rgba(132, 48, 56, 0.1);
+  border-radius: 14px; border: 1.5px solid rgba(146, 16, 38, 0.1);
   background: rgba(255, 255, 255, 0.85);
   cursor: pointer; font-family: 'Noto Naskh Arabic', serif;
   transition: all 0.18s ease; -webkit-tap-highlight-color: transparent;
 }
-.reportRow:hover { border-color: #782e36; box-shadow: 0 3px 12px rgba(132, 48, 56, 0.08); }
+.reportRow:hover { border-color: #860f23; box-shadow: 0 3px 12px rgba(146, 16, 38, 0.08); }
 
-.reportDate           { font-size: 0.68rem; font-weight: 700; color: #b17577; margin-bottom: 5px; }
-.reportSummaryPreview { font-size: 0.82rem; color: #612c31; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.reportDate           { font-size: 0.68rem; font-weight: 700; color: #b63b4f; margin-bottom: 5px; }
+.reportSummaryPreview { font-size: 0.82rem; color: #751122; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* ─────────────────────────────────────────
    Report detail modal
@@ -227,35 +227,35 @@
 
 .modal {
   width: 100%; max-width: 600px;
-  background: #fff1ec;
-  border: 1px solid rgba(132, 48, 56, 0.12);
+  background: #f6ebe1;
+  border: 1px solid rgba(146, 16, 38, 0.12);
   border-radius: 24px; overflow: hidden;
-  box-shadow: 0 20px 60px rgba(131, 83, 85, 0.16);
+  box-shadow: 0 20px 60px rgba(158, 35, 55, 0.16);
   max-height: 90dvh; overflow-y: auto; direction: rtl;
 }
 
 .modalHeader {
   padding: 18px 22px; position: sticky; top: 0;
-  background: #fff1ec; z-index: 1;
-  border-bottom: 1px solid rgba(132, 48, 56, 0.08);
+  background: #f6ebe1; z-index: 1;
+  border-bottom: 1px solid rgba(146, 16, 38, 0.08);
   display: flex; align-items: center; justify-content: space-between;
 }
 
-.modalTitle { font-family: 'Amiri', serif; font-size: 1.1rem; font-weight: 700; color: #612c31; }
-.modalDate  { font-size: 0.72rem; font-weight: 600; color: #b17577; margin-top: 2px; }
+.modalTitle { font-family: 'Amiri', serif; font-size: 1.1rem; font-weight: 700; color: #751122; }
+.modalDate  { font-size: 0.72rem; font-weight: 600; color: #b63b4f; margin-top: 2px; }
 .modalBody  { padding: 18px 22px; display: flex; flex-direction: column; gap: 14px; }
 
-.detailBlock     { background: rgba(255, 255, 255, 0.88); border: 1px solid rgba(132, 48, 56, 0.1); border-radius: 16px; padding: 15px; }
+.detailBlock     { background: rgba(255, 255, 255, 0.88); border: 1px solid rgba(190, 160, 136, 0.24); border-radius: 16px; padding: 15px; }
 .detailBlockHead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; flex-wrap: wrap; gap: 8px; }
-.detailBlockTitle { font-family: 'Amiri', serif; font-size: 0.92rem; font-weight: 700; color: #612c31; display: flex; align-items: center; gap: 6px; }
-.detailText       { font-size: 0.88rem; color: #782e36; line-height: 1.75; white-space: pre-wrap; }
+.detailBlockTitle { font-family: 'Amiri', serif; font-size: 0.92rem; font-weight: 700; color: #751122; display: flex; align-items: center; gap: 6px; }
+.detailText       { font-size: 0.88rem; color: #860f23; line-height: 1.75; white-space: pre-wrap; }
 
 .confirmEditBtn {
   padding: 7px 14px; border-radius: 10px;
-  background: linear-gradient(135deg, #782e36, #b17577);
+  background: linear-gradient(135deg, #860f23, #b63b4f);
   color: white; border: none; font-size: 0.75rem; font-weight: 700;
   font-family: 'Noto Naskh Arabic', serif; cursor: pointer;
-  box-shadow: 0 2px 8px rgba(132, 48, 56, 0.2);
+  box-shadow: 0 2px 8px rgba(146, 16, 38, 0.2);
   transition: all 0.18s ease; display: flex; align-items: center; gap: 5px;
 }
 .confirmEditBtn:disabled { opacity: 0.45; cursor: not-allowed; }

@@ -190,7 +190,8 @@ const LandingPage: React.FC = () => {
         <InkWords
           as="blockquote"
           className={styles.quoteText}
-          color="#782e36"
+          color="#faeee4"
+          faded="rgba(250, 238, 228, 0.26)"
           text="أجمل رحلة هي التي تخوضينها للداخل، لتكتشفي القوة والسكينة التي تسكن قلبكِ دومًا."
         />
       </section>

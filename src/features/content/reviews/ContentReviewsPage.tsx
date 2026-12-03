@@ -125,7 +125,7 @@ const ContentReviewsPage: React.FC = () => {
               {reviews.myExistingReview && !reviews.editMode ? (
                 // Show existing review with edit/delete actions
                 <>
-                  <div style={{ fontFamily: "'Amiri', serif", fontSize: '1.05rem', fontWeight: 700, color: '#431217', marginBottom: 14 }}>
+                  <div style={{ fontFamily: "'Amiri', serif", fontSize: '1.05rem', fontWeight: 700, color: '#470a14', marginBottom: 14 }}>
                     تقييمك الحالي
                   </div>
                   <div className={styles.myReview}>

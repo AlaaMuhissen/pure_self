@@ -50,7 +50,7 @@ const SessionLayout: React.FC<Props> = ({ item, sessionInfo, sessionPriceLabel }
         </div>
         <div className={styles.sessionMetaCard}>
           <div className={styles.sessionMetaLabel}>التكلفة</div>
-          <div className={styles.sessionMetaValue} style={{ color: '#835355' }}>
+          <div className={styles.sessionMetaValue} style={{ color: '#9e2337' }}>
             {sessionPriceLabel}
           </div>
         </div>
@@ -76,7 +76,7 @@ const SessionLayout: React.FC<Props> = ({ item, sessionInfo, sessionPriceLabel }
           <span>🗓️</span> {UI_STRINGS.bookNow}
         </button>
         {sessionInfo?.meeting && (
-          <span style={{ fontSize: '0.78rem', color: '#b17577' }}>{sessionInfo.meeting}</span>
+          <span style={{ fontSize: '0.78rem', color: '#b63b4f' }}>{sessionInfo.meeting}</span>
         )}
       </div>
     </motion.div>

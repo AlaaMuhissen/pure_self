@@ -23,15 +23,15 @@
   flex: 1 1 200px;
   padding: 9px 14px;
   border-radius: 100px;
-  border: 1.5px solid rgba(132, 48, 56, 0.15);
+  border: 1.5px solid rgba(146, 16, 38, 0.15);
   background: white;
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.86rem;
-  color: #4f151b;
+  color: #530c18;
   outline: none;
 }
 
-.search:focus { border-color: rgba(120, 46, 54, 0.45); }
+.search:focus { border-color: rgba(134, 15, 35, 0.45); }
 
 .cats {
   display: flex;
@@ -52,7 +52,7 @@
   display: flex;
   flex-direction: column;
   background: rgba(255, 255, 255, 0.95);
-  border: 1px solid rgba(132, 48, 56, 0.1);
+  border: 1px solid rgba(146, 16, 38, 0.1);
   border-radius: 20px;
   overflow: hidden;
   text-decoration: none;
@@ -62,18 +62,18 @@
 
 a.card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(132, 48, 56, 0.12);
+  box-shadow: 0 8px 22px rgba(146, 16, 38, 0.12);
 }
 
 a.card:focus-visible {
-  outline: 3px solid rgba(120, 46, 54, 0.4);
+  outline: 3px solid rgba(134, 15, 35, 0.4);
   outline-offset: 2px;
 }
 
 .thumb {
   position: relative;
   aspect-ratio: 16 / 9;
-  background: linear-gradient(135deg, #b17577, #782e36);
+  background: linear-gradient(135deg, #b63b4f, #860f23);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -111,7 +111,7 @@ a.card:focus-visible {
   height: 40px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.9);
-  color: #4f151b;
+  color: #530c18;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -156,7 +156,7 @@ a.card:focus-visible {
 .progress span {
   display: block;
   height: 100%;
-  background: #f4d1c6;
+  background: #f2dbc8;
   margin-inline-start: auto; /* fills from the right in RTL */
 }
 
@@ -168,7 +168,7 @@ a.card:focus-visible {
   font-family: 'Amiri', serif;
   font-weight: 700;
   font-size: 1rem;
-  color: #4f151b;
+  color: #530c18;
   line-height: 1.4;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -178,7 +178,7 @@ a.card:focus-visible {
 
 .cardMeta {
   font-size: 0.72rem;
-  color: #7f333a;
+  color: #901025;
   margin-top: 3px;
 }
 
@@ -193,7 +193,7 @@ a.card:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(79, 21, 27, 0.45);
+  background: rgba(83, 12, 24, 0.45);
   font-size: 1.6rem;
 }
 
@@ -201,7 +201,7 @@ a.card:focus-visible {
 
 .continue {
   background: rgba(255, 255, 255, 0.9);
-  border: 1px solid rgba(132, 48, 56, 0.1);
+  border: 1px solid rgba(146, 16, 38, 0.1);
   border-radius: 24px;
   padding: 16px;
 }
@@ -210,7 +210,7 @@ a.card:focus-visible {
   font-family: 'Amiri', serif;
   font-size: 1.1rem;
   font-weight: 700;
-  color: #4f151b;
+  color: #530c18;
   margin: 0 0 10px;
 }
 
@@ -232,7 +232,7 @@ a.card:focus-visible {
   padding: 4px;
   border-radius: 100px;
   background: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(132, 48, 56, 0.12);
+  border: 1px solid rgba(146, 16, 38, 0.12);
   align-self: center;
 }
 
@@ -241,7 +241,7 @@ a.card:focus-visible {
   border-radius: 100px;
   border: none;
   background: transparent;
-  color: #782e36;
+  color: #860f23;
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.88rem;
   font-weight: 700;
@@ -249,11 +249,11 @@ a.card:focus-visible {
 }
 
 .viewBtnOn {
-  background: linear-gradient(135deg, #782e36, #b17577);
+  background: linear-gradient(135deg, #860f23, #b63b4f);
   color: white;
 }
 
-.viewBtn:focus-visible { outline: 3px solid rgba(120, 46, 54, 0.4); }
+.viewBtn:focus-visible { outline: 3px solid rgba(134, 15, 35, 0.4); }
 
 /* The selected view is a pill that slides between the two buttons */
 .viewBtn { position: relative; }
@@ -263,7 +263,7 @@ a.card:focus-visible {
   position: absolute;
   inset: 0;
   border-radius: 100px;
-  background: linear-gradient(135deg, #782e36, #b17577);
+  background: linear-gradient(135deg, #860f23, #b63b4f);
   z-index: 0;
 }
 
@@ -428,7 +428,7 @@ a.card:focus-visible {
   border-radius: 100px;
   border: none;
   background: white;
-  color: #4f151b;
+  color: #530c18;
   font-family: 'Noto Naskh Arabic', serif;
   font-weight: 700;
   cursor: pointer;
@@ -442,9 +442,9 @@ a.card:focus-visible {
 .fsBtn {
   padding: 6px 14px;
   border-radius: 100px;
-  border: 1px solid rgba(132, 48, 56, 0.18);
+  border: 1px solid rgba(146, 16, 38, 0.18);
   background: white;
-  color: #782e36;
+  color: #860f23;
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.8rem;
   font-weight: 700;

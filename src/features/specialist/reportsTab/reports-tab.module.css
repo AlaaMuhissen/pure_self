@@ -31,7 +31,7 @@
   font-family: 'Amiri', serif;
   font-size: 1rem;
   font-weight: 700;
-  color: #612c31;
+  color: #751122;
 }
 
 .patientsList { display: flex; flex-direction: column; gap: 8px; }
@@ -58,7 +58,7 @@
   gap: 12px;
   padding: 12px 14px;
   border-radius: 16px;
-  border: 1.5px solid rgba(132, 48, 56, 0.12);
+  border: 1.5px solid rgba(146, 16, 38, 0.12);
   background: rgba(255, 255, 255, 0.9);
   cursor: pointer;
   font-family: 'Noto Naskh Arabic', serif;
@@ -70,13 +70,13 @@
 @media (max-width: 859px) { .patientBtn { min-width: 180px; max-width: 220px; } }
 @media (min-width: 860px) { .patientBtn { width: 100%; } }
 
-.patientBtn:hover { border-color: #782e36; background: #fff1ec; }
+.patientBtn:hover { border-color: #860f23; background: #f6ebe1; }
 
 .patientBtnActive {
-  background: linear-gradient(135deg, #782e36 0%, #b17577 100%);
+  background: linear-gradient(135deg, #860f23 0%, #b63b4f 100%);
   border-color: transparent;
   color: white;
-  box-shadow: 0 4px 16px rgba(132, 48, 56, 0.28);
+  box-shadow: 0 4px 16px rgba(146, 16, 38, 0.28);
 }
 
 .patientAvatar {
@@ -85,7 +85,7 @@
   border-radius: 13px;
   object-fit: cover;
   flex-shrink: 0;
-  border: 1.5px solid rgba(132, 48, 56, 0.12);
+  border: 1.5px solid rgba(146, 16, 38, 0.12);
 }
 
 .patientBtnActive .patientAvatar { border-color: rgba(255, 255, 255, 0.3); }
@@ -94,7 +94,7 @@
   font-family: 'Amiri', serif;
   font-size: 0.92rem;
   font-weight: 700;
-  color: #612c31;
+  color: #751122;
   line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
@@ -106,7 +106,7 @@
 .patientEmail {
   font-size: 0.7rem;
   font-weight: 500;
-  color: #b17577;
+  color: #b63b4f;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -120,9 +120,9 @@
   font-weight: 800;
   padding: 3px 9px;
   border-radius: 100px;
-  background: rgba(132, 48, 56, 0.08);
-  color: #782e36;
-  border: 1px solid rgba(132, 48, 56, 0.12);
+  background: rgba(190, 160, 136, 0.19);
+  color: #860f23;
+  border: 1px solid rgba(146, 16, 38, 0.12);
   flex-shrink: 0;
   white-space: nowrap;
 }
@@ -142,15 +142,15 @@
 /* Create form card */
 .createCard {
   background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(132, 48, 56, 0.1);
+  border: 1px solid rgba(146, 16, 38, 0.1);
   border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 2px 14px rgba(132, 48, 56, 0.06);
+  box-shadow: 0 2px 14px rgba(146, 16, 38, 0.06);
 }
 
 .createHead {
   padding: 14px 20px;
-  border-bottom: 1px solid rgba(132, 48, 56, 0.07);
+  border-bottom: 1px solid rgba(146, 16, 38, 0.07);
   display: flex;
   align-items: center;
   gap: 14px;
@@ -162,7 +162,7 @@
   border-radius: 12px;
   object-fit: cover;
   flex-shrink: 0;
-  border: 1.5px solid rgba(132, 48, 56, 0.15);
+  border: 1.5px solid rgba(146, 16, 38, 0.15);
 }
 
 .selectedLabel {
@@ -170,11 +170,11 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #b17577;
+  color: #b63b4f;
   margin-bottom: 2px;
 }
 
-.selectedName { font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #612c31; }
+.selectedName { font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #751122; }
 
 .createBody {
   padding: 16px 20px;
@@ -186,15 +186,15 @@
 /* Reports list card */
 .listCard {
   background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(132, 48, 56, 0.09);
+  border: 1px solid rgba(146, 16, 38, 0.09);
   border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 2px 14px rgba(132, 48, 56, 0.05);
+  box-shadow: 0 2px 14px rgba(146, 16, 38, 0.05);
 }
 
 .listHead {
   padding: 14px 20px;
-  border-bottom: 1px solid rgba(132, 48, 56, 0.07);
+  border-bottom: 1px solid rgba(146, 16, 38, 0.07);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -204,7 +204,7 @@
   font-family: 'Amiri', serif;
   font-size: 1rem;
   font-weight: 700;
-  color: #612c31;
+  color: #751122;
   display: flex;
   align-items: center;
   gap: 7px;
@@ -215,7 +215,7 @@
   width: 100%;
   text-align: right;
   padding: 14px 20px;
-  border: 1px solid rgba(132, 48, 56, 0.06);
+  border: 1px solid rgba(146, 16, 38, 0.06);
   cursor: pointer;
   background: none;
   font-family: 'Noto Naskh Arabic', serif;
@@ -227,27 +227,27 @@
 }
 
 .reportRow:first-child { border-top: none; }
-.reportRow:hover { background: rgba(252, 242, 239, 0.8); }
+.reportRow:hover { background: rgba(251, 245, 240, 0.8); }
 
 /* Date block on each row */
 .reportDateBlock {
   flex-shrink: 0;
   width: 62px;
   text-align: center;
-  background: rgba(132, 48, 56, 0.07);
-  border: 1px solid rgba(132, 48, 56, 0.1);
+  background: rgba(190, 160, 136, 0.17);
+  border: 1px solid rgba(146, 16, 38, 0.1);
   border-radius: 12px;
   padding: 7px 5px;
 }
 
-.reportDateDay   { font-family: 'Amiri', serif; font-size: 1.2rem; font-weight: 700; color: #782e36; line-height: 1; }
-.reportDateMonth { font-size: 0.62rem; font-weight: 700; color: #b17577; }
+.reportDateDay   { font-family: 'Amiri', serif; font-size: 1.2rem; font-weight: 700; color: #860f23; line-height: 1; }
+.reportDateMonth { font-size: 0.62rem; font-weight: 700; color: #b63b4f; }
 
 .reportInfo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
 
 .reportSummaryPreview {
   font-size: 0.85rem;
-  color: #612c31;
+  color: #751122;
   line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -258,7 +258,7 @@
 
 .reportRecPreview {
   font-size: 0.72rem;
-  color: #b17577;
+  color: #b63b4f;
   display: -webkit-box;
   -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
@@ -270,29 +270,29 @@
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: rgba(132, 48, 56, 0.07);
-  border: 1px solid rgba(132, 48, 56, 0.12);
+  background: rgba(190, 160, 136, 0.17);
+  border: 1px solid rgba(146, 16, 38, 0.12);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #782e36;
+  color: #860f23;
   font-size: 0.85rem;
   margin-top: 4px;
   transition: background 0.18s ease;
 }
 
-.reportRow:hover .reportOpenArrow { background: rgba(131, 83, 85, 0.13); }
+.reportRow:hover .reportOpenArrow { background: rgba(190, 160, 136, 0.31); }
 
 /* ─────────────────────────────────────────
    Drawer
 ───────────────────────────────────────── */
 
-.drawerDateLabel { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #b17577; }
-.drawerDate      { font-family: 'Amiri', serif; font-size: 1.05rem; font-weight: 700; color: #612c31; margin-top: 2px; }
+.drawerDateLabel { font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #b63b4f; }
+.drawerDate      { font-family: 'Amiri', serif; font-size: 1.05rem; font-weight: 700; color: #751122; margin-top: 2px; }
 
 .drawerActions {
   padding: 12px 20px;
-  border-bottom: 1px solid rgba(132, 48, 56, 0.07);
+  border-bottom: 1px solid rgba(146, 16, 38, 0.07);
   display: flex;
   gap: 8px;
 }
@@ -301,7 +301,7 @@
 
 .detailBlock {
   background: rgba(255, 255, 255, 0.88);
-  border: 1px solid rgba(132, 48, 56, 0.1);
+  border: 1px solid rgba(146, 16, 38, 0.1);
   border-radius: 16px;
   padding: 14px 16px;
 }
@@ -310,11 +310,11 @@
   font-family: 'Amiri', serif;
   font-size: 0.9rem;
   font-weight: 700;
-  color: #612c31;
+  color: #751122;
   display: flex;
   align-items: center;
   gap: 6px;
   margin-bottom: 8px;
 }
 
-.detailText { font-size: 0.88rem; color: #782e36; line-height: 1.75; white-space: pre-wrap; }
+.detailText { font-size: 0.88rem; color: #860f23; line-height: 1.75; white-space: pre-wrap; }
