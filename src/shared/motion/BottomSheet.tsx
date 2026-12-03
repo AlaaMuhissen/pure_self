@@ -37,6 +37,10 @@ const BottomSheet: React.FC<Props> = ({ label, onClose, children }) => {
   const y = useMotionValue(0);
   const dim = useTransform(y, [0, 400], [1, 0]);
   const panel = useRef<HTMLDivElement>(null);
+  // Parents may pass a new onClose on every render; keep the latest in a ref
+  // so the effect below runs once and never steals focus from a field
+  const closeRef = useRef(onClose);
+  useEffect(() => { closeRef.current = onClose; }, [onClose]);
 
   // Lock page scroll, focus the panel, close on Escape, give focus back
   useEffect(() => {
@@ -44,14 +48,14 @@ const BottomSheet: React.FC<Props> = ({ label, onClose, children }) => {
     const overflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     panel.current?.focus({ preventScroll: true });
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') closeRef.current(); };
     window.addEventListener('keydown', onKey);
     return () => {
       document.body.style.overflow = overflow;
       window.removeEventListener('keydown', onKey);
       opener?.focus?.({ preventScroll: true });
     };
-  }, [onClose]);
+  }, []);
 
   const onDragEnd = (_: unknown, info: PanInfo) => {
     if (info.offset.y > 130 || info.velocity.y > 600) onClose();

@@ -1008,3 +1008,75 @@ export async function fetchAnalytics(token: string, from: string, to: string) {
   const qs = new URLSearchParams({ from, to });
   return (await apiFetchWithToken<Ok<CommunityAnalytics>>(`${A}/analytics?${qs}`, token)).data;
 }
+
+// ─────────────────────────────────────────
+// Calendar events
+// ─────────────────────────────────────────
+
+export type MeetingProvider = 'zoom' | 'meet' | 'teams' | 'other';
+
+export interface CommunityEvent {
+  id: string;
+  title: string;
+  description: string;
+  starts_at: string;
+  ends_at: string;
+  meeting_url: string;
+  provider: MeetingProvider;
+  host_name: string | null;
+  status: 'scheduled' | 'cancelled';
+  cancelled_at: string | null;
+  can_edit: boolean;
+}
+
+export interface EventsPage {
+  /** true for members without an active subscription: no events are sent. */
+  locked: boolean;
+  items: CommunityEvent[];
+}
+
+export interface EventInput {
+  title: string;
+  description: string;
+  starts_at: string;
+  ends_at: string;
+  meeting_url: string;
+  host_name: string | null;
+  /** Email the members about it (new event, or a change of title, time or link). */
+  notify: boolean;
+}
+
+export async function fetchEvents(token: string, from: Date, to: Date) {
+  const qs = new URLSearchParams({ from: from.toISOString(), to: to.toISOString() });
+  return (await apiFetchWithToken<Ok<EventsPage>>(`/community/events?${qs}`, token)).data;
+}
+
+export async function fetchUpcomingEvents(token: string) {
+  return (await apiFetchWithToken<Ok<EventsPage>>('/community/events/upcoming', token)).data;
+}
+
+export async function fetchEvent(token: string, id: string) {
+  return (await apiFetchWithToken<Ok<CommunityEvent>>(`/community/events/${id}`, token)).data;
+}
+
+export async function saveEvent(token: string, input: EventInput, id?: string) {
+  return (
+    await apiFetchWithToken<Ok<CommunityEvent & { notified: boolean }>>(
+      id ? `/admin/community/events/${id}` : '/admin/community/events',
+      token,
+      { method: id ? 'PUT' : 'POST', body: JSON.stringify(input) },
+    )
+  ).data;
+}
+
+export async function cancelEvent(token: string, id: string) {
+  return (
+    await apiFetchWithToken<Ok<CommunityEvent & { notified: boolean }>>(`/admin/community/events/${id}/cancel`, token, {
+      method: 'POST',
+    })
+  ).data;
+}
+
+export async function deleteEvent(token: string, id: string) {
+  await apiFetchWithToken<Ok<unknown>>(`/admin/community/events/${id}`, token, { method: 'DELETE' });
+}
