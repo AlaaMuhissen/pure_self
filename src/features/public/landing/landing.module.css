@@ -127,11 +127,11 @@
   content: '';
   width: clamp(28px, 10vw, 56px);
   height: 1px;
-  background: linear-gradient(90deg, transparent, #c7a89f);
+  background: linear-gradient(90deg, transparent, #c5b1a1);
 }
 
 .heroTagline::after {
-  background: linear-gradient(270deg, transparent, #c7a89f);
+  background: linear-gradient(270deg, transparent, #c5b1a1);
 }
 
 .heroLead {
@@ -241,8 +241,8 @@
 }
 
 .pathsStack > .path:nth-child(1) { top: 36px; background: #fff; }
-.pathsStack > .path:nth-child(2) { top: 52px; background: #fcf4f1; }
-.pathsStack > .path:nth-child(3) { top: 68px; background: linear-gradient(160deg, #f3e5e1, #fff 70%); }
+.pathsStack > .path:nth-child(2) { top: 52px; background: #fbf6f2; }
+.pathsStack > .path:nth-child(3) { top: 68px; background: linear-gradient(160deg, #f2e9e2, #fff 70%); }
 
 @media (min-width: 820px) {
   .pathsGrid {
@@ -289,7 +289,7 @@ a.path:focus-visible {
 }
 
 .pathCommunity {
-  background: linear-gradient(160deg, rgba(134, 15, 35, 0.1), rgba(255, 255, 255, 0.7) 70%);
+  background: linear-gradient(160deg, rgba(190, 160, 136, 0.24), rgba(255, 255, 255, 0.7) 70%);
 }
 
 .pathTitle {
@@ -353,7 +353,7 @@ a.pathLink:hover { text-decoration-color: #860f23; }
   transition: background 0.2s ease;
 }
 
-.latestItem:hover { background: rgba(134, 15, 35, 0.05); }
+.latestItem:hover { background: rgba(190, 160, 136, 0.12); }
 
 .latestItem:focus-visible {
   outline: 2px solid #530c18;
@@ -392,7 +392,7 @@ a.pathLink:hover { text-decoration-color: #860f23; }
   height: 18px;
   margin: 14px 0;
   border-radius: 8px;
-  background: linear-gradient(90deg, rgba(134, 15, 35, 0.07), rgba(134, 15, 35, 0.13), rgba(134, 15, 35, 0.07));
+  background: linear-gradient(90deg, rgba(190, 160, 136, 0.17), rgba(190, 160, 136, 0.31), rgba(190, 160, 136, 0.17));
   background-size: 200% 100%;
   animation: shimmer 1.4s ease-in-out infinite;
 }
@@ -434,7 +434,7 @@ a.pathLink:hover { text-decoration-color: #860f23; }
   align-items: center;
   justify-content: center;
   box-sizing: border-box;
-  background: #e8d5d0;
+  background: #e7dbd1;
   color: #530c18;
   font-family: 'Amiri', serif;
   font-weight: 700;
@@ -629,7 +629,7 @@ a.pathLink:hover { text-decoration-color: #860f23; }
   align-items: center;
   justify-content: center;
   font-size: 1.4rem;
-  background: rgba(134, 15, 35, 0.08);
+  background: rgba(190, 160, 136, 0.19);
 }
 
 .whyTitle {
@@ -761,7 +761,7 @@ a.pathLink:hover { text-decoration-color: #860f23; }
 
 .hero {
   position: relative;
-  color: #fbe9e3;
+  color: #faeee4;
   background:
     radial-gradient(120% 70% at 50% 0%, rgba(176, 20, 46, 0.45), transparent 60%),
     radial-gradient(90% 60% at 50% 110%, rgba(30, 2, 7, 0.7), transparent 70%),
@@ -775,38 +775,38 @@ a.pathLink:hover { text-decoration-color: #860f23; }
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 80% 20%, rgba(251, 233, 227, 0.08), transparent 40%);
+  background: radial-gradient(circle at 80% 20%, rgba(250, 238, 228, 0.08), transparent 40%);
   pointer-events: none;
 }
 
-.hero .heroBrand { color: #fbe9e3; }
-.hero .heroBrand > svg { fill: #e7a9b2; }
-.hero .heroTagline { color: #efc9c4; }
-.hero .heroTagline::before { background: linear-gradient(90deg, transparent, rgba(239, 201, 196, 0.7)); }
-.hero .heroTagline::after { background: linear-gradient(270deg, transparent, rgba(239, 201, 196, 0.7)); }
-.hero .heroLead { color: rgba(251, 233, 227, 0.88); }
+.hero .heroBrand { color: #faeee4; }
+.hero .heroBrand > svg { fill: #e4c5ac; }
+.hero .heroTagline { color: #edd8c6; }
+.hero .heroTagline::before { background: linear-gradient(90deg, transparent, rgba(237, 216, 198, 0.7)); }
+.hero .heroTagline::after { background: linear-gradient(270deg, transparent, rgba(237, 216, 198, 0.7)); }
+.hero .heroLead { color: rgba(250, 238, 228, 0.88); }
 
 /* On wine: a blush button with wine text, and a light outline one */
 .hero .btnPrimary {
   color: #4c0b16;
-  background: linear-gradient(135deg, #fbe9e3 0%, #f3cfc8 100%);
+  background: linear-gradient(135deg, #faeee4 0%, #f1dcca 100%);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
 
 .hero .btnSecondary {
-  color: #fbe9e3;
+  color: #faeee4;
   background: transparent;
-  border-color: rgba(251, 233, 227, 0.5);
+  border-color: rgba(250, 238, 228, 0.5);
   backdrop-filter: none;
 }
 
 .hero .btnSecondary:hover {
-  background: rgba(251, 233, 227, 0.1);
-  border-color: #fbe9e3;
+  background: rgba(250, 238, 228, 0.1);
+  border-color: #faeee4;
 }
 
 .hero .btnPrimary:focus-visible,
-.hero .btnSecondary:focus-visible { outline-color: #fbe9e3; }
+.hero .btnSecondary:focus-visible { outline-color: #faeee4; }
 
 .quote {
   margin: 0 clamp(12px, 4vw, 32px);
@@ -817,4 +817,4 @@ a.pathLink:hover { text-decoration-color: #860f23; }
   box-shadow: 0 24px 60px rgba(59, 8, 17, 0.3);
 }
 
-.quoteText { color: #fbe9e3; }
+.quoteText { color: #faeee4; }

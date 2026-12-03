@@ -52,7 +52,7 @@
   position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: linear-gradient(135deg, #fff1ec 0%, #fff1ec 100%);
+  background: linear-gradient(135deg, #f6ebe1 0%, #f6ebe1 100%);
 }
 
 .heroImg {
@@ -146,7 +146,7 @@
 .lockBox {
   width: 100%;
   max-width: 440px;
-  background: rgba(255, 241, 236, 0.97);
+  background: rgba(253, 245, 238, 0.97);
   border: 1px solid rgba(158, 35, 55, 0.15);
   border-radius: 24px;
   padding: clamp(24px, 5vw, 40px);
@@ -158,7 +158,7 @@
   width: 64px;
   height: 64px;
   border-radius: 18px;
-  background: rgba(158, 35, 55, 0.08);
+  background: rgba(190, 160, 136, 0.19);
   border: 1px solid rgba(158, 35, 55, 0.15);
   display: flex;
   align-items: center;
@@ -198,7 +198,7 @@
 .metaChip {
   padding: 10px 16px;
   border-radius: 14px;
-  background: rgba(255, 241, 236, 0.7);
+  background: rgba(253, 245, 238, 0.7);
   border: 1px solid rgba(158, 35, 55, 0.1);
   display: flex;
   flex-direction: column;
@@ -210,7 +210,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #d8b9af;
+  color: #d6c2b1;
 }
 
 .metaChipValue { font-size: 0.82rem; font-weight: 700; color: #470a14; }
@@ -230,7 +230,7 @@
   align-items: center;
   justify-content: space-between;
   padding: 16px 20px;
-  background: rgba(255, 241, 236, 0.5);
+  background: rgba(253, 245, 238, 0.5);
   border-bottom: 1px solid rgba(158, 35, 55, 0.07);
   gap: 10px;
   flex-wrap: wrap;
@@ -249,7 +249,7 @@
 /* Access status pills */
 .statusPill  { padding: 4px 12px; border-radius: 100px; font-size: 0.7rem; font-weight: 700; }
 .pillFree    { background: rgba(16, 185, 129, 0.1);  color: #059669; border: 1px solid rgba(16, 185, 129, 0.2); }
-.pillLocked  { background: rgba(158, 35, 55, 0.08); color: #9e2337; border: 1px solid rgba(158, 35, 55, 0.15); }
+.pillLocked  { background: rgba(190, 160, 136, 0.19); color: #9e2337; border: 1px solid rgba(190, 160, 136, 0.36); }
 .pillOpen    { background: rgba(16, 185, 129, 0.1);  color: #059669; border: 1px solid rgba(16, 185, 129, 0.2); }
 
 .sectionBody { padding: 20px; }
@@ -262,7 +262,7 @@
 
 .upgradeBox {
   border-radius: 16px;
-  background: rgba(158, 35, 55, 0.04);
+  background: rgba(190, 160, 136, 0.1);
   border: 1px dashed rgba(158, 35, 55, 0.2);
   padding: 20px;
   text-align: center;
@@ -289,7 +289,7 @@
 .sessionMetaCard {
   padding: 16px 18px;
   border-radius: 16px;
-  background: rgba(255, 241, 236, 0.6);
+  background: rgba(253, 245, 238, 0.6);
   border: 1px solid rgba(158, 35, 55, 0.1);
 }
 
@@ -298,7 +298,7 @@
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: #d8b9af;
+  color: #d6c2b1;
   margin-bottom: 5px;
 }
 
@@ -306,7 +306,7 @@
 
 .sessionAbout {
   border-radius: 16px;
-  background: rgba(255, 241, 236, 0.5);
+  background: rgba(253, 245, 238, 0.5);
   border: 1px solid rgba(158, 35, 55, 0.08);
   padding: 18px;
 }
@@ -316,7 +316,7 @@
 /* Booking CTA card */
 .bookCta {
   border-radius: 20px;
-  background: linear-gradient(135deg, rgba(255, 241, 236, 0.9) 0%, rgba(255, 255, 255, 0.6) 100%);
+  background: linear-gradient(135deg, rgba(253, 245, 238, 0.9) 0%, rgba(255, 255, 255, 0.6) 100%);
   border: 1px solid rgba(158, 35, 55, 0.12);
   padding: clamp(24px, 5vw, 36px);
   text-align: center;
@@ -349,7 +349,7 @@
   transition: all 0.18s ease;
 }
 
-.viewAllBtn:hover { background: rgba(158, 35, 55, 0.07); }
+.viewAllBtn:hover { background: rgba(190, 160, 136, 0.17); }
 
 /* ─────────────────────────────────────────
    Responsive

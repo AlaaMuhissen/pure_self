@@ -69,7 +69,7 @@
   font-weight: 700;
   line-height: 18px;
   text-align: center;
-  border: 2px solid #fff1ec;
+  border: 2px solid #f6ebe1;
 }
 
 /* ── Page ─────────────────────────────── */
@@ -130,10 +130,10 @@
   cursor: pointer;
 }
 
-.itemBtn:hover { background: rgba(255, 241, 236, 0.9); }
+.itemBtn:hover { background: rgba(253, 245, 238, 0.9); }
 .itemBtn:focus-visible { outline: 2px solid #860f23; outline-offset: -2px; }
 
-.unread { background: rgba(182, 59, 79, 0.09); }
+.unread { background: rgba(190, 160, 136, 0.22); }
 
 .icon {
   flex-shrink: 0;
@@ -143,7 +143,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(146, 16, 38, 0.08);
+  background: rgba(190, 160, 136, 0.19);
   font-size: 1rem;
 }
 
@@ -225,7 +225,7 @@
   height: 24px;
   appearance: none;
   border-radius: 100px;
-  background: rgba(146, 16, 38, 0.2);
+  background: rgba(190, 160, 136, 0.42);
   position: relative;
   cursor: pointer;
   transition: background 0.2s;

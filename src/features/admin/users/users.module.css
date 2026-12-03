@@ -170,9 +170,9 @@
 .roleBadge { font-size: 0.62rem; font-weight: 800; padding: 3px 9px; border-radius: 100px; white-space: nowrap; }
 .subBadge  { font-size: 0.62rem; font-weight: 800; padding: 3px 9px; border-radius: 100px; white-space: nowrap; }
 .subOn     { background: rgba(5, 150, 105, 0.08);  color: #059669; border: 1px solid rgba(5, 150, 105, 0.18); }
-.subOff    { background: rgba(145, 47, 64, 0.08); color: #8f3040; border: 1px solid rgba(145, 47, 64, 0.18); }
+.subOff    { background: rgba(190, 160, 136, 0.19); color: #8f3040; border: 1px solid rgba(190, 160, 136, 0.42); }
 
-.divider { height: 1px; background: rgba(146, 16, 38, 0.06); margin: 0 16px; }
+.divider { height: 1px; background: rgba(190, 160, 136, 0.14); margin: 0 16px; }
 
 .actions {
   padding: 11px 16px;
@@ -203,8 +203,8 @@
 
 .toggleOn  { background: linear-gradient(135deg, #860f23, #b63b4f); color: white; box-shadow: 0 3px 10px rgba(146, 16, 38, 0.2); }
 .toggleOn:hover:not(:disabled)  { box-shadow: 0 5px 16px rgba(146, 16, 38, 0.3); transform: translateY(-1px); }
-.toggleOff { background: rgba(146, 16, 38, 0.06); color: #860f23; border-color: rgba(146, 16, 38, 0.15); }
-.toggleOff:hover:not(:disabled) { background: rgba(146, 16, 38, 0.11); }
+.toggleOff { background: rgba(190, 160, 136, 0.14); color: #860f23; border-color: rgba(190, 160, 136, 0.36); }
+.toggleOff:hover:not(:disabled) { background: rgba(190, 160, 136, 0.26); }
 .toggleBtn:disabled { opacity: 0.45; cursor: not-allowed; transform: none !important; }
 
 /* Access panel button */
@@ -212,7 +212,7 @@
   padding: 9px 16px;
   border-radius: 11px;
   border: 1.5px solid rgba(158, 35, 55, 0.16);
-  background: rgba(255, 241, 236, 0.75);
+  background: rgba(253, 245, 238, 0.75);
   color: #860f23;
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.8rem;
@@ -221,7 +221,7 @@
   transition: all 0.18s ease;
 }
 
-.accessBtn:hover { background: rgba(146, 16, 38, 0.08); }
+.accessBtn:hover { background: rgba(190, 160, 136, 0.19); }
 
 /* ─────────────────────────────────────────
    Content access panel (expandable)
@@ -230,7 +230,7 @@
 .accessPanel {
   border-top: 1px solid rgba(146, 16, 38, 0.07);
   padding: 12px 16px 16px;
-  background: rgba(255, 241, 236, 0.58);
+  background: rgba(253, 245, 238, 0.58);
   overflow: hidden;
 }
 

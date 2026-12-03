@@ -41,7 +41,7 @@ const ProfileCover: React.FC<Props> = ({
           <div className={styles.avatarLg}>
             {src
               ? <img src={src} alt="profile" />
-              : <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', fontFamily: "'Amiri', serif", fontSize: '2.2rem', fontWeight: 700, color: '#860f23', background: '#fff1ec' }}>{initial}</span>
+              : <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%', fontFamily: "'Amiri', serif", fontSize: '2.2rem', fontWeight: 700, color: '#860f23', background: '#f6ebe1' }}>{initial}</span>
             }
           </div>
           {onUpload && (

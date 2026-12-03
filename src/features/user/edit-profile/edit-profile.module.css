@@ -17,8 +17,8 @@
   min-height: 100dvh;
   background:
     radial-gradient(circle at 85% 10%, rgba(146, 16, 38, 0.22), transparent 32%),
-    radial-gradient(circle at 10% 35%, rgba(216, 185, 175, 0.24), transparent 34%),
-    #fff1ec;
+    radial-gradient(circle at 10% 35%, rgba(214, 194, 177, 0.24), transparent 34%),
+    #f6ebe1;
   padding: clamp(18px, 8vw, 100px) clamp(14px, 4vw, 24px);
   padding-bottom: max(env(safe-area-inset-bottom, 0px), 110px);
   margin: 0 auto;
@@ -85,7 +85,7 @@
 /* "رفع صورة جديدة" button in side card */
 .uploadBtn {
   border: 1.5px solid rgba(158, 35, 55, 0.16);
-  background: rgba(255, 241, 236, 0.8);
+  background: rgba(253, 245, 238, 0.8);
   color: #860f23;
   border-radius: 14px;
   padding: 11px 14px;
@@ -96,7 +96,7 @@
 }
 
 .uploadBtn:hover {
-  background: rgba(146, 16, 38, 0.07);
+  background: rgba(190, 160, 136, 0.17);
   border-color: rgba(146, 16, 38, 0.3);
 }
 
@@ -145,7 +145,7 @@
 
 .backBtn {
   border: none;
-  background: rgba(146, 16, 38, 0.08);
+  background: rgba(190, 160, 136, 0.19);
   color: #860f23;
   width: 42px;
   height: 42px;
@@ -156,7 +156,7 @@
   transition: background 0.18s ease;
 }
 
-.backBtn:hover { background: rgba(146, 16, 38, 0.14); }
+.backBtn:hover { background: rgba(190, 160, 136, 0.34); }
 
 /* ─────────────────────────────────────────
    Responsive sticky actions (mobile)
@@ -338,7 +338,7 @@
 
 /* Section card wrapper */
 .sectionCard {
-  background: rgba(255, 241, 236, 0.7);
+  background: rgba(253, 245, 238, 0.7);
   border: 1px solid rgba(146, 16, 38, 0.12);
   border-radius: 20px;
   padding: clamp(16px, 3vw, 24px);
@@ -454,7 +454,7 @@
 }
 
 .ghostBtn:hover:not(:disabled) {
-  background: rgba(146, 16, 38, 0.07);
+  background: rgba(190, 160, 136, 0.17);
   border-color: rgba(146, 16, 38, 0.4);
 }
 
@@ -466,7 +466,7 @@
   flex-direction: column;
   gap: 10px;
   padding: 1.25rem;
-  background: rgba(254, 235, 230, 0.85);
+  background: rgba(252, 241, 232, 0.85);
   border: 1.5px solid rgba(146, 16, 38, 0.2);
   border-radius: 16px;
 }

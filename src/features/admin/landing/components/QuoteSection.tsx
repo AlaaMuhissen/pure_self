@@ -107,7 +107,7 @@ const QuoteSection: React.FC<Props> = ({
 
         {/* Last updated timestamp */}
         {updatedAt && (
-          <p style={{ fontSize: '0.68rem', color: '#d8b9af', marginTop: 10, textAlign: 'left' }}>
+          <p style={{ fontSize: '0.68rem', color: '#d6c2b1', marginTop: 10, textAlign: 'left' }}>
             آخر تعديل: {new Date(updatedAt).toLocaleString('ar-SA')}
           </p>
         )}

@@ -68,7 +68,7 @@ export const InkWords: React.FC<{
   className?: string;
   color?: string;
   faded?: string;
-}> = ({ text, as = 'p', className, color = '#530c18', faded = '#e1ccc6' }) => {
+}> = ({ text, as = 'p', className, color = '#530c18', faded = '#e0d2c7' }) => {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.9', 'end 0.55'] });
@@ -136,7 +136,7 @@ export const FillBar: React.FC<{ percent: number; className?: string; delay?: nu
 
 /* ── HeartBurst ─────────────────────────────────────────── */
 
-const DOT_COLORS = ['#860f23', '#b63b4f', '#e0b5a7', '#9b1128'];
+const DOT_COLORS = ['#860f23', '#b63b4f', '#ddc1aa', '#9b1128'];
 
 /**
  * Centered over its positioned parent. Mount it (with a new key) each time

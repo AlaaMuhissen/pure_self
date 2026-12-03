@@ -26,7 +26,7 @@
 .root {
   direction: rtl;
   font-family: 'Noto Naskh Arabic', serif;
-  background: #fff1ec;
+  background: #f6ebe1;
   min-height: 100dvh;
   padding: clamp(20px, 5vw, 40px) clamp(16px, 4vw, 24px);
   padding-bottom: max(env(safe-area-inset-bottom, 0px), 100px);
@@ -45,7 +45,7 @@
   gap: 8px;
   padding: 12px 24px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #9e2337 0%, #d8b9af 100%);
+  background: linear-gradient(135deg, #9e2337 0%, #d6c2b1 100%);
   color: white;
   border: none;
   font-family: 'Noto Naskh Arabic', serif;
@@ -86,7 +86,7 @@
   gap: 7px;
   padding: 11px 20px;
   border-radius: 14px;
-  background: rgba(255, 241, 236, 0.8);
+  background: rgba(253, 245, 238, 0.8);
   color: #470a14;
   border: 1.5px solid rgba(158, 35, 55, 0.2);
   font-family: 'Noto Naskh Arabic', serif;
@@ -97,7 +97,7 @@
 }
 
 .btnOutline:hover {
-  background: rgba(158, 35, 55, 0.06);
+  background: rgba(190, 160, 136, 0.14);
   border-color: rgba(158, 35, 55, 0.35);
 }
 
@@ -138,9 +138,9 @@
   transition: all 0.18s ease;
 }
 
-.btnXsEdit   { background: rgba(158, 35, 55, 0.1);  color: #9e2337; }
+.btnXsEdit   { background: rgba(190, 160, 136, 0.24);  color: #9e2337; }
 .btnXsDelete { background: rgba(239, 68, 68, 0.08);  color: #dc2626; }
-.btnXsEdit:hover   { background: rgba(158, 35, 55, 0.18); }
+.btnXsEdit:hover   { background: rgba(190, 160, 136, 0.42); }
 .btnXsDelete:hover { background: rgba(239, 68, 68, 0.15); }
 .btnXs:disabled    { opacity: 0.5; cursor: not-allowed; }
 
@@ -169,7 +169,7 @@
 ───────────────────────────────────────── */
 
 .reviewCard {
-  background: rgba(255, 241, 236, 0.5);
+  background: rgba(253, 245, 238, 0.5);
   border: 1px solid rgba(158, 35, 55, 0.08);
   border-radius: 16px;
   padding: 16px 18px;
@@ -181,7 +181,7 @@
 /* Highlighted card for the current user's own review */
 .reviewCardMine {
   border-color: rgba(158, 35, 55, 0.25);
-  background: rgba(255, 241, 236, 0.6);
+  background: rgba(253, 245, 238, 0.6);
 }
 
 .reviewHeader {
@@ -197,7 +197,7 @@
 /* "أنتِ" pill shown next to own review name */
 .reviewerYou {
   font-size: 0.7rem;
-  background: rgba(158, 35, 55, 0.1);
+  background: rgba(190, 160, 136, 0.24);
   color: #9e2337;
   padding: 2px 8px;
   border-radius: 100px;
@@ -216,7 +216,7 @@
 ───────────────────────────────────────── */
 
 .reviewForm {
-  background: rgba(255, 241, 236, 0.6);
+  background: rgba(253, 245, 238, 0.6);
   border: 1px solid rgba(158, 35, 55, 0.12);
   border-radius: 18px;
   padding: 20px;
@@ -281,7 +281,7 @@
 /* Character counter below textarea */
 .charCount {
   font-size: 0.72rem;
-  color: #d8b9af;
+  color: #d6c2b1;
   text-align: left;
 }
 
@@ -329,7 +329,7 @@
   flex: 1;
   height: 6px;
   border-radius: 99px;
-  background: rgba(158, 35, 55, 0.1);
+  background: rgba(190, 160, 136, 0.24);
   overflow: hidden;
 }
 

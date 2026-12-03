@@ -78,7 +78,7 @@
 
 .tabs {
   display: flex;
-  background: rgba(83, 12, 24, 0.07);
+  background: rgba(190, 160, 136, 0.17);
   border-radius: 16px;
   padding: 4px;
   gap: 4px;
@@ -143,7 +143,7 @@
   box-sizing: border-box;
   border-radius: 14px;
   border: 1.5px solid rgba(83, 12, 24, 0.12);
-  background: rgba(252, 242, 239, 0.7);
+  background: rgba(251, 245, 240, 0.7);
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.92rem;
   color: #751122;
@@ -194,7 +194,7 @@
 ───────────────────────────────────────── */
 
 .divider { display: flex; align-items: center; gap: 12px;  margin-top: 12px;}
-.dividerLine { flex: 1; height: 1px; background: rgba(83, 12, 24, 0.1); }
+.dividerLine { flex: 1; height: 1px; background: rgba(190, 160, 136, 0.24); }
 .dividerText {
   font-size: 9px;
   font-weight: 700;
@@ -229,7 +229,7 @@
 
 .socialBtn:hover {
   border-color: rgba(83, 12, 24, 0.28);
-  background: rgba(252, 242, 239, 0.9);
+  background: rgba(251, 245, 240, 0.9);
   box-shadow: 0 4px 12px rgba(83, 12, 24, 0.1);
 }
 

@@ -35,7 +35,7 @@ import { formatPrice, normalizeCurrency } from '../../../../lib/currency';
 
 export const TYPE_META: Record<string, { label: string; icon: string; color: string }> = {
   video:   { label: 'فيديو',      icon: '🎬', color: '#9e2337' },
-  book:    { label: 'كتاب',       icon: '📖', color: '#d8b9af' },
+  book:    { label: 'كتاب',       icon: '📖', color: '#d6c2b1' },
   article: { label: 'مقال',       icon: '📝', color: '#9e2337' },
   session: { label: 'جلسة خاصة', icon: '🧘‍♀️', color: '#9e2337' },
 };

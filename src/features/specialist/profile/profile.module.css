@@ -14,7 +14,7 @@
   direction: rtl;
   font-family: 'Noto Naskh Arabic', serif;
   min-height: 100dvh;
-  background: #fff1ec;
+  background: #f6ebe1;
   padding: clamp(18px, 4vw, 40px) clamp(14px, 3vw, 24px);
   padding-top: clamp(80px, 12vw, 96px);
   padding-bottom: max(env(safe-area-inset-bottom, 0px), 100px);
@@ -71,7 +71,7 @@
 }
 
 .toggleOn  { background: linear-gradient(135deg, #860f23, #b63b4f); }
-.toggleOff { background: rgba(146, 16, 38, 0.15); }
+.toggleOff { background: rgba(190, 160, 136, 0.36); }
 
 .toggleThumb {
   position: absolute;
@@ -101,13 +101,13 @@
 }
 
 .availBadgeOn  { background: rgba(5, 150, 105, 0.07);  color: #059669; border-color: rgba(5, 150, 105, 0.2); }
-.availBadgeOff { background: rgba(146, 16, 38, 0.07);  color: #9e2337; border-color: rgba(146, 16, 38, 0.15); }
+.availBadgeOff { background: rgba(190, 160, 136, 0.17);  color: #9e2337; border-color: rgba(190, 160, 136, 0.36); }
 
 /* ─────────────────────────────────────────
    Character counter
 ───────────────────────────────────────── */
 
-.charCount      { font-size: 0.68rem; color: #c3a399; text-align: left; margin-top: 5px; }
+.charCount      { font-size: 0.68rem; color: #c1ac9b; text-align: left; margin-top: 5px; }
 .charCountWarn  { color: #f59e0b; }
 
 /* ─────────────────────────────────────────
@@ -124,7 +124,7 @@
   flex-shrink: 0;
   padding: 13px 16px;
   border-radius: 13px;
-  background: rgba(146, 16, 38, 0.06);
+  background: rgba(190, 160, 136, 0.14);
   border: 1.5px solid rgba(146, 16, 38, 0.1);
 }
 
@@ -137,7 +137,7 @@
 .tagAddBtn {
   padding: 12px 18px;
   border-radius: 13px;
-  background: rgba(146, 16, 38, 0.08);
+  background: rgba(190, 160, 136, 0.19);
   border: 1.5px solid rgba(146, 16, 38, 0.15);
   color: #860f23;
   font-weight: 700;
@@ -149,7 +149,7 @@
   white-space: nowrap;
 }
 
-.tagAddBtn:hover { background: rgba(146, 16, 38, 0.14); border-color: rgba(146, 16, 38, 0.28); }
+.tagAddBtn:hover { background: rgba(190, 160, 136, 0.34); border-color: rgba(146, 16, 38, 0.28); }
 
 .tagsWrap { display: flex; flex-wrap: wrap; gap: 8px; min-height: 36px; }
 
@@ -159,7 +159,7 @@
   gap: 6px;
   padding: 6px 13px;
   border-radius: 100px;
-  background: rgba(146, 16, 38, 0.07);
+  background: rgba(190, 160, 136, 0.17);
   border: 1px solid rgba(146, 16, 38, 0.15);
   font-size: 0.78rem;
   font-weight: 700;
@@ -167,7 +167,7 @@
   transition: all 0.18s ease;
 }
 
-.tag:hover { background: rgba(146, 16, 38, 0.13); }
+.tag:hover { background: rgba(190, 160, 136, 0.31); }
 
 .tagX {
   background: none;
@@ -181,7 +181,7 @@
 }
 
 .tagX:hover    { color: #dc2626; }
-.tagsEmpty     { font-size: 0.78rem; color: #c3a399; padding: 6px 0; font-style: italic; }
+.tagsEmpty     { font-size: 0.78rem; color: #c1ac9b; padding: 6px 0; font-style: italic; }
 
 /* ─────────────────────────────────────────
    Unsaved changes bar
@@ -212,7 +212,7 @@
   margin: 28px 0 16px;
 }
 
-.dividerLine  { flex: 1; height: 1px; background: rgba(146, 16, 38, 0.1); }
+.dividerLine  { flex: 1; height: 1px; background: rgba(190, 160, 136, 0.24); }
 .dividerLabel { font-family: 'Amiri', serif; font-size: 1rem; font-weight: 700; color: #751122; white-space: nowrap; }
 
 /* ─────────────────────────────────────────
@@ -238,7 +238,7 @@
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: rgba(146, 16, 38, 0.06);
+  background: rgba(190, 160, 136, 0.14);
   border: 1px solid rgba(146, 16, 38, 0.1);
   display: flex;
   align-items: center;
@@ -249,8 +249,8 @@
 
 .whyTitle  { font-weight: 700; font-size: 0.88rem; color: #470a14; }
 .whyDesc   { font-size: 0.75rem; color: #b63b4f; margin-top: 2px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.whyOrder  { font-size: 0.65rem; color: #d8b9af; font-weight: 700; margin-top: 3px; }
-.whyEmpty  { padding: 28px; text-align: center; color: #c3a399; font-size: 0.82rem; }
+.whyOrder  { font-size: 0.65rem; color: #d6c2b1; font-weight: 700; margin-top: 3px; }
+.whyEmpty  { padding: 28px; text-align: center; color: #c1ac9b; font-size: 0.82rem; }
 
 /* ─────────────────────────────────────────
    Why-card form modal
@@ -292,7 +292,7 @@
   height: 34px;
   border-radius: 10px;
   border: 1px solid rgba(146, 16, 38, 0.14);
-  background: rgba(255, 241, 236, 0.9);
+  background: rgba(253, 245, 238, 0.9);
   color: #860f23;
   cursor: pointer;
   font-size: 1.1rem;
@@ -309,7 +309,7 @@
   flex: 1;
   padding: 15px;
   border-radius: 14px;
-  background: rgba(146, 16, 38, 0.07);
+  background: rgba(190, 160, 136, 0.17);
   color: #860f23;
   border: 1.5px solid rgba(146, 16, 38, 0.15);
   font-family: 'Noto Naskh Arabic', serif;

@@ -26,7 +26,7 @@
   direction: rtl;
   font-family: 'Noto Naskh Arabic', serif;
   min-height: 100dvh;
-  background: #fff1ec;
+  background: #f6ebe1;
   padding: clamp(20px, 5vw, 90px) clamp(16px, 4vw, 24px);
   padding-bottom: max(env(safe-area-inset-bottom, 0px), 100px);
   margin: 0 auto;
@@ -41,7 +41,7 @@
 
 .cover {
   height: clamp(90px, 15vw, 120px);
-  background: linear-gradient(135deg, #860f23 0%, #b63b4f 52%, #fff1ec 100%);
+  background: linear-gradient(135deg, #860f23 0%, #b63b4f 52%, #f6ebe1 100%);
   position: relative;
   overflow: hidden;
 }
@@ -83,7 +83,7 @@
   border: 3px solid white;
   box-shadow: 0 6px 24px rgba(146, 16, 38, 0.2);
   overflow: hidden;
-  background: #fff1ec;
+  background: #f6ebe1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -101,7 +101,7 @@
   border: 4px solid white;
   box-shadow: 0 10px 28px rgba(158, 35, 55, 0.24);
   overflow: hidden;
-  background: #fff1ec;
+  background: #f6ebe1;
 }
 
 .avatar img,
@@ -183,7 +183,7 @@
   gap: 7px;
   padding: 12px 20px;
   border-radius: 14px;
-  background: rgba(255, 241, 236, 0.8);
+  background: rgba(253, 245, 238, 0.8);
   color: #860f23;
   border: 1.5px solid rgba(146, 16, 38, 0.2);
   font-family: 'Noto Naskh Arabic', serif;
@@ -195,7 +195,7 @@
 }
 
 .btnOutline:hover {
-  background: rgba(146, 16, 38, 0.06);
+  background: rgba(190, 160, 136, 0.14);
   border-color: rgba(146, 16, 38, 0.32);
 }
 
@@ -331,7 +331,7 @@
   padding: 14px 16px;
   border-radius: 16px;
   border: 1.5px solid rgba(158, 35, 55, 0.13);
-  background: rgba(255, 241, 236, 0.66);
+  background: rgba(253, 245, 238, 0.66);
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.92rem;
   color: #751122;

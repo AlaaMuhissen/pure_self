@@ -50,7 +50,7 @@ export const RatingBar: React.FC<{ star: number; count: number; total: number }>
   <div style={{ display: 'flex', alignItems: 'center', gap: 6, direction: 'ltr' }}>
     <span style={{ fontSize: '0.68rem', fontWeight: 700, color: '#9e2337', width: 10, textAlign: 'center', flexShrink: 0 }}>{star}</span>
     <span style={{ fontSize: '0.68rem', color: '#F59E0B', flexShrink: 0 }}>★</span>
-    <div style={{ flex: 1, height: 5, borderRadius: 99, background: 'rgba(158, 35, 55,0.08)', overflow: 'hidden' }}>
+    <div style={{ flex: 1, height: 5, borderRadius: 99, background: 'rgba(190, 160, 136, 0.19)', overflow: 'hidden' }}>
       <motion.div
         initial={{ width: 0 }}
         animate={{ width: total > 0 ? `${(count / total) * 100}%` : '0%' }}

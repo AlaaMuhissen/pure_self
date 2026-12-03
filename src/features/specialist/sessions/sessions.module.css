@@ -46,7 +46,7 @@
 }
 
 .chipInactive:hover {
-  background: rgba(255, 241, 236, 0.9);
+  background: rgba(253, 245, 238, 0.9);
   border-color: rgba(146, 16, 38, 0.3);
   color: #860f23;
 }
@@ -165,7 +165,7 @@
   line-height: 1.5;
 }
 
-.cardDivider { height: 1px; background: rgba(146, 16, 38, 0.06); margin: 12px 0 0; }
+.cardDivider { height: 1px; background: rgba(190, 160, 136, 0.14); margin: 12px 0 0; }
 
 /* Action buttons */
 .actions {

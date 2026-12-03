@@ -87,7 +87,7 @@ const AccountStatusCard: React.FC<Props> = ({
             exit={{ opacity: 0 }}
             style={{
               position: 'fixed', inset: 0, zIndex: 999,
-              background: 'rgba(59, 8, 17,0.18)',
+              background: 'rgba(190, 160, 136, 0.42)',
               backdropFilter: 'blur(8px)',
               display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20,
             }}
@@ -116,7 +116,7 @@ const AccountStatusCard: React.FC<Props> = ({
                   position: 'absolute', top: 14, left: 14,
                   width: 38, height: 38, borderRadius: 999,
                   border: '1px solid rgba(172, 41, 63,0.14)',
-                  background: 'rgba(252, 243, 240,0.9)',
+                  background: 'rgba(251, 245, 241,0.9)',
                   cursor: 'pointer', fontSize: '1rem', color: '#991128',
                 }}
               >✕</button>

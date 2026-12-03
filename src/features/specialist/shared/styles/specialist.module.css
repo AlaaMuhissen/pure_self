@@ -27,7 +27,7 @@
   direction: rtl;
   font-family: 'Noto Naskh Arabic', serif;
   min-height: 100dvh;
-  background: #fff1ec;
+  background: #f6ebe1;
   padding: clamp(18px, 8vw, 100px) clamp(14px, 3vw, 24px);
   padding-bottom: max(env(safe-area-inset-bottom, 0px), 100px);
   margin: 0 auto;
@@ -55,7 +55,7 @@
 /* Gradient cover with decorative leaf pattern */
 .headerCover {
   height: 56px;
-  background: linear-gradient(135deg, #860f23 0%, #b63b4f 55%, #fff1ec 100%);
+  background: linear-gradient(135deg, #860f23 0%, #b63b4f 55%, #f6ebe1 100%);
   position: relative;
 }
 
@@ -140,7 +140,7 @@
 .btnEdit {
   padding: 8px 16px;
   border-radius: 11px;
-  background: rgba(146, 16, 38, 0.07);
+  background: rgba(190, 160, 136, 0.17);
   border: 1px solid rgba(146, 16, 38, 0.14);
   color: #860f23;
   font-size: 0.78rem;
@@ -150,7 +150,7 @@
   transition: all 0.18s ease;
 }
 
-.btnEdit:hover { background: rgba(146, 16, 38, 0.12); }
+.btnEdit:hover { background: rgba(190, 160, 136, 0.29); }
 
 /* Danger delete button */
 .btnDelete {
@@ -179,7 +179,7 @@
   gap: 5px;
   padding: 7px 12px;
   border-radius: 10px;
-  background: rgba(158, 35, 55, 0.08);
+  background: rgba(190, 160, 136, 0.19);
   color: #9e2337;
   border: 1px solid rgba(158, 35, 55, 0.15);
   font-size: 0.75rem;
@@ -330,7 +330,7 @@
   left: 0;
   bottom: 0;
   width: min(520px, 100vw);
-  background: #fff1ec;
+  background: #f6ebe1;
   z-index: 51;
   overflow-y: auto;
   display: flex;
@@ -356,7 +356,7 @@
   width: 40px;
   height: 4px;
   border-radius: 100px;
-  background: rgba(146, 16, 38, 0.18);
+  background: rgba(190, 160, 136, 0.42);
   margin: 10px auto 0;
   display: none;
 }
@@ -368,7 +368,7 @@
   padding: 18px 22px 14px;
   position: sticky;
   top: 0;
-  background: #fff1ec;
+  background: #f6ebe1;
   z-index: 1;
   border-bottom: 1px solid rgba(146, 16, 38, 0.08);
   display: flex;
@@ -381,7 +381,7 @@
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: rgba(146, 16, 38, 0.07);
+  background: rgba(190, 160, 136, 0.17);
   border: 1px solid rgba(146, 16, 38, 0.12);
   display: flex;
   align-items: center;
@@ -393,7 +393,7 @@
   flex-shrink: 0;
 }
 
-.drawerClose:hover { background: rgba(146, 16, 38, 0.12); }
+.drawerClose:hover { background: rgba(190, 160, 136, 0.29); }
 
 .drawerBody { padding: 18px 22px; display: flex; flex-direction: column; gap: 16px; }
 
@@ -415,7 +415,7 @@
   padding: 12px 14px;
   border-radius: 13px;
   border: 1.5px solid rgba(146, 16, 38, 0.12);
-  background: rgba(255, 241, 236, 0.6);
+  background: rgba(253, 245, 238, 0.6);
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.88rem;
   color: #751122;
@@ -441,7 +441,7 @@
   padding: 12px 14px;
   border-radius: 13px;
   border: 1.5px solid rgba(146, 16, 38, 0.12);
-  background: rgba(255, 241, 236, 0.5);
+  background: rgba(253, 245, 238, 0.5);
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.88rem;
   color: #751122;
@@ -492,7 +492,7 @@
   font-weight: 700;
   padding: 3px 10px;
   border-radius: 100px;
-  background: rgba(146, 16, 38, 0.07);
+  background: rgba(190, 160, 136, 0.17);
   color: #860f23;
   border: 1px solid rgba(146, 16, 38, 0.12);
 }

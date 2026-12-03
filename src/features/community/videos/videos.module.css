@@ -156,7 +156,7 @@ a.card:focus-visible {
 .progress span {
   display: block;
   height: 100%;
-  background: #f4d1c6;
+  background: #f2dbc8;
   margin-inline-start: auto; /* fills from the right in RTL */
 }
 

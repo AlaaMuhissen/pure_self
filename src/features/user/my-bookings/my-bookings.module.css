@@ -13,7 +13,7 @@
   direction: rtl;
   font-family: 'Noto Naskh Arabic', serif;
   min-height: 100dvh;
-  background: #fcf3f0;
+  background: #fbf5f1;
   padding: clamp(20px, 5vw, 40px) clamp(16px, 4vw, 24px);
   padding-top: 64px;
   padding-bottom: max(env(safe-area-inset-bottom, 0px), 100px);
@@ -69,7 +69,7 @@
 .summaryPill {
   padding: 6px 14px; border-radius: 100px;
   font-size: 0.72rem; font-weight: 700;
-  background: rgba(252, 243, 240, 0.7);
+  background: rgba(251, 245, 241, 0.7);
   border: 1px solid rgba(172, 41, 63, 0.1);
   color: #991128;
 }
@@ -102,7 +102,7 @@
   color: #912f40;
   border-color: rgba(172, 41, 63, 0.12);
 }
-.chipInactive:hover { background: rgba(172, 41, 63,0.06); border-color: rgba(172, 41, 63,0.25); color: #ac293f; }
+.chipInactive:hover { background: rgba(190, 160, 136, 0.14); border-color: rgba(172, 41, 63,0.25); color: #ac293f; }
 
 .chipActive {
   background: linear-gradient(135deg, #ac293f 0%, #b91530 100%);
@@ -178,7 +178,7 @@
 }
 
 /* ─── Card divider + actions ─── */
-.cardDivider { height: 1px; background: rgba(172, 41, 63, 0.07); margin: 14px 0 0; }
+.cardDivider { height: 1px; background: rgba(190, 160, 136, 0.17); margin: 14px 0 0; }
 
 .cardActions {
   display: flex; align-items: center; gap: 8px;
@@ -188,7 +188,7 @@
 .actionDetails {
   padding: 9px 16px; border-radius: 12px;
   border: 1.5px solid rgba(172, 41, 63, 0.12);
-  background: rgba(252, 243, 240, 0.5);
+  background: rgba(251, 245, 241, 0.5);
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.78rem; font-weight: 700; color: #912f40;
   cursor: pointer; text-decoration: none;

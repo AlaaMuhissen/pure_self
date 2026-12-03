@@ -155,7 +155,7 @@
 }
 
 .chipInactive:hover {
-  background: rgba(146, 16, 38, 0.07);
+  background: rgba(190, 160, 136, 0.17);
   border-color: rgba(146, 16, 38, 0.25);
 }
 
@@ -256,7 +256,7 @@
   position: relative;
   aspect-ratio: 16 / 8;
   overflow: hidden;
-  background: rgba(146, 16, 38, 0.08);
+  background: rgba(190, 160, 136, 0.19);
 }
 
 .cardImg {
@@ -280,7 +280,7 @@
   font-family: 'Noto Naskh Arabic', serif;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  background: rgba(255, 241, 236, 0.92);
+  background: rgba(253, 245, 238, 0.92);
   color: var(--text-soft);
   border: 1px solid rgba(146, 16, 38, 0.2);
   backdrop-filter: blur(12px);
@@ -320,8 +320,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(248, 237, 234, 0.9);
-  border: 1px solid rgba(214, 176, 164, 0.6);
+  background: rgba(247, 240, 235, 0.9);
+  border: 1px solid rgba(211, 187, 167, 0.6);
   padding: 10px 14px;
   border-radius: 999px;
   flex-shrink: 0;
@@ -375,7 +375,7 @@
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: rgba(146, 16, 38, 0.08);
+  background: rgba(190, 160, 136, 0.19);
   border: 1px solid rgba(146, 16, 38, 0.15);
   display: flex;
   align-items: center;
@@ -387,7 +387,7 @@
 }
 
 .card:hover .cardArrow {
-  background: rgba(146, 16, 38, 0.14);
+  background: rgba(190, 160, 136, 0.34);
   transform: translateX(-3px);
 }
 

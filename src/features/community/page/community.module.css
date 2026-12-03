@@ -12,7 +12,7 @@
   direction: rtl;
   font-family: 'Noto Naskh Arabic', serif;
   min-height: 100dvh;
-  background: #fff1ec;
+  background: #f6ebe1;
   color: #751122;
   padding: clamp(84px, 12vw, 104px) clamp(14px, 4vw, 28px) max(env(safe-area-inset-bottom, 0px), 110px);
   box-sizing: border-box;
@@ -167,7 +167,7 @@
 }
 
 .facts > div {
-  background: #fff1ec;
+  background: #f6ebe1;
   border: 1px solid rgba(146, 16, 38, 0.08);
   border-radius: 16px;
   padding: 12px 14px;
@@ -195,7 +195,7 @@
   height: 5px;
   margin-top: 8px;
   border-radius: 100px;
-  background: rgba(134, 15, 35, 0.14);
+  background: rgba(190, 160, 136, 0.34);
   overflow: hidden;
 }
 
@@ -220,9 +220,9 @@
 
 .chip_ok     { background: rgba(22, 163, 74, 0.1);  color: #166534; }
 .chip_warn   { background: rgba(245, 158, 11, 0.12); color: #b45309; }
-.chip_muted  { background: rgba(146, 16, 38, 0.1);  color: #860f23; }
-.chip_danger { background: rgba(220, 38, 38, 0.1);  color: #b91c1c; }
-.chip_info   { background: rgba(83, 12, 24, 0.09);  color: #530c18; }
+.chip_muted  { background: rgba(190, 160, 136, 0.24);  color: #860f23; }
+.chip_danger { background: rgba(190, 160, 136, 0.24);  color: #b91c1c; }
+.chip_info   { background: rgba(190, 160, 136, 0.22);  color: #530c18; }
 
 /* ── Notices ──────────────────────────── */
 
@@ -236,9 +236,9 @@
   margin: 0 0 14px;
 }
 
-.notice       { background: rgba(146, 16, 38, 0.07); color: #751122; }
+.notice       { background: rgba(190, 160, 136, 0.17); color: #751122; }
 .noticeWarn   { background: rgba(245, 158, 11, 0.1); color: #92400e; }
-.noticeDanger { background: rgba(220, 38, 38, 0.07); color: #b91c1c; }
+.noticeDanger { background: rgba(190, 160, 136, 0.17); color: #b91c1c; }
 
 /* ── Terms ────────────────────────────── */
 
@@ -247,7 +247,7 @@
   border-radius: 14px;
   padding: 10px 14px;
   margin-bottom: 12px;
-  background: #fff4f1;
+  background: #fdf7f3;
 }
 
 .terms summary {
@@ -325,7 +325,7 @@
   border: 1.5px solid rgba(146, 16, 38, 0.2);
 }
 
-.btnOutline:hover { background: #fff1ec; }
+.btnOutline:hover { background: #f6ebe1; }
 
 .btnPrimary:focus-visible,
 .btnOutline:focus-visible,
@@ -348,7 +348,7 @@
 
 .skeleton {
   border-radius: 10px;
-  background: linear-gradient(90deg, rgba(146, 16, 38, 0.05) 25%, rgba(146, 16, 38, 0.1) 50%, rgba(146, 16, 38, 0.05) 75%);
+  background: linear-gradient(90deg, rgba(190, 160, 136, 0.12) 25%, rgba(190, 160, 136, 0.24) 50%, rgba(190, 160, 136, 0.12) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite;
 }

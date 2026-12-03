@@ -70,7 +70,7 @@
 @media (max-width: 859px) { .patientBtn { min-width: 180px; max-width: 220px; } }
 @media (min-width: 860px) { .patientBtn { width: 100%; } }
 
-.patientBtn:hover { border-color: #860f23; background: #fff1ec; }
+.patientBtn:hover { border-color: #860f23; background: #f6ebe1; }
 
 .patientBtnActive {
   background: linear-gradient(135deg, #860f23 0%, #b63b4f 100%);
@@ -120,7 +120,7 @@
   font-weight: 800;
   padding: 3px 9px;
   border-radius: 100px;
-  background: rgba(146, 16, 38, 0.08);
+  background: rgba(190, 160, 136, 0.19);
   color: #860f23;
   border: 1px solid rgba(146, 16, 38, 0.12);
   flex-shrink: 0;
@@ -227,14 +227,14 @@
 }
 
 .reportRow:first-child { border-top: none; }
-.reportRow:hover { background: rgba(252, 242, 239, 0.8); }
+.reportRow:hover { background: rgba(251, 245, 240, 0.8); }
 
 /* Date block on each row */
 .reportDateBlock {
   flex-shrink: 0;
   width: 62px;
   text-align: center;
-  background: rgba(146, 16, 38, 0.07);
+  background: rgba(190, 160, 136, 0.17);
   border: 1px solid rgba(146, 16, 38, 0.1);
   border-radius: 12px;
   padding: 7px 5px;
@@ -270,7 +270,7 @@
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: rgba(146, 16, 38, 0.07);
+  background: rgba(190, 160, 136, 0.17);
   border: 1px solid rgba(146, 16, 38, 0.12);
   display: flex;
   align-items: center;
@@ -281,7 +281,7 @@
   transition: background 0.18s ease;
 }
 
-.reportRow:hover .reportOpenArrow { background: rgba(158, 35, 55, 0.13); }
+.reportRow:hover .reportOpenArrow { background: rgba(190, 160, 136, 0.31); }
 
 /* ─────────────────────────────────────────
    Drawer

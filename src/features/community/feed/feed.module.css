@@ -62,7 +62,7 @@
 
 .postPinned {
   border-color: rgba(134, 15, 35, 0.32);
-  background: linear-gradient(180deg, #fff4f0 0%, #ffffff 60%);
+  background: linear-gradient(180deg, #fdf7f2 0%, #ffffff 60%);
 }
 
 .postMeta {
@@ -83,12 +83,12 @@
   border-radius: 100px;
   font-size: 0.7rem;
   font-weight: 700;
-  background: rgba(83, 12, 24, 0.08);
+  background: rgba(190, 160, 136, 0.19);
   color: #530c18;
 }
 
 .badgeAnnouncement {
-  background: rgba(182, 59, 79, 0.18);
+  background: rgba(190, 160, 136, 0.42);
   color: #860f23;
 }
 
@@ -126,7 +126,7 @@
   padding: 6px 14px;
   border-inline-start: 3px solid #b63b4f;
   color: #860f23;
-  background: rgba(255, 241, 236, 0.8);
+  background: rgba(253, 245, 238, 0.8);
   border-radius: 0 10px 10px 0;
 }
 .prose a { color: #860f23; font-weight: 700; text-underline-offset: 3px; }
@@ -166,7 +166,7 @@
   position: relative;
   padding: 0;
   border: none;
-  background: #f5e8e4;
+  background: #f4ece5;
   cursor: zoom-in;
   aspect-ratio: 4 / 3;
   overflow: hidden;
@@ -181,7 +181,7 @@
   display: block;
 }
 
-.gallery1 .galleryItem img { object-fit: contain; max-height: 460px; background: #f5e8e4; }
+.gallery1 .galleryItem img { object-fit: contain; max-height: 460px; background: #f4ece5; }
 
 .moreOverlay {
   position: absolute;
@@ -210,7 +210,7 @@
   padding: 10px 12px;
   border-radius: 14px;
   border: 1px solid rgba(146, 16, 38, 0.12);
-  background: #fff4f1;
+  background: #fdf7f3;
   color: #530c18;
   text-decoration: none;
   font-size: 0.85rem;
@@ -223,7 +223,7 @@
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: rgba(182, 59, 79, 0.2);
+  background: rgba(190, 160, 136, 0.42);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -310,7 +310,7 @@
   transition: background 0.15s ease;
 }
 
-.actionBtn:hover:not(:disabled) { background: rgba(146, 16, 38, 0.07); }
+.actionBtn:hover:not(:disabled) { background: rgba(190, 160, 136, 0.17); }
 .actionBtn:disabled { opacity: 0.5; cursor: not-allowed; }
 .liked { color: #b0142e; }
 
@@ -335,7 +335,7 @@
   width: 42px;
   height: 42px;
   border-radius: 12px;
-  background: rgba(146, 16, 38, 0.08);
+  background: rgba(190, 160, 136, 0.19);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -367,7 +367,7 @@
 }
 
 .error {
-  background: rgba(220, 38, 38, 0.07);
+  background: rgba(190, 160, 136, 0.17);
   color: #b91c1c;
   border-radius: 14px;
   padding: 10px 14px;
@@ -416,7 +416,7 @@
 
 .skeleton {
   border-radius: 10px;
-  background: linear-gradient(90deg, rgba(146, 16, 38, 0.05) 25%, rgba(146, 16, 38, 0.1) 50%, rgba(146, 16, 38, 0.05) 75%);
+  background: linear-gradient(90deg, rgba(190, 160, 136, 0.12) 25%, rgba(190, 160, 136, 0.24) 50%, rgba(190, 160, 136, 0.12) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s infinite;
 }
@@ -483,7 +483,7 @@
   padding: 11px 14px;
   border-radius: 16px;
   border: 1.5px solid rgba(146, 16, 38, 0.15);
-  background: #fff4f1;
+  background: #fdf7f3;
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.9rem;
   line-height: 1.7;
@@ -509,7 +509,7 @@
 .counterOver { color: #b91c1c; }
 
 .notice {
-  background: rgba(146, 16, 38, 0.07);
+  background: rgba(190, 160, 136, 0.17);
   color: #751122;
   border-radius: 14px;
   padding: 10px 14px;
@@ -542,7 +542,7 @@
   height: 34px;
   border-radius: 50%;
   flex-shrink: 0;
-  background: linear-gradient(135deg, #b63b4f, #d8bcb3);
+  background: linear-gradient(135deg, #b63b4f, #d6c4b5);
   color: white;
   display: flex;
   align-items: center;
@@ -613,7 +613,7 @@
   cursor: pointer;
 }
 
-.cAction:hover:not(:disabled) { background: rgba(146, 16, 38, 0.07); color: #860f23; }
+.cAction:hover:not(:disabled) { background: rgba(190, 160, 136, 0.17); color: #860f23; }
 .cAction:disabled { opacity: 0.5; cursor: default; }
 .cAction:focus-visible { outline: 2px solid rgba(134, 15, 35, 0.4); }
 
@@ -632,7 +632,7 @@
 }
 
 .threadPinned {
-  background: rgba(255, 241, 236, 0.9);
+  background: rgba(253, 245, 238, 0.9);
   border-radius: 16px;
   padding-inline: 10px;
   margin-inline: -10px;
@@ -673,7 +673,7 @@
   flex: none;
   border-radius: 50%;
   object-fit: cover;
-  background: linear-gradient(135deg, #b63b4f, #d8bcb3);
+  background: linear-gradient(135deg, #b63b4f, #d6c4b5);
   color: white;
   display: flex;
   align-items: center;
