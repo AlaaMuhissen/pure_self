@@ -27,9 +27,9 @@ import { ActivePill, CountUp, FillBar } from '../../../shared/motion/effects';
 import styles from './community.module.css';
 
 const DEFAULT_BENEFITS = [
-  'منشورات وإعلانات حصرية من فريق أنا',
+  'منشورات وإعلانات حصرية من الفريق',
   'مكتبة فيديوهات قصيرة تُضاف شهريًا',
-  'تعليقات ونقاشات مع فريق أنا',
+  'تعليقات ونقاشات مع الفريق',
 ];
 
 const fadeUp = {
@@ -63,7 +63,7 @@ const Landing: React.FC<{
   const navigate = useNavigate();
   const [accepted, setAccepted] = useState(false);
 
-  const title = landing.landing_content.title || 'مجتمع أنا';
+  const title = landing.landing_content.title || 'المجتمع';
   const subtitle =
     landing.landing_content.subtitle ||
     'مساحة خاصة وآمنة للمشتركات، بمحتوى جديد كل شهر.';
@@ -100,7 +100,7 @@ const Landing: React.FC<{
         <h2 className={styles.cardTitle}>كيف أنضم؟</h2>
         <ol className={styles.steps}>
           <li>اضغطي «انضمي الآن» وسيُفتح واتساب برسالة جاهزة.</li>
-          <li>أكملي الدفع مع فريق أنا عبر واتساب.</li>
+          <li>أكملي الدفع مع الفريق عبر واتساب.</li>
           <li>بعد تأكيد الدفع تُفعَّل عضويتكِ ويظهر لكِ كل المحتوى.</li>
         </ol>
 
@@ -109,8 +109,8 @@ const Landing: React.FC<{
         {blocked && (
           <div className={styles.noticeDanger}>
             {status === 'revoked'
-              ? 'عضويتكِ في المجتمع ملغاة. للاستفسار تواصلي مع فريق أنا.'
-              : 'عضويتكِ موقوفة حاليًا. للاستفسار تواصلي مع فريق أنا.'}
+              ? 'عضويتكِ في المجتمع ملغاة. للاستفسار تواصلي مع الفريق.'
+              : 'عضويتكِ موقوفة حاليًا. للاستفسار تواصلي مع الفريق.'}
           </div>
         )}
 
@@ -150,7 +150,7 @@ const Landing: React.FC<{
             </button>
             {!landing.whatsapp_available && (
               <p className={styles.hint}>
-                سيتم حفظ طلبكِ وسيتواصل معكِ فريق أنا.
+                سيتم حفظ طلبكِ وسيتواصل معكِ الفريق.
               </p>
             )}
           </>
@@ -174,7 +174,7 @@ const MemberHome: React.FC<{
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
   const view = params.get('view') === 'videos' ? 'videos' : 'posts';
-  const title = landing.landing_content.title || 'مجتمع أنا';
+  const title = landing.landing_content.title || 'المجتمع';
   const lapsed = me.status === 'expired' || me.status === 'suspended';
   const showRenew = !me.is_admin && !me.is_specialist && (lapsed || me.expiring_soon) && me.status !== 'suspended';
 

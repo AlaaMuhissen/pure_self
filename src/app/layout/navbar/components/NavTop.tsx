@@ -7,6 +7,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import Wordmark from '../../../../shared/brand/Wordmark';
 import { UI_STRINGS } from '../../../../constants';
 import type { NavItem, NavTokens } from '../hooks/useNavbar';
 import styles from '../navbar.module.css';
@@ -67,7 +68,7 @@ const NavTop: React.FC<Props> = ({
         onClick={() => onNavigate('landing')}
         aria-label="الذهاب للرئيسية"
       >
-        {UI_STRINGS.appName}
+        <Wordmark size="nav" />
       </button>
 
       <nav className={styles.links} role="menubar">

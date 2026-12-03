@@ -54,7 +54,7 @@ const AdminDashboard: React.FC = () => {
           <div>
             <div className={styles.eyebrow}>لوحة الإدارة</div>
             <h1 className={styles.pageTitle}>لوحة التحكم</h1>
-            <p className={styles.pageSubtitle}>تحليلات وإدارة منصة أنا</p>
+            <p className={styles.pageSubtitle}>تحليلات وإدارة المنصة</p>
           </div>
           <button className={styles.btnAdd} onClick={form.open}>
             <span>+</span> إضافة محتوى

@@ -192,7 +192,7 @@ const MembersTab: React.FC<Props> = ({ filter, onFilterChange, onOpenMember, ref
                   onChange={e => setEmail(e.target.value)}
                   placeholder="name@example.com"
                 />
-                <div className={shared.hint}>يجب أن يكون لديها حساب في أنا. بعد الإضافة سجّلي دفعتها لتفعيل العضوية.</div>
+                <div className={shared.hint}>يجب أن يكون لديها حساب في الموقع. بعد الإضافة سجّلي دفعتها لتفعيل العضوية.</div>
               </div>
               <div className={styles.formFooter}>
                 <button className={shared.btnPrimary} type="submit" disabled={saving}>

@@ -1,7 +1,7 @@
 /**
  * PathsSection.tsx — features/public/landing/components
  *
- * "ماذا تجدين في أنا؟" — the three ways into Ana, each with live data:
+ * "ماذا تجدين هنا؟": the three ways into Lubna Space, each with live data:
  *   - Library:   the newest titles, each opening its page
  *   - Sessions:  specialists taking bookings (faces + count)
  *   - Community: the real price and period
@@ -96,7 +96,7 @@ const PathsSection: React.FC<Props> = ({ latest, specialists, community }) => {
         viewport={{ once: true }}
         transition={{ duration: 0.7, ease: ease.out }}
       >
-        ماذا تجدين في أنا؟
+        ماذا تجدين هنا؟
       </motion.h2>
 
       <div className={`${styles.pathsGrid} ${stack ? styles.pathsStack : ''}`}>
@@ -205,8 +205,8 @@ const PathsSection: React.FC<Props> = ({ latest, specialists, community }) => {
           whileTap={press.whileTap}
           {...hover}
         >
-          <h3 className={styles.pathTitle}>مجتمع أنا</h3>
-          <p className={styles.pathText}>منشورات وفيديوهات للمشتركات فقط، ونقاشات هادئة مع فريق أنا.</p>
+          <h3 className={styles.pathTitle}>المجتمع</h3>
+          <p className={styles.pathText}>منشورات وفيديوهات للمشتركات فقط، ونقاشات هادئة مع الفريق.</p>
           {community ? (
             <div className={styles.price}>
               <span className={styles.priceValue}>

@@ -128,7 +128,7 @@ const AccountStatusCard: React.FC<Props> = ({
               </h3>
 
               <p style={{ margin: 0, textAlign: 'center', color: '#945558', fontSize: '0.92rem', lineHeight: 1.7 }}>
-                سيتواصل معكِ فريق أنا عبر واتساب لإتمام الإلغاء. يبقى اشتراككِ فعالاً حتى ذلك الحين 🌷
+                سيتواصل معكِ الفريق عبر واتساب لإتمام الإلغاء. يبقى اشتراككِ فعالاً حتى ذلك الحين 🌷
               </p>
 
               <button

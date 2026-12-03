@@ -199,7 +199,7 @@ const SpecialistProfilePage: React.FC = () => {
       {/* ════ Why Choose Us section ════ */}
       <div className={styles.divider}>
         <div className={styles.dividerLine} />
-        <span className={styles.dividerLabel}>✦ لماذا تختارين "أنا"؟</span>
+        <span className={styles.dividerLabel}>✦ لماذا تختارين الاستشارة معنا؟</span>
         <div className={styles.dividerLine} />
       </div>
 

@@ -101,7 +101,7 @@ const Feed: React.FC<{ canInteract: boolean; isAdmin?: boolean }> = ({ canIntera
         ))
       ) : pinned.length + items.length === 0 ? (
         <div className={styles.empty}>
-          {filter === 'all' ? 'لم يُنشر شيء بعد. سيظهر هنا كل جديد من فريق أنا.' : 'لا توجد إعلانات بعد.'}
+          {filter === 'all' ? 'لم يُنشر شيء بعد. سيظهر هنا كل جديد من الفريق.' : 'لا توجد إعلانات بعد.'}
         </div>
       ) : (
         <>

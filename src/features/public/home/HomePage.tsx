@@ -78,7 +78,7 @@ const HomePage: React.FC = () => {
             className={styles.heroTitle}
             style={reduce ? undefined : { scale: titleScale, transformOrigin: 'right center' }}
           >
-            مكتبة أنا
+            المكتبة
           </motion.h2>
           <p className={styles.heroSub}>رحلتكِ لاكتشاف الذات تبدأ من هنا...</p>
         </motion.div>

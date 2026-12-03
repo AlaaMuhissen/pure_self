@@ -12,7 +12,7 @@ test.describe('signed out', () => {
   test('sees the price and is asked to sign in to join', async ({ page }) => {
     await as(page, 'visitor');
     await page.goto('/community');
-    await expect(page.getByRole('heading', { name: 'مجتمع أنا' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'المجتمع', exact: true })).toBeVisible();
     await expect(page.getByText('30 دولار')).toBeVisible();
     await expect(page.getByRole('button', { name: 'سجّلي الدخول للانضمام' })).toBeVisible();
   });

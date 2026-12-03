@@ -37,7 +37,7 @@ type Topic = 'new_posts' | 'announcements' | 'replies' | 'reminders';
 
 const TOPICS: { key: Topic; label: string; hint: string }[] = [
   { key: 'new_posts', label: 'منشورات وفيديوهات جديدة', hint: 'رسالة واحدة تجمع ما نُشر' },
-  { key: 'announcements', label: 'الإعلانات', hint: 'أخبار مهمة من فريق أنا' },
+  { key: 'announcements', label: 'الإعلانات', hint: 'أخبار مهمة من الفريق' },
   { key: 'replies', label: 'الردود على تعليقاتي', hint: '' },
   { key: 'reminders', label: 'تذكير انتهاء الاشتراك', hint: '' },
 ];

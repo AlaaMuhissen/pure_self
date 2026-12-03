@@ -51,7 +51,7 @@ const WhyCardsSection: React.FC<Props> = ({
       {/* Header row */}
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4, flexWrap: 'wrap', gap: 10 }}>
         <div>
-          <div className={shared.sectionTitle}><span>✦</span> بطاقات "لماذا أنا؟"</div>
+          <div className={shared.sectionTitle}><span>✦</span> بطاقات "لماذا هذه المساحة؟"</div>
           <p className={shared.sectionSubtitle} style={{ marginBottom: 0 }}>
             البطاقات التي تظهر في قسم الأسباب بالصفحة الرئيسية
           </p>

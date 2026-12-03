@@ -33,6 +33,7 @@ import AmbientBackground from '../shared/components/AmbientBackground';
 import PathsSection from './components/PathsSection';
 import { useLanding } from './hooks/useLanding';
 
+import Wordmark, { BrandStar } from '../../../shared/brand/Wordmark';
 import styles from './landing.module.css';
 
 /** Rises once when it scrolls into view. */
@@ -86,12 +87,16 @@ const LandingPage: React.FC = () => {
               visible: {
                 clipPath: 'circle(75% at 50% 50%)', filter: 'blur(0px)', scale: 1,
                 transition: { duration: 1.2, ease: [0.6, 0, 0.2, 1] },
-                // Drop the clip once open so the logo's shadow isn't cut
+                // Drop the clip once open so nothing stays cut
                 transitionEnd: { clipPath: 'none', filter: 'none' },
               },
             }}
           >
-            <img src="/ana_logo_2.jpeg" alt="أنا، مساحتكِ للتشافي والنمو" className={styles.heroLogo} />
+            <span className={styles.heroBrand}>
+              <BrandStar />
+              <Wordmark size="hero" />
+              <span className={styles.heroTagline}>مساحتكِ للتشافي والنمو</span>
+            </span>
           </motion.h1>
 
           <motion.p variants={arrive} className={styles.heroLead}>
@@ -120,7 +125,7 @@ const LandingPage: React.FC = () => {
             <div className={styles.bioImgFrame}>
               <div className={styles.bioShape} aria-hidden="true" />
               <motion.div ref={photoRef} className={styles.bioPhotoCard} style={reduce ? undefined : { clipPath: photoClip }}>
-                <img className={styles.bioPhotoImg} src="/lubna_pic.jpg" alt="لبنى، مؤسسة أنا" loading="lazy" />
+                <img className={styles.bioPhotoImg} src="/lubna_pic.jpg" alt="لبنى، مؤسسة Lubna Space" loading="lazy" />
               </motion.div>
               <Rise className={styles.bioFloatTag} delay={0.2}>رفيقتكِ في الرحلة</Rise>
             </div>
@@ -146,7 +151,7 @@ const LandingPage: React.FC = () => {
               />
               <Rise>
                 <p>
-                  من خلال "أنا" أشارك رسائل، مشاعر، ومساحات تساعدكِ على الاقتراب من نفسكِ أكثر، وعلى بناء علاقة مليئة بالحب، الوعي، والسلام الداخلي.
+                  من خلال هذه المساحة أشارك رسائل، مشاعر، ومساحات تساعدكِ على الاقتراب من نفسكِ أكثر، وعلى بناء علاقة مليئة بالحب، الوعي، والسلام الداخلي.
                 </p>
               </Rise>
             </div>
@@ -155,10 +160,10 @@ const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* ═════════════════════ 4. WHY ANA ═════════════════════ */}
+      {/* ═════════════════════ 4. WHY THIS SPACE ═════════════════════ */}
       {features.length > 0 && (
         <section className={styles.why} aria-labelledby="why-title">
-          <Rise><h2 id="why-title" className={styles.sectionTitle}>لماذا "أنا"؟</h2></Rise>
+          <Rise><h2 id="why-title" className={styles.sectionTitle}>لماذا هذه المساحة؟</h2></Rise>
           <ul className={styles.whyList}>
             {features.map((f, i) => (
               <motion.li

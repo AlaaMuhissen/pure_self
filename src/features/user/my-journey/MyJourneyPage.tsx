@@ -58,7 +58,7 @@ const MyJourneyPage: React.FC = () => {
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       >
         <div className={styles.eyebrow}>رحلتي الشخصية</div>
-        <h1 className={styles.title}>رحلتي مع أنا</h1>
+        <h1 className={styles.title}>رحلتي</h1>
         <p className={styles.subtitle}>
           {loading
             ? 'جاري التحميل...'

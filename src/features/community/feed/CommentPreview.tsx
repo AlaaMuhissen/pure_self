@@ -66,7 +66,7 @@ const Item: React.FC<{
       )}
       <p className={styles.pvText}>
         <b className={styles.pvName}>{c.author.name}</b>{' '}
-        {c.author.is_admin && <><span className={styles.adminTag}>فريق أنا</span>{' '}</>}
+        {c.author.is_admin && <><span className={styles.adminTag}>الفريق</span>{' '}</>}
         {c.author.is_specialist && <><span className={`${styles.adminTag} ${styles.specialistTag}`}>مختصة</span>{' '}</>}
         {c.body}
       </p>
