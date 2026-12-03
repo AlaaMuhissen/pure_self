@@ -84,7 +84,7 @@
 
 /* "رفع صورة جديدة" button in side card */
 .uploadBtn {
-  border: 1.5px solid rgba(158, 35, 55, 0.16);
+  border: 1.5px solid #860f23;
   background: rgba(253, 245, 238, 0.8);
   color: #860f23;
   border-radius: 14px;
@@ -97,7 +97,7 @@
 
 .uploadBtn:hover {
   background: rgba(190, 160, 136, 0.17);
-  border-color: rgba(146, 16, 38, 0.3);
+  border-color: #860f23;
 }
 
 /* ─────────────────────────────────────────
@@ -444,7 +444,7 @@
   padding: 0.55rem 1.1rem;
   background: transparent;
   color: #921026;
-  border: 1.5px solid rgba(146, 16, 38, 0.25);
+  border: 1.5px solid #860f23;
   border-radius: 12px;
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.9rem;
@@ -455,7 +455,7 @@
 
 .ghostBtn:hover:not(:disabled) {
   background: rgba(190, 160, 136, 0.17);
-  border-color: rgba(146, 16, 38, 0.4);
+  border-color: #860f23;
 }
 
 .ghostBtn:disabled { opacity: 0.5; cursor: not-allowed; }

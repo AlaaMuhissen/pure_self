@@ -50,7 +50,7 @@
 
 .headerCover {
   height: 54px;
-  background: linear-gradient(135deg, #860f23 0%, #b63b4f 55%, #f6ebe1 100%);
+  background: linear-gradient(135deg, #6e0c1c 0%, #9b1128 100%);
   position: relative;
 }
 
@@ -100,7 +100,7 @@
   gap: 7px;
   padding: 11px 20px;
   border-radius: 13px;
-  background: linear-gradient(135deg, #860f23, #b63b4f);
+  background: linear-gradient(135deg, #6e0c1c, #9b1128);
   color: white;
   border: none;
   font-family: 'Noto Naskh Arabic', serif;
@@ -576,7 +576,7 @@
 /* Row action buttons */
 .btnEdit {
   background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(146, 16, 38, 0.14);
+  border: 1px solid #860f23;
   color: #860f23;
   padding: 6px 12px;
   border-radius: 9px;
@@ -613,7 +613,7 @@
   gap: 7px;
   padding: 13px;
   border-radius: 13px;
-  background: linear-gradient(135deg, #860f23, #b63b4f);
+  background: linear-gradient(135deg, #6e0c1c, #9b1128);
   color: white;
   border: none;
   font-family: 'Noto Naskh Arabic', serif;
@@ -638,7 +638,7 @@
   border-radius: 13px;
   background: rgba(253, 245, 238, 0.8);
   color: #860f23;
-  border: 1.5px solid rgba(146, 16, 38, 0.15);
+  border: 1.5px solid #860f23;
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.88rem;
   font-weight: 700;
@@ -646,7 +646,7 @@
   transition: all 0.2s ease;
 }
 
-.btnOutline:hover { background: rgba(190, 160, 136, 0.17); border-color: rgba(146, 16, 38, 0.28); }
+.btnOutline:hover { background: rgba(190, 160, 136, 0.17); border-color: #860f23; }
 
 /* ─────────────────────────────────────────
    9. Image upload field
@@ -721,7 +721,7 @@
   padding: 10px 18px;
   border-radius: 13px;
   background: rgba(190, 160, 136, 0.17);
-  border: 1.5px solid rgba(146, 16, 38, 0.15);
+  border: 1.5px solid #860f23;
   color: #860f23;
   font-family: 'Noto Naskh Arabic', serif;
   font-size: 0.82rem;
@@ -733,5 +733,5 @@
 
 .imagePickBtn:hover {
   background: rgba(190, 160, 136, 0.29);
-  border-color: rgba(146, 16, 38, 0.28);
+  border-color: #860f23;
 }

@@ -55,7 +55,7 @@
 /* Gradient cover with decorative leaf pattern */
 .headerCover {
   height: 56px;
-  background: linear-gradient(135deg, #860f23 0%, #b63b4f 55%, #f6ebe1 100%);
+  background: linear-gradient(135deg, #6e0c1c 0%, #9b1128 100%);
   position: relative;
 }
 
@@ -104,7 +104,7 @@
   width: 100%;
   padding: 13px;
   border-radius: 13px;
-  background: linear-gradient(135deg, #860f23 0%, #b63b4f 100%);
+  background: linear-gradient(135deg, #6e0c1c 0%, #9b1128 100%);
   color: white;
   border: none;
   font-family: 'Noto Naskh Arabic', serif;
@@ -141,7 +141,7 @@
   padding: 8px 16px;
   border-radius: 11px;
   background: rgba(190, 160, 136, 0.17);
-  border: 1px solid rgba(146, 16, 38, 0.14);
+  border: 1px solid #860f23;
   color: #860f23;
   font-size: 0.78rem;
   font-weight: 700;

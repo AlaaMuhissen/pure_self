@@ -187,13 +187,13 @@
 .btnSecondary {
   color: #860f23;
   background: var(--paper);
-  border: 1.5px solid rgba(134, 15, 35, 0.3);
+  border: 1.5px solid #860f23;
   backdrop-filter: blur(12px);
   transition: border-color 0.3s ease, background 0.3s ease;
 }
 
 .btnSecondary:hover {
-  border-color: rgba(134, 15, 35, 0.55);
+  border-color: #860f23;
   background: #fff;
 }
 

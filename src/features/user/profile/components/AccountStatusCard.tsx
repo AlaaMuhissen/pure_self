@@ -135,7 +135,7 @@ const AccountStatusCard: React.FC<Props> = ({
                 onClick={onCloseCancelPopup}
                 style={{
                   marginTop: 22, width: '100%', border: 'none', borderRadius: 16, padding: 14,
-                  background: 'linear-gradient(135deg,#ac293f,#b91530)',
+                  background: 'linear-gradient(135deg,#8e1025,#b0142e)',
                   color: 'white', fontWeight: 700, cursor: 'pointer',
                   fontFamily: "'Noto Naskh Arabic', serif",
                   boxShadow: '0 8px 24px rgba(172, 41, 63,0.25)',

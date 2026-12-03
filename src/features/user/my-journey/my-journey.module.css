@@ -51,7 +51,7 @@
 .statHero {
   border-radius: 24px;
   padding: clamp(22px, 5vw, 32px);
-  background: linear-gradient(135deg, #860f23 0%, #b63b4f 100%);
+  background: linear-gradient(135deg, #6e0c1c 0%, #9b1128 100%);
   color: white;
   position: relative;
   overflow: hidden;

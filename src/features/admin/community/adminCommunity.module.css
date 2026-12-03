@@ -38,7 +38,7 @@
 .tab:hover { background: rgba(190, 160, 136, 0.14); }
 
 .tabActive {
-  background: linear-gradient(135deg, #860f23, #b63b4f);
+  background: linear-gradient(135deg, #6e0c1c, #9b1128);
   color: white;
 }
 
@@ -67,7 +67,7 @@
 }
 
 button.stat { cursor: pointer; font-family: inherit; }
-button.stat:hover { border-color: rgba(146, 16, 38, 0.25); }
+button.stat:hover { border-color: #860f23; }
 
 .statLabel {
   font-size: 0.74rem;
@@ -178,7 +178,7 @@ button.stat:hover { border-color: rgba(146, 16, 38, 0.25); }
   height: 42px;
   border-radius: 12px;
   flex-shrink: 0;
-  background: linear-gradient(135deg, #860f23, #b63b4f);
+  background: linear-gradient(135deg, #6e0c1c, #9b1128);
   color: white;
   display: flex;
   align-items: center;
@@ -650,7 +650,7 @@ button.stat:hover { border-color: rgba(146, 16, 38, 0.25); }
   width: 30px;
   height: 30px;
   border-radius: 8px;
-  border: 1px solid rgba(146, 16, 38, 0.15);
+  border: 1px solid #860f23;
   background: white;
   color: #860f23;
   cursor: pointer;
@@ -727,7 +727,7 @@ button.stat:hover { border-color: rgba(146, 16, 38, 0.25); }
   border-radius: 10px;
   object-fit: cover;
   flex-shrink: 0;
-  background: linear-gradient(135deg, #b63b4f, #860f23);
+  background: linear-gradient(135deg, #9b1128, #6e0c1c);
   color: white !important;
   display: flex;
   align-items: center;

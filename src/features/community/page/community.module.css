@@ -76,7 +76,7 @@
   margin-top: 18px;
   padding: 10px 22px;
   border-radius: 100px;
-  background: linear-gradient(135deg, #860f23, #b63b4f);
+  background: linear-gradient(135deg, #6e0c1c, #9b1128);
   color: white;
   box-shadow: 0 8px 26px rgba(134, 15, 35, 0.28);
 }
@@ -312,7 +312,7 @@
 .btnPrimary {
   border: none;
   color: white;
-  background: linear-gradient(135deg, #860f23, #b63b4f);
+  background: linear-gradient(135deg, #6e0c1c, #9b1128);
   box-shadow: 0 8px 26px rgba(134, 15, 35, 0.3);
 }
 
@@ -322,7 +322,7 @@
 .btnOutline {
   background: white;
   color: #860f23;
-  border: 1.5px solid rgba(146, 16, 38, 0.2);
+  border: 1.5px solid #860f23;
 }
 
 .btnOutline:hover { background: #f6ebe1; }
