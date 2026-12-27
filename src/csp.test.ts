@@ -33,6 +33,9 @@ describe('buildCsp', () => {
     expect(get('frame-src')).toContain('https://iframe.mediadelivery.net');
     expect(get('object-src')).toBe("object-src 'none'");
   });
+  it('allows the app fallback backend when VITE_API_BASE_URL is not set', () => {
+    expect(buildCsp({ clerkKey: key('clerk.lubnaspace.com') })).toContain('connect-src \'self\' http://localhost:8080');
+  });
   it('adds nothing when the Clerk host is unknown', () => {
     expect(buildCsp({ clerkKey: 'pk_test_e2e' })).toBeNull();
   });

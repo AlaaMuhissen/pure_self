@@ -10,7 +10,8 @@
  * for the deployment:
  *   - Clerk's Frontend API host, read from VITE_CLERK_PUBLISHABLE_KEY
  *     (the key is "pk_test_" or "pk_live_" + base64 of that host + "$")
- *   - the backend's address, VITE_API_BASE_URL
+ *   - the backend's address, VITE_API_BASE_URL (or http://localhost:8080,
+ *     the app's own fallback, when it is not set)
  *
  * If the Clerk host cannot be read from the key, no policy is added (and the
  * build prints a warning): a wrong policy would lock everyone out of the site.
@@ -47,7 +48,8 @@ function origin(url: string | undefined): string | null {
 export function buildCsp(opts: { clerkKey?: string; apiUrl?: string; dev?: boolean }): string | null {
   const clerk = clerkFrontendApi(opts.clerkKey);
   if (!clerk) return null;
-  const api = origin(opts.apiUrl);
+  // Same fallback as API_BASE in src/constants.ts
+  const api = origin(opts.apiUrl || 'http://localhost:8080');
   const list = (...xs: (string | null | false | undefined)[]) => xs.filter(Boolean).join(' ');
 
   const directives: Record<string, string> = {
