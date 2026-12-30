@@ -82,7 +82,7 @@ const MembersTab: React.FC<Props> = ({ filter, onFilterChange, onOpenMember, ref
     e.preventDefault();
     setSaving(true);
     try {
-      const res = await call(t => addMember(t, email));
+      const res = await call(t => addMember(t, email.trim()));
       showToast(res.created ? '✓ تمت إضافة العضوة' : 'العضوة موجودة بالفعل', true);
       setAdding(false);
       setEmail('');
@@ -103,7 +103,7 @@ const MembersTab: React.FC<Props> = ({ filter, onFilterChange, onOpenMember, ref
           type="search"
           value={q}
           onChange={e => setQ(e.target.value)}
-          placeholder="ابحثي بالاسم أو البريد..."
+          placeholder="ابحثي بالاسم أو اسم المستخدم أو البريد..."
           aria-label="بحث"
         />
         <button className={shared.btnPrimary} onClick={() => setAdding(true)}>+ إضافة عضوة</button>
@@ -154,7 +154,7 @@ const MembersTab: React.FC<Props> = ({ filter, onFilterChange, onOpenMember, ref
                 )}
                 <div className={styles.rowMain}>
                   <div className={styles.rowName}>{m.name || m.username || m.email}</div>
-                  <div className={styles.rowSub}>{m.email}</div>
+                  <div className={styles.rowSub}>{m.email || (m.username ? `@${m.username}` : '')}</div>
                 </div>
                 <div className={styles.rowMeta}>
                   {m.status === 'pending' && m.requested_at && <>طلبت في {formatDate(m.requested_at)}</>}
@@ -181,16 +181,20 @@ const MembersTab: React.FC<Props> = ({ filter, onFilterChange, onOpenMember, ref
           <Modal title="إضافة عضوة" onClose={() => setAdding(false)}>
             <form className={styles.form} onSubmit={submitAdd}>
               <div>
-                <label className={shared.label} htmlFor="add-email">البريد الإلكتروني لحسابها</label>
+                <label className={shared.label} htmlFor="add-email">اسم المستخدم أو البريد الإلكتروني لحسابها</label>
                 <input
                   id="add-email"
                   className={shared.input}
-                  type="email"
+                  type="text"
                   dir="ltr"
+                  autoCapitalize="none"
+                  autoCorrect="off"
+                  spellCheck={false}
                   required
+                  minLength={2}
                   value={email}
                   onChange={e => setEmail(e.target.value)}
-                  placeholder="name@example.com"
+                  placeholder="username / name@example.com"
                 />
                 <div className={shared.hint}>يجب أن يكون لديها حساب في الموقع. بعد الإضافة سجّلي دفعتها لتفعيل العضوية.</div>
               </div>

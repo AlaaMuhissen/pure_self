@@ -229,11 +229,12 @@ export async function fetchMemberDetail(token: string, id: string) {
   return (await apiFetchWithToken<Ok<MemberDetail>>(`${A}/members/${id}`, token)).data;
 }
 
-export async function addMember(token: string, email: string) {
+/** identifier: the email or the username of her account. */
+export async function addMember(token: string, identifier: string) {
   return (
     await apiFetchWithToken<Ok<{ id: string; created: boolean }>>(`${A}/members`, token, {
       method: 'POST',
-      body: JSON.stringify({ email }),
+      body: JSON.stringify({ identifier }),
     })
   ).data;
 }
