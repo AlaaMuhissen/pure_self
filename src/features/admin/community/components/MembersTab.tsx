@@ -140,7 +140,11 @@ const MembersTab: React.FC<Props> = ({ filter, onFilterChange, onOpenMember, ref
                     <>{m.status === 'active' ? 'حتى' : 'انتهت'} {formatDate(m.entitled_until)}</>
                   )}
                 </div>
-                <StatusChip status={m.status === 'active' && m.expiring_soon ? 'expiring' : m.status} />
+                <span className={styles.rowTags}>
+                  {m.is_new && <span className={styles.newTag}>جديدة</span>}
+                  {!m.email && <span className={styles.noEmailTag}>بدون بريد</span>}
+                  <StatusChip status={m.status === 'active' && m.expiring_soon ? 'expiring' : m.status} />
+                </span>
               </button>
             ))}
           </div>

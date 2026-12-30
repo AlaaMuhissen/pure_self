@@ -856,3 +856,33 @@ button.stat:hover { border-color: #860f23; }
   padding: 2px 9px;
   white-space: nowrap;
 }
+
+/* New member (first subscription) vs renewal */
+.rowTags {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+.newTag,
+.renewTag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 100px;
+  padding: 2px 9px;
+  white-space: nowrap;
+}
+
+.newTag {
+  color: #ffffff;
+  background: #860f23;
+}
+
+.renewTag {
+  color: #860f23;
+  background: #f6ebe1;
+  border: 1px solid #ead7cc;
+}

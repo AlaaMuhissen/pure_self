@@ -76,17 +76,17 @@ window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
   if (p === '/community/me') return s === 'visitor' ? ok('Unauthorized', 401) : ok({ ...fx.me[s], join_whatsapp_link: ['none', 'pending'].includes(s) ? 'https://wa.me/962791234567?text=%D8%A3%D8%B1%D8%BA%D8%A8' : null });
   if (p === '/community/join') return ok({ ...fx.join, whatsapp_link: 'about:blank' });
   if (p === '/admin/community/overview') return ok(fx.overview);
-  if (p === '/admin/community/members' && m === 'GET') { const st = url.searchParams.get('status') || 'all'; const q = (url.searchParams.get('q')||'').toLowerCase(); const d = fx.members[st]; const items = d.items.filter((x:any)=>!q || (x.name+x.email).toLowerCase().includes(q)); return ok({ total: items.length, items }); }
+  if (p === '/admin/community/members' && m === 'GET') { const st = url.searchParams.get('status') || 'all'; const q = (url.searchParams.get('q')||'').toLowerCase(); const d = fx.members[st]; const items = d.items.filter((x:any)=>!q || (x.name+x.email).toLowerCase().includes(q)).map((x:any)=>({ ...x, is_new: x.status === 'pending' || x.name === 'نور حسن' })); return ok({ total: items.length, items }); }
   if (p === '/admin/community/users') { const q = (url.searchParams.get('q') || '').toLowerCase(); const all = [
     { id: 'pu1', name: 'هالة', username: 'hala_x', email: null, profile_image: null, created_at: '2026-12-20T10:00:00Z', member_id: null, member_status: null, has_email: false },
     { id: 'pu2', name: 'سلمى', username: 'salma', email: 'salma@mail.com', profile_image: null, created_at: '2026-12-19T10:00:00Z', member_id: null, member_status: null, has_email: true },
     { id: 'pu3', name: 'ريم سالم', username: 'reem', email: 'reem@mail.com', profile_image: null, created_at: '2026-11-29T03:49:43Z', member_id: '3e7f2378-514c-4ba7-a3ef-405928118c96', member_status: 'active', has_email: true },
   ]; return ok(all.filter(u => !q || [u.name, u.username, u.email].some(v => (v || '').toLowerCase().includes(q)))); }
   if (p === '/admin/community/members' && m === 'POST') return ok({ id: '3e7f2378-514c-4ba7-a3ef-405928118c96', created: true }, 201);
-  if (/^\/admin\/community\/members\/[^/]+\/welcome$/.test(p)) return ok({ kind: 'welcome', title: 'أهلًا بكِ في المجتمع', body: 'يسعدنا انضمامكِ! عضويتكِ فعّالة الآن حتى 29 يناير 2027.\n\nماذا ينتظركِ في الداخل:\n• فيديوهات ومنشورات من المختصات', details: [], name: 'ريم سالم' });
+  if (/^\/admin\/community\/members\/[^/]+\/welcome$/.test(p)) return ok({ kind: 'welcome', title: 'Welcome to Our Community! 🤍', body: 'عزيزتي،\n\nWelcome to Our Community! 🤍\n\nشكرًا لثقتك وانضمامك إلى الكوميونتي.\n\nWith love,\nLubna', details: [], name: 'ريم سالم', plain: true });
   if (/^\/admin\/community\/members\/[^/]+\/payments\/[^/]+\/receipt$/.test(p) && m === 'GET') return ok({ kind: 'receipt', title: 'إيصال الدفع LS-000012', body: 'شكرًا لكِ! استلمنا دفعتكِ، وهذه تفاصيلها. احتفظي بهذا الإيصال.', details: [['رقم الإيصال', 'LS-000012'], ['المبلغ', '30 USD'], ['طريقة الدفع', 'واتساب']], name: 'ريم سالم', receipt_no: 'LS-000012' });
-  const dm = p.match(/^\/admin\/community\/members\/([^/]+)$/); if (dm) return ok(fx.detail[dm[1]]);
-  if (p === '/admin/community/settings') return ok(fx.settings);
+  const dm = p.match(/^\/admin\/community\/members\/([^/]+)$/); if (dm) { const d = fx.detail[dm[1]]; return ok({ ...d, member: { ...d.member, is_new: d.member.name === 'نور حسن' } }); }
+  if (p === '/admin/community/settings') return ok({ ...fx.settings, welcome_email_subject: 'Welcome to Our Community! 🤍', welcome_email_text: 'عزيزتي،\n\nWelcome to Our Community! 🤍\n\nرابط الدخول إلى الكوميونتي:\n{link}\n\nWith love,\nLubna' });
   if (p === '/admin/community/audit-log') return ok(fx.audit);
   if (p.startsWith('/admin/community/members/') && m === 'POST') return ok({ became_active: true }, 201);
   if (p === '/community/videos') return ok(s === 'expired' ? fx.library.expired : fx.library.active);
