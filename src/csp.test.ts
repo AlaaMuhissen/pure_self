@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildCsp, clerkFrontendApi } from '../csp';
 
-const key = (host: string, kind = 'live') => `pk_${kind}_${Buffer.from(`${host}$`).toString('base64')}`;
+const key = (host: string, kind = 'live') => `pk_${kind}_${btoa(`${host}$`)}`;
 
 describe('clerkFrontendApi', () => {
   it('reads the Clerk host from a publishable key', () => {
@@ -11,7 +11,7 @@ describe('clerkFrontendApi', () => {
   it('refuses anything else', () => {
     expect(clerkFrontendApi(undefined)).toBeNull();
     expect(clerkFrontendApi('pk_test_e2e')).toBeNull();
-    expect(clerkFrontendApi(`pk_live_${Buffer.from('evil.com/x" onload=$').toString('base64')}`)).toBeNull();
+    expect(clerkFrontendApi(`pk_live_${btoa('evil.com/x" onload=$')}`)).toBeNull();
   });
 });
 
