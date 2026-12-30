@@ -14,6 +14,9 @@ import styles from '../adminCommunity.module.css';
 import {
   addNote,
   fetchMemberDetail,
+  fetchMemberExtras,
+  liftBan,
+  setGrant,
   fetchSettings,
   reactivateMember,
   revokeMember,
@@ -21,6 +24,7 @@ import {
   voidPeriod,
   type CommunitySettings,
   type MemberDetail,
+  type MemberExtras,
   type SuspendMode,
 } from '../../../community/api';
 import {
@@ -36,12 +40,14 @@ import { useToast } from '../../dashboard/hooks/useToast';
 import Modal from './Modal';
 import PaymentForm from './PaymentForm';
 import StatusChip from './StatusChip';
+import { BanForm } from './ModerationTab';
 
 type Sub =
   | { kind: 'payment' }
   | { kind: 'suspend' }
   | { kind: 'revoke' }
   | { kind: 'reactivate' }
+  | { kind: 'ban' }
   | { kind: 'void'; periodId: string; hasPayment: boolean };
 
 interface Props {
@@ -56,6 +62,8 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
 
   const [detail, setDetail] = useState<MemberDetail | null>(null);
   const [settings, setSettings] = useState<CommunitySettings | null>(null);
+  const [extras, setExtras] = useState<MemberExtras | null>(null);
+  const [showGrants, setShowGrants] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sub, setSub] = useState<Sub | null>(null);
   const [busy, setBusy] = useState(false);
@@ -69,9 +77,14 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
   const load = useCallback(async () => {
     try {
       setError(null);
-      const [d, s] = await Promise.all([call(t => fetchMemberDetail(t, memberId)), call(fetchSettings)]);
+      const [d, s, x] = await Promise.all([
+        call(t => fetchMemberDetail(t, memberId)),
+        call(fetchSettings),
+        call(t => fetchMemberExtras(t, memberId)),
+      ]);
       setDetail(d);
       setSettings(s);
+      setExtras(x);
     } catch (e) {
       setError(errMsg(e));
     }
@@ -180,6 +193,12 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
         </div>
       </div>
 
+      {extras?.ban && (
+        <div className={shared.errorBanner}>
+          ممنوعة من التعليق {extras.ban.until ? `حتى ${formatDate(extras.ban.until)}` : 'حتى رفع المنع'}: {extras.ban.reason}
+        </div>
+      )}
+
       <div className={styles.actions}>
         {canPay && (
           <button className={shared.btnPrimary} onClick={() => openSub({ kind: 'payment' })}>
@@ -192,6 +211,14 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
         {canReactivate && (
           <button className={shared.btnOutline} onClick={() => openSub({ kind: 'reactivate' })}>إعادة التفعيل</button>
         )}
+        {extras && (extras.ban ? (
+          <button className={shared.btnOutline} disabled={busy}
+            onClick={() => void run(() => call(t => liftBan(t, extras.ban!.id)), '✓ تم رفع المنع')}>
+            رفع منع التعليق
+          </button>
+        ) : (
+          <button className={shared.btnOutline} onClick={() => openSub({ kind: 'ban' })}>منع من التعليق</button>
+        ))}
         {m.status !== 'revoked' && (
           <button className={shared.btnDelete} onClick={() => openSub({ kind: 'revoke' })}>إلغاء العضوية</button>
         )}
@@ -256,6 +283,32 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
           </div>
         )}
       </section>
+
+      {extras && extras.grantable_posts.length > 0 && (
+        <section className={styles.section}>
+          <div className={styles.sectionHead}>
+            منح منشورات بعد نهاية اشتراكها{' '}
+            <button className={styles.linkBtn} style={{ color: '#7e5646' }} onClick={() => setShowGrants(v => !v)}>
+              {showGrants ? 'إخفاء' : `عرض (${extras.grantable_posts.length})`}
+            </button>
+          </div>
+          {showGrants && (
+            <>
+              <div className={shared.hint}>للاستثناءات فقط: تفتح لها منشورًا واحدًا دون تمديد اشتراكها.</div>
+              {extras.grantable_posts.map(p => (
+                <div key={p.id} className={styles.grantRow}>
+                  <span>{p.title} · {formatDate(p.publish_at)}</span>
+                  <button className={p.granted ? shared.btnDelete : shared.btnEdit} disabled={busy}
+                    onClick={() => void run(() => call(t => setGrant(t, memberId, p.id, !p.granted)),
+                      p.granted ? '✓ تم سحب المنشور' : '✓ تم منح المنشور')}>
+                    {p.granted ? 'سحب' : 'منح'}
+                  </button>
+                </div>
+              ))}
+            </>
+          )}
+        </section>
+      )}
 
       <section className={styles.section}>
         <div className={styles.sectionHead}>ملاحظات خاصة</div>
@@ -335,6 +388,13 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
                 <button className={shared.btnOutline} type="button" onClick={() => setSub(null)}>إلغاء</button>
               </div>
             </form>
+          </Modal>
+        )}
+
+        {sub?.kind === 'ban' && extras && (
+          <Modal title={`منع ${name} من التعليق`} onClose={() => setSub(null)}>
+            <BanForm userId={extras.user_id} name={name} onCancel={() => setSub(null)}
+              onDone={() => void afterChange('✓ تم المنع')} />
           </Modal>
         )}
 

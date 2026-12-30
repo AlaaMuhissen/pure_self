@@ -21,6 +21,11 @@ const stack: symbol[] = [];
 
 const Modal: React.FC<Props> = ({ title, onClose, children, className }) => {
   const ref = useRef<HTMLDivElement>(null);
+  // Parents pass inline onClose functions; keep the latest one in a ref so the
+  // mount effect (focus, Escape, scroll lock) runs once and never re-focuses
+  // the dialog while someone is typing inside it.
+  const closeRef = useRef(onClose);
+  useEffect(() => { closeRef.current = onClose; }, [onClose]);
 
   useEffect(() => {
     const id = Symbol('modal');
@@ -28,7 +33,7 @@ const Modal: React.FC<Props> = ({ title, onClose, children, className }) => {
     const prev = document.activeElement as HTMLElement | null;
     ref.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && stack[stack.length - 1] === id) onClose();
+      if (e.key === 'Escape' && stack[stack.length - 1] === id) closeRef.current();
     };
     document.addEventListener('keydown', onKey);
     const overflow = document.body.style.overflow;
@@ -39,7 +44,7 @@ const Modal: React.FC<Props> = ({ title, onClose, children, className }) => {
       document.body.style.overflow = overflow;
       prev?.focus?.();
     };
-  }, [onClose]);
+  }, []);
 
   return (
     <motion.div

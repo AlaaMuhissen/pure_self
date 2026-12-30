@@ -2,8 +2,8 @@
  * AdminCommunity.tsx — features/admin/community
  *
  * /admin/community — the admin's Community section.
- *   Tabs: Overview · Members · Settings · Change log
- *   (Content, Moderation and Analytics tabs arrive in later phases.)
+ *   Tabs: Overview · Members · Content · Comments · Settings · Change log
+ *   (Videos and Analytics arrive in later phases.)
  *
  * The open tab, member filter and open member live in the URL
  * (?tab=members&status=pending&member=<id>), so a page reload or a shared
@@ -26,11 +26,15 @@ import OverviewTab from './components/OverviewTab';
 import MembersTab from './components/MembersTab';
 import SettingsTab from './components/SettingsTab';
 import AuditTab from './components/AuditTab';
+import ContentTab from './components/ContentTab';
+import ModerationTab from './components/ModerationTab';
 import MemberPanel from './components/MemberPanel';
 
 const TABS = [
   { id: 'overview', label: 'نظرة عامة' },
   { id: 'members',  label: 'العضوات' },
+  { id: 'content',  label: 'المحتوى' },
+  { id: 'moderation', label: 'التعليقات' },
   { id: 'settings', label: 'الإعدادات' },
   { id: 'audit',    label: 'سجل التغييرات' },
 ] as const;
@@ -75,7 +79,7 @@ const AdminCommunityPage: React.FC = () => {
   return (
     <>
       <div className={shared.root}>
-        <AdminHeader title="المجتمع" subtitle="العضوات والاشتراكات وإعدادات مجتمع أنا." />
+        <AdminHeader title="المجتمع" subtitle="العضوات والاشتراكات والمحتوى والتعليقات في مجتمع أنا." />
 
         <div className={styles.tabs} role="tablist" aria-label="أقسام المجتمع">
           {TABS.map(t => (
@@ -106,6 +110,8 @@ const AdminCommunityPage: React.FC = () => {
             onOpenMember={id => update({ member: id })}
           />
         )}
+        {tab === 'content' && <ContentTab onChanged={onChanged} />}
+        {tab === 'moderation' && <ModerationTab onOpenMember={id => update({ member: id })} />}
         {tab === 'settings' && <SettingsTab />}
         {tab === 'audit' && <AuditTab onOpenMember={id => update({ member: id })} />}
       </div>

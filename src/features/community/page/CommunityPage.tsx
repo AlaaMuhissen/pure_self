@@ -5,8 +5,8 @@
  *   - Visitors, pending, revoked and fully suspended members see the landing
  *     page: what the community offers, the price, the terms and Join.
  *   - Members with access (active, lapsed with past content, suspended with
- *     past content, and admins) see their membership card. The feed and the
- *     video library are added to this page in the next phases.
+ *     past content, and admins) see their membership card and the feed.
+ *     The video library is added in Phase 3.
  *
  * Access is decided by the API; this page only reflects it.
  */
@@ -17,6 +17,7 @@ import { useNavigate } from 'react-router-dom';
 
 import AmbientBackground from '../../public/shared/components/AmbientBackground';
 import { useMembership } from '../hooks/useMembership';
+import Feed from '../feed/Feed';
 import { STATUS_META, formatDate, formatMoney } from '../format';
 import type { CommunityLanding, MyMembership } from '../api';
 
@@ -237,10 +238,9 @@ const MemberHome: React.FC<{
         )}
       </motion.section>
 
-      <motion.section className={styles.card} {...fadeUp} transition={{ ...fadeUp.transition, delay: 0.2 }}>
-        <h2 className={styles.cardTitle}>المنشورات والفيديوهات</h2>
-        <p className={styles.muted}>تُضاف المنشورات ومكتبة الفيديوهات إلى هذه الصفحة قريبًا.</p>
-      </motion.section>
+      <motion.div {...fadeUp} transition={{ ...fadeUp.transition, delay: 0.2 }}>
+        <Feed canInteract={me.can_interact} />
+      </motion.div>
     </>
   );
 };
