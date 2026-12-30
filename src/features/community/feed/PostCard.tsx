@@ -12,6 +12,8 @@ import { likePost, type FeedItem, type FeedPost } from '../api';
 import { errMsg, formatDate, timeAgo } from '../format';
 import { useTokenCall } from '../hooks/useTokenCall';
 import PostMedia from './PostMedia';
+import { Thumb } from '../videos/VideoCard';
+import videoStyles from '../videos/videos.module.css';
 import styles from './feed.module.css';
 
 export const LockedCard: React.FC<{ post: FeedItem }> = ({ post }) => (
@@ -63,13 +65,14 @@ const PostCard: React.FC<Props> = ({ post, canInteract, full, onError, onChange 
     }
   };
 
-  const href = `/community/posts/${post.id}`;
+  const href = post.video ? `/community/videos/${post.video.id}` : `/community/posts/${post.id}`;
 
   return (
     <article className={`${styles.post} ${post.pinned ? styles.postPinned : ''}`}>
       <div className={styles.postMeta}>
         {post.pinned && <span className={styles.badge}>📌 مثبّت</span>}
         {post.type === 'announcement' && <span className={`${styles.badge} ${styles.badgeAnnouncement}`}>📣 إعلان</span>}
+        {post.type === 'video' && <span className={styles.badge}>🎬 فيديو</span>}
         <span>{post.author_name ?? 'فريق أنا'}</span>
         <span aria-hidden>·</span>
         <time dateTime={post.publish_at} title={formatDate(post.publish_at)}>{timeAgo(post.publish_at)}</time>
@@ -88,6 +91,12 @@ const PostCard: React.FC<Props> = ({ post, canInteract, full, onError, onChange 
         />
       )}
       {!full && overflows && <Link to={href} className={styles.readMore}>اقرئي المزيد</Link>}
+
+      {post.video && (
+        <Link to={`/community/videos/${post.video.id}`} className={videoStyles.feedVideo} aria-label={`مشاهدة: ${post.title}`}>
+          <Thumb title={post.title} cover={post.video.cover_url} duration={post.video.duration_seconds} />
+        </Link>
+      )}
 
       <PostMedia media={post.media} />
 

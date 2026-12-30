@@ -718,3 +718,56 @@ button.stat:hover { border-color: rgba(138, 96, 73, 0.25); }
   font-weight: 700;
   text-underline-offset: 3px;
 }
+
+/* ── Videos ───────────────────────────── */
+
+.videoThumb {
+  width: 96px;
+  height: 54px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #b89088, #7e5646);
+  color: white !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 560px) {
+  .videoThumb { width: 72px; height: 40px; }
+}
+
+.bar {
+  height: 8px;
+  border-radius: 100px;
+  background: rgba(138, 96, 73, 0.12);
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: 100px;
+  background: linear-gradient(90deg, #b89088, #7e5646);
+  margin-inline-start: auto;
+  transition: width 0.3s ease;
+}
+
+.coverRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.coverPreview {
+  width: 80px;
+  height: 45px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: #f5ebe4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

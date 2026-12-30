@@ -44,7 +44,7 @@ const ContentTab: React.FC<{ onChanged: () => void }> = ({ onChanged }) => {
     setLoading(true);
     setError(null);
     try {
-      const res = await call(t => fetchAdminPosts(t, { status: filter, type: 'all', q: debouncedQ, offset }));
+      const res = await call(t => fetchAdminPosts(t, { status: filter, type: 'text', q: debouncedQ, offset }));
       if (id !== reqId.current) return;
       setTotal(res.total);
       setItems(prev => (offset === 0 ? res.items : [...prev, ...res.items]));
