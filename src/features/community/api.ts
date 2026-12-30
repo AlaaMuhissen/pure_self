@@ -17,7 +17,8 @@ type Ok<T> = { success: boolean; data: T };
 export type MemberStatus = 'pending' | 'active' | 'expired' | 'suspended' | 'revoked';
 export type MemberFilter = 'all' | 'pending' | 'active' | 'expiring' | 'expired' | 'suspended' | 'revoked';
 export type SuspendMode = 'keep_past' | 'block_all';
-export type PaymentMethod = 'whatsapp' | 'cash' | 'bank_transfer' | 'other';
+/** 'whatsapp' only appears on older payments. */
+export type PaymentMethod = 'bit' | 'paybox' | 'bank_transfer' | 'cash' | 'other' | 'whatsapp';
 
 export interface LandingContent {
   title?: string;
@@ -49,6 +50,8 @@ export interface MyMembership {
   terms_accepted: boolean;
   suspend_mode: SuspendMode | null;
   renew_whatsapp_link: string | null;
+  /** Join message, for non-members and pending requests. */
+  join_whatsapp_link?: string | null;
   progress: { videos_available: number; videos_completed: number } | null;
 }
 
@@ -73,6 +76,8 @@ export interface MemberListItem {
   username: string | null;
   profile_image: string | null;
   expiring_soon: boolean;
+  /** First subscription (at most one paid period), not a renewal. */
+  is_new?: boolean;
   last_paid_at: string | null;
   last_amount: number | null;
   last_currency: string | null;
@@ -147,6 +152,9 @@ export interface CommunitySettings {
   whatsapp_number: string | null;
   whatsapp_message: string;
   renew_whatsapp_message: string;
+  /** Welcome email; {link}, {name} and {until} are filled in by the server. */
+  welcome_email_subject: string;
+  welcome_email_text: string;
   expiry_warning_days: number;
   max_concurrent_streams: number;
   landing_content: LandingContent;
@@ -274,6 +282,8 @@ export interface MemberDocument {
   details: [string, string][];
   name: string | null;
   receipt_no?: string;
+  /** The body is the whole letter (the welcome): no greeting or title line. */
+  plain?: boolean;
 }
 
 export async function fetchReceiptDocument(token: string, id: string, paymentId: string) {
@@ -284,6 +294,10 @@ export async function fetchReceiptDocument(token: string, id: string, paymentId:
 
 export async function fetchWelcomeDocument(token: string, id: string) {
   return (await apiFetchWithToken<Ok<MemberDocument>>(`${A}/members/${id}/welcome`, token)).data;
+}
+
+export async function resendWelcome(token: string, id: string) {
+  return (await apiFetchWithToken<Ok<{ sent: boolean }>>(`${A}/members/${id}/welcome`, token, { method: 'POST' })).data;
 }
 
 export async function resendReceipt(token: string, id: string, paymentId: string) {
@@ -942,7 +956,7 @@ export interface NotificationPrefs {
   push_available: boolean;
 }
 
-export type Audience = 'all' | 'active' | 'expiring' | 'expired' | 'pending';
+export type Audience = 'all' | 'active' | 'expiring' | 'expired' | 'pending' | 'non_members' | 'everyone';
 
 export interface DeliveryStats {
   by_status: { channel: 'email' | 'push'; status: 'pending' | 'sent' | 'failed' | 'skipped'; n: number }[];

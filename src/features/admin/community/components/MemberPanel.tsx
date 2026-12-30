@@ -21,6 +21,7 @@ import {
   fetchSettings,
   reactivateMember,
   resendReceipt,
+  resendWelcome,
   fetchReceiptDocument,
   fetchWelcomeDocument,
   type MemberDocument,
@@ -197,8 +198,11 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
           <div className={styles.avatar} aria-hidden>{name.charAt(0)}</div>
         )}
         <div className={styles.rowMain}>
-          <div className={styles.rowSub}>{m.email}</div>
+          <div className={styles.rowSub}>{m.email || (m.username ? `@${m.username}` : '')}</div>
         </div>
+        <span className={m.is_new ? styles.newTag : styles.renewTag}>
+          {m.is_new ? 'عضوة جديدة' : 'تجدّد اشتراكها'}
+        </span>
         <StatusChip status={statusKey} />
       </div>
 
@@ -249,10 +253,18 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
           </button>
         )}
         {m.status === 'active' && (
-          <button className={shared.btnOutline} disabled={busy}
-            onClick={() => void openDocument(t => fetchWelcomeDocument(t, memberId), `welcome-${asciiName(m.username || m.email)}`)}>
-            رسالة الترحيب (PDF)
-          </button>
+          <>
+            <button className={shared.btnOutline} disabled={busy}
+              onClick={() => void openDocument(t => fetchWelcomeDocument(t, memberId), `welcome-${asciiName(m.username || m.email)}`)}>
+              رسالة الترحيب (PDF)
+            </button>
+            {m.email && (
+              <button className={shared.btnOutline} disabled={busy}
+                onClick={() => void run(async () => { await call(t => resendWelcome(t, memberId)); }, '✓ أُرسلت رسالة الترحيب بالبريد')}>
+                إرسال الترحيب بالبريد
+              </button>
+            )}
+          </>
         )}
         {canSuspend && (
           <button className={shared.btnOutline} onClick={() => openSub({ kind: 'suspend' })}>إيقاف مؤقت</button>
@@ -300,14 +312,16 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
                           >
                             PDF
                           </button>
-                          <button
-                            className={styles.linkBtn}
-                            disabled={busy}
-                            title={p.receipt_sent_at ? `أُرسل بالبريد في ${formatDate(p.receipt_sent_at)}` : 'لم يُرسل بالبريد بعد'}
-                            onClick={() => void run(async () => { await call(t => resendReceipt(t, memberId, p.id)); }, '✓ أُرسل الإيصال')}
-                          >
-                            {p.receipt_sent_at ? 'إعادة الإرسال' : 'إرسال بالبريد'}
-                          </button>
+                          {m.email && (
+                            <button
+                              className={styles.linkBtn}
+                              disabled={busy}
+                              title={p.receipt_sent_at ? `أُرسل بالبريد في ${formatDate(p.receipt_sent_at)}` : 'لم يُرسل بالبريد بعد'}
+                              onClick={() => void run(async () => { await call(t => resendReceipt(t, memberId, p.id)); }, '✓ أُرسل الإيصال')}
+                            >
+                              {p.receipt_sent_at ? 'إعادة الإرسال' : 'إرسال بالبريد'}
+                            </button>
+                          )}
                         </span>
                       ) : (
                         <span className={shared.hint}>—</span>

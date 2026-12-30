@@ -72,13 +72,39 @@ test.describe('admin', () => {
     await expect(page.getByRole('dialog').getByText('reem@mail.com')).toBeVisible();
   });
 
+  test('marks new members and renewals; email buttons only for accounts with an email', async ({ page }) => {
+    await page.goto('/admin/community?tab=members');
+    await expect(page.getByRole('button', { name: /نور حسن/ })).toContainText('جديدة');
+    await expect(page.getByRole('button', { name: /ريم سالم/ })).not.toContainText('جديدة');
+    await page.getByRole('button', { name: /ريم سالم/ }).click();
+    const panel = page.getByRole('dialog');
+    await expect(panel.getByText('تجدّد اشتراكها')).toBeVisible();
+    await expect(panel.getByRole('button', { name: 'إرسال الترحيب بالبريد' })).toBeVisible();
+    await panel.getByRole('button', { name: 'إرسال الترحيب بالبريد' }).click();
+    await expect(page.getByText('✓ أُرسلت رسالة الترحيب بالبريد')).toBeVisible();
+  });
+
+  test('settings: the welcome email text is editable', async ({ page }) => {
+    await page.goto('/admin/community?tab=settings');
+    await expect(page.getByLabel('عنوان البريد')).toHaveValue('Welcome to Our Community! 🤍');
+    await expect(page.getByLabel('نص الرسالة')).toHaveValue(/\{link\}/);
+  });
+
+  test('notifications can go to site users who are not members', async ({ page }) => {
+    await page.goto('/admin/community?tab=notifications');
+    await expect(page.getByText('غير المشتركات', { exact: true })).toBeVisible();
+    await expect(page.getByText('كل مستخدمات الموقع', { exact: true })).toBeVisible();
+  });
+
   test('downloads the welcome message and a receipt as PDF', async ({ page }) => {
     await page.goto('/admin/community?tab=members');
     await page.getByRole('button', { name: /ريم سالم/ }).click();
     const panel = page.getByRole('dialog');
     await panel.getByRole('button', { name: 'رسالة الترحيب (PDF)' }).click();
     const doc = page.getByTestId('member-document');
-    await expect(doc).toContainText('أهلًا بكِ في المجتمع');
+    await expect(doc).toContainText('Welcome to Our Community! 🤍');
+    await expect(doc).toContainText('With love,');
+    await expect(doc).not.toContainText('مرحبًا ريم سالم');
     let dl = page.waitForEvent('download');
     await page.getByRole('button', { name: 'تنزيل PDF' }).click();
     let file = await dl;

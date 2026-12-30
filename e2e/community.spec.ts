@@ -22,14 +22,17 @@ test.describe('signed in, not a member', () => {
   test('must accept the terms before joining, then the request is sent', async ({ page }) => {
     await as(page, 'none');
     await page.goto('/community');
-    const join = page.getByRole('button', { name: 'انضمي الآن عبر واتساب' });
-    await expect(join).toBeDisabled();
+    await page.context().route('https://wa.me/**', r => r.fulfill({ body: 'whatsapp' }));
+    await expect(page.getByRole('button', { name: 'انضمي الآن عبر واتساب' })).toBeDisabled();
     await page.getByRole('checkbox').check();
-    await expect(join).toBeEnabled();
 
-    const popup = page.waitForEvent('popup').catch(() => null);
+    // A plain link to WhatsApp: the tap opens it, nothing for a phone to block
+    const join = page.getByRole('link', { name: 'انضمي الآن عبر واتساب' });
+    await expect(join).toHaveAttribute('href', /^https:\/\/wa\.me\/962791234567\?text=/);
+    await expect(join).toHaveAttribute('target', '_blank');
+    const popup = page.waitForEvent('popup');
     await join.click();
-    await popup;
+    expect((await popup).url()).toContain('https://wa.me/962791234567');
     await expect.poll(async () => (await apiCalls(page)).some(c => c.method === 'POST' && c.path === '/community/join')).toBe(true);
     const call = (await apiCalls(page)).find(c => c.path === '/community/join');
     expect(call?.body).toMatchObject({ accept_terms: true });
@@ -116,6 +119,6 @@ test.describe('expired member', () => {
     await expect(page.getByText('منتهية').first()).toBeVisible();
     await expect(page.getByRole('heading', { name: 'مرحبًا بكنّ في مجتمع أنا' })).toBeVisible();
     await expect(page.getByText('متاح عند تجديد الاشتراك').first()).toBeVisible();
-    await expect(page.getByRole('button', { name: 'جدّدي الاشتراك عبر واتساب' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'جدّدي الاشتراك عبر واتساب' })).toHaveAttribute('href', /^https:\/\/wa\.me\//);
   });
 });

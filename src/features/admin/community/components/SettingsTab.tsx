@@ -21,6 +21,8 @@ type Form = {
   whatsapp_number: string;
   whatsapp_message: string;
   renew_whatsapp_message: string;
+  welcome_email_subject: string;
+  welcome_email_text: string;
   expiry_warning_days: string;
   max_concurrent_streams: string;
   title: string;
@@ -37,6 +39,8 @@ function toForm(s: CommunitySettings): Form {
     whatsapp_number: s.whatsapp_number ?? '',
     whatsapp_message: s.whatsapp_message,
     renew_whatsapp_message: s.renew_whatsapp_message,
+    welcome_email_subject: s.welcome_email_subject ?? '',
+    welcome_email_text: s.welcome_email_text ?? '',
     expiry_warning_days: String(s.expiry_warning_days),
     max_concurrent_streams: String(s.max_concurrent_streams),
     title: s.landing_content.title ?? '',
@@ -83,6 +87,8 @@ const SettingsTab: React.FC = () => {
           whatsapp_number: form.whatsapp_number.trim() || null,
           whatsapp_message: form.whatsapp_message,
           renew_whatsapp_message: form.renew_whatsapp_message,
+          welcome_email_subject: form.welcome_email_subject.trim(),
+          welcome_email_text: form.welcome_email_text,
           expiry_warning_days: Number(form.expiry_warning_days),
           max_concurrent_streams: Number(form.max_concurrent_streams),
           landing_content: {
@@ -125,9 +131,10 @@ const SettingsTab: React.FC = () => {
               value={form.period_days} onChange={e => set('period_days', e.target.value)} />
           </div>
           <div>
-            <label className={shared.label} htmlFor="s-warn">التذكير قبل الانتهاء (أيام)</label>
+            <label className={shared.label} htmlFor="s-warn">بريد التذكير الأول قبل الانتهاء (أيام)</label>
             <input id="s-warn" className={shared.input} type="number" min="0" max="60" dir="ltr" required
               value={form.expiry_warning_days} onChange={e => set('expiry_warning_days', e.target.value)} />
+            <div className={shared.hint}>وبريد ثانٍ في آخر يوم من الاشتراك، فيه: «إن كنتِ قد دفعتِ بالفعل، يُرجى تجاهل هذا البريد».</div>
           </div>
           <div>
             <label className={shared.label} htmlFor="s-streams">أجهزة تشاهد في نفس الوقت</label>
@@ -158,7 +165,27 @@ const SettingsTab: React.FC = () => {
             <label className={shared.label} htmlFor="s-wa-renew">رسالة التجديد</label>
             <textarea id="s-wa-renew" className={shared.textarea} style={{ minHeight: 70 }} maxLength={1000}
               value={form.renew_whatsapp_message} onChange={e => set('renew_whatsapp_message', e.target.value)} />
-            <div className={shared.hint}>{'يمكن استخدام {name} و {email} لإضافة اسم العضوة وبريدها تلقائيًا.'}</div>
+            <div className={shared.hint}>{'يمكن استخدام {name} و {email} و {username} لإضافة اسم العضوة وبريدها واسم المستخدم تلقائيًا. إن لم يكن في حسابها بريد، يُكتب اسم المستخدم مكان {email}.'}</div>
+          </div>
+        </div>
+      </section>
+
+      <section className={shared.sectionCard}>
+        <div className={shared.sectionTitle}>رسالة الترحيب</div>
+        <div className={styles.form}>
+          <div>
+            <label className={shared.label} htmlFor="s-welcome-subject">عنوان البريد</label>
+            <input id="s-welcome-subject" className={shared.input} dir="auto" maxLength={150} required minLength={2}
+              value={form.welcome_email_subject} onChange={e => set('welcome_email_subject', e.target.value)} />
+          </div>
+          <div>
+            <label className={shared.label} htmlFor="s-welcome-text">نص الرسالة</label>
+            <textarea id="s-welcome-text" className={shared.textarea} dir="auto" style={{ minHeight: 320 }} maxLength={5000}
+              required minLength={10}
+              value={form.welcome_email_text} onChange={e => set('welcome_email_text', e.target.value)} />
+            <div className={shared.hint}>
+              {'تصل لكل عضوة عند تفعيل اشتراكها أول مرة، وتظهر أيضًا في ملف PDF. يمكن استخدام {link} لرابط الدخول إلى المجتمع، و {name} لاسمها، و {until} لتاريخ نهاية اشتراكها.'}
+            </div>
           </div>
         </div>
       </section>

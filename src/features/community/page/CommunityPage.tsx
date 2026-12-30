@@ -27,6 +27,7 @@ import { ActivePill, CountUp, FillBar } from '../../../shared/motion/effects';
 import EventsView from '../events/EventsView';
 import NextEvent from '../events/NextEvent';
 import styles from './community.module.css';
+import WhatsAppButton from './WhatsAppButton';
 
 const DEFAULT_BENEFITS = [
   'منشورات وإعلانات حصرية من الفريق',
@@ -60,7 +61,7 @@ const Landing: React.FC<{
   isSignedIn: boolean;
   joining: boolean;
   joinNotice: string | null;
-  onJoin: () => void;
+  onJoin: (opensWhatsapp: boolean) => void;
 }> = ({ landing, me, isSignedIn, joining, joinNotice, onJoin }) => {
   const navigate = useNavigate();
   const [accepted, setAccepted] = useState(false);
@@ -142,14 +143,13 @@ const Landing: React.FC<{
               />
               <span>قرأتُ شروط المجتمع وأوافق عليها، ومنها عدم تسجيل الفيديوهات أو مشاركة الحساب.</span>
             </label>
-            <button
-              className={styles.btnPrimary}
-              onClick={onJoin}
-              disabled={joining || !(accepted || me?.terms_accepted)}
-            >
-              {joining ? <span className={styles.spinner} /> : null}
-              {pending ? 'فتح واتساب مرة أخرى' : 'انضمي الآن عبر واتساب'}
-            </button>
+            <WhatsAppButton
+              link={me?.join_whatsapp_link}
+              label={pending ? 'فتح واتساب مرة أخرى' : 'انضمي الآن عبر واتساب'}
+              disabled={!(accepted || me?.terms_accepted)}
+              busy={joining}
+              onSave={onJoin}
+            />
             {!landing.whatsapp_available && (
               <p className={styles.hint}>
                 سيتم حفظ طلبكِ وسيتواصل معكِ الفريق.
@@ -171,7 +171,7 @@ const MemberHome: React.FC<{
   landing: CommunityLanding;
   joining: boolean;
   joinNotice: string | null;
-  onRenew: () => void;
+  onRenew: (opensWhatsapp: boolean) => void;
 }> = ({ me, landing, joining, joinNotice, onRenew }) => {
   const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
@@ -270,10 +270,12 @@ const MemberHome: React.FC<{
         {joinNotice && <div className={styles.notice}>{joinNotice}</div>}
 
         {showRenew && (
-          <button className={styles.btnPrimary} onClick={onRenew} disabled={joining}>
-            {joining ? <span className={styles.spinner} /> : null}
-            جدّدي الاشتراك عبر واتساب
-          </button>
+          <WhatsAppButton
+            link={me.renew_whatsapp_link}
+            label="جدّدي الاشتراك عبر واتساب"
+            busy={joining}
+            onSave={onRenew}
+          />
         )}
       </motion.section>
 
@@ -327,7 +329,7 @@ const CommunityPage: React.FC = () => {
           <>
             {error && <div className={styles.noticeDanger}>{error}</div>}
             {me?.has_access ? (
-              <MemberHome me={me} landing={landing} joining={joining} joinNotice={joinNotice} onRenew={() => void join()} />
+              <MemberHome me={me} landing={landing} joining={joining} joinNotice={joinNotice} onRenew={opens => void join(opens)} />
             ) : (
               <Landing
                 landing={landing}
@@ -335,7 +337,7 @@ const CommunityPage: React.FC = () => {
                 isSignedIn={isSignedIn}
                 joining={joining}
                 joinNotice={joinNotice}
-                onJoin={() => void join()}
+                onJoin={opens => void join(opens)}
               />
             )}
           </>

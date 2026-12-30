@@ -16,10 +16,13 @@ import styles from '../adminCommunity.module.css';
 import type { MemberDocument } from '../../../community/api';
 import Modal from './Modal';
 
-const WINE = '#5c1a24';
-const LINE = '#ecd9d4';
-const MUTED = '#8a5a60';
-const INK = '#3a1218';
+// Same colors as the emails and the site
+const BURGUNDY = '#860f23';
+const BURGUNDY_DARK = '#530c18';
+const BEIGE = '#f6ebe1';
+const LINE = '#ead7cc';
+const MUTED = '#7a4a4f';
+const INK = '#2e0a12';
 
 const issuedFmt = new Intl.DateTimeFormat('ar-u-ca-gregory-nu-latn', {
   day: 'numeric', month: 'long', year: 'numeric',
@@ -108,16 +111,27 @@ const MemberDocumentModal: React.FC<Props> = ({ doc, fileName, onClose }) => {
           <div
             dir="ltr"
             style={{
-              background: WINE, color: '#f7e6e1', padding: '22px 24px', textAlign: 'center',
+              background: BURGUNDY, color: '#ffffff', padding: '22px 24px', textAlign: 'center',
               fontFamily: "Georgia, 'Times New Roman', serif", fontSize: 22, letterSpacing: 3,
             }}
           >
             LUBNA SPACE
           </div>
           <div style={{ padding: 26, textAlign: 'right', fontSize: 15, lineHeight: 1.9 }}>
-            <p style={{ margin: '0 0 10px' }}>{greeting}</p>
-            <p style={{ margin: '0 0 6px', fontSize: 19, fontWeight: 700 }}>{doc.title}</p>
-            <p style={{ margin: '0 0 18px', whiteSpace: 'pre-line' }}>{doc.body}</p>
+            {!doc.plain && (
+              <>
+                <p style={{ margin: '0 0 10px' }}>{greeting}</p>
+                <p dir="auto" style={{ margin: '0 0 6px', fontSize: 19, fontWeight: 700, color: BURGUNDY_DARK, textAlign: 'right' }}>{doc.title}</p>
+              </>
+            )}
+            {/* One block per line: an English line keeps its order and stays on the right */}
+            <div style={{ margin: '0 0 18px' }}>
+              {doc.body.split('\n').map((line, i) =>
+                line.trim()
+                  ? <div key={i} dir="auto" style={{ textAlign: 'right' }}>{line}</div>
+                  : <div key={i} style={{ height: 12 }} />,
+              )}
+            </div>
             {doc.details.length > 0 && (
               <table style={{ width: '100%', borderCollapse: 'separate', borderSpacing: 0, border: `1px solid ${LINE}`, borderRadius: 12 }}>
                 <tbody>
@@ -133,7 +147,7 @@ const MemberDocumentModal: React.FC<Props> = ({ doc, fileName, onClose }) => {
               </table>
             )}
           </div>
-          <div style={{ padding: '12px 26px', borderTop: `1px solid ${LINE}`, fontSize: 12, color: MUTED, textAlign: 'right' }}>
+          <div style={{ padding: '12px 26px', borderTop: `1px solid ${LINE}`, background: BEIGE, fontSize: 12, color: MUTED, textAlign: 'right' }}>
             صدر في {issuedFmt.format(new Date())}
           </div>
         </div>
