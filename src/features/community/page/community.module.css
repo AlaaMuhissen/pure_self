@@ -358,3 +358,10 @@
 @media (prefers-reduced-motion: reduce) {
   .spinner, .skeleton { animation: none; }
 }
+
+/* The join / renew button is a link to WhatsApp */
+a.btnPrimary,
+a.btnOutline {
+  text-decoration: none;
+  box-sizing: border-box;
+}

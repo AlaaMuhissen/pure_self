@@ -17,7 +17,8 @@ type Ok<T> = { success: boolean; data: T };
 export type MemberStatus = 'pending' | 'active' | 'expired' | 'suspended' | 'revoked';
 export type MemberFilter = 'all' | 'pending' | 'active' | 'expiring' | 'expired' | 'suspended' | 'revoked';
 export type SuspendMode = 'keep_past' | 'block_all';
-export type PaymentMethod = 'whatsapp' | 'cash' | 'bank_transfer' | 'other';
+/** 'whatsapp' only appears on older payments. */
+export type PaymentMethod = 'bit' | 'paybox' | 'bank_transfer' | 'cash' | 'other' | 'whatsapp';
 
 export interface LandingContent {
   title?: string;
@@ -49,6 +50,8 @@ export interface MyMembership {
   terms_accepted: boolean;
   suspend_mode: SuspendMode | null;
   renew_whatsapp_link: string | null;
+  /** Join message, for non-members and pending requests. */
+  join_whatsapp_link?: string | null;
   progress: { videos_available: number; videos_completed: number } | null;
 }
 

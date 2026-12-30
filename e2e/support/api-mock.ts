@@ -73,7 +73,7 @@ window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
   if (p === '/specialist') return raw({ ok: true, items: [
     { user_id: 's1', name: 'هالة منصور', profile_image: null }, { user_id: 's2', name: 'سارة خليل', profile_image: null }, { user_id: 's3', name: 'ريم عودة', profile_image: null } ] });
   if (p === '/community/landing') { const l = fx.landing; return ok({ price: l.price, currency: l.currency, period_days: l.period_days, landing_content: l.landing_content, terms_text: l.terms_text, whatsapp_available: true }); }
-  if (p === '/community/me') return s === 'visitor' ? ok('Unauthorized', 401) : ok(fx.me[s]);
+  if (p === '/community/me') return s === 'visitor' ? ok('Unauthorized', 401) : ok({ ...fx.me[s], join_whatsapp_link: ['none', 'pending'].includes(s) ? 'https://wa.me/962791234567?text=%D8%A3%D8%B1%D8%BA%D8%A8' : null });
   if (p === '/community/join') return ok({ ...fx.join, whatsapp_link: 'about:blank' });
   if (p === '/admin/community/overview') return ok(fx.overview);
   if (p === '/admin/community/members' && m === 'GET') { const st = url.searchParams.get('status') || 'all'; const q = (url.searchParams.get('q')||'').toLowerCase(); const d = fx.members[st]; const items = d.items.filter((x:any)=>!q || (x.name+x.email).toLowerCase().includes(q)); return ok({ total: items.length, items }); }

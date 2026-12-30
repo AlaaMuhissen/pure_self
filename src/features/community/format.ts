@@ -55,6 +55,8 @@ export const STATUS_META: Record<StatusKey, { label: string; tone: 'ok' | 'warn'
 };
 
 export const METHOD_LABEL: Record<PaymentMethod | 'provider', string> = {
+  bit:           'Bit',
+  paybox:        'PayBox',
   whatsapp:      'واتساب',
   cash:          'نقدًا',
   bank_transfer: 'تحويل بنكي',

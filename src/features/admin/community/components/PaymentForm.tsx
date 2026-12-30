@@ -40,7 +40,7 @@ const PaymentForm: React.FC<Props> = ({ memberId, entitledUntil, settings, onDon
 
   const [amount, setAmount] = useState(String(settings.price));
   const [currency, setCurrency] = useState(settings.currency);
-  const [method, setMethod] = useState<PaymentMethod>('whatsapp');
+  const [method, setMethod] = useState<PaymentMethod>('bit');
   const [paidAt, setPaidAt] = useState(toDateInput(new Date()));
   const [reference, setReference] = useState('');
   const [notes, setNotes] = useState('');
@@ -125,7 +125,7 @@ const PaymentForm: React.FC<Props> = ({ memberId, entitledUntil, settings, onDon
         <div>
           <label className={shared.label} htmlFor="pay-method">طريقة الدفع</label>
           <select id="pay-method" className={shared.select} value={method} onChange={e => setMethod(e.target.value as PaymentMethod)}>
-            {(['whatsapp', 'cash', 'bank_transfer', 'other'] as const).map(m => (
+            {(['bit', 'paybox', 'bank_transfer', 'cash', 'other'] as const).map(m => (
               <option key={m} value={m}>{METHOD_LABEL[m]}</option>
             ))}
           </select>
