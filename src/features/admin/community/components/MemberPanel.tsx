@@ -20,6 +20,7 @@ import {
   setGrant,
   fetchSettings,
   reactivateMember,
+  resendReceipt,
   revokeMember,
   suspendMember,
   voidPeriod,
@@ -245,7 +246,7 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
           <div className={styles.tableWrap}>
             <table className={styles.table}>
               <thead>
-                <tr><th>التاريخ</th><th>المبلغ</th><th>الطريقة</th><th>سجّلتها</th></tr>
+                <tr><th>التاريخ</th><th>المبلغ</th><th>الطريقة</th><th>سجّلتها</th><th>الإيصال</th></tr>
               </thead>
               <tbody>
                 {detail.payments.map(p => (
@@ -254,6 +255,20 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
                     <td>{formatMoney(p.amount, p.currency)}</td>
                     <td>{METHOD_LABEL[p.method]}{p.reference ? ` · ${p.reference}` : ''}</td>
                     <td>{p.voided_at ? 'ملغاة' : p.recorded_by_name ?? '—'}</td>
+                    <td>
+                      {!p.voided_at && p.amount > 0 ? (
+                        <button
+                          className={styles.linkBtn}
+                          disabled={busy}
+                          title={p.receipt_sent_at ? `أُرسل في ${formatDate(p.receipt_sent_at)}` : 'لم يُرسل بعد'}
+                          onClick={() => void run(async () => { await call(t => resendReceipt(t, memberId, p.id)); }, '✓ أُرسل الإيصال')}
+                        >
+                          {p.receipt_sent_at ? 'إعادة الإرسال' : 'إرسال'}
+                        </button>
+                      ) : (
+                        <span className={shared.hint}>—</span>
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -396,7 +411,7 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
               entitledUntil={m.entitled_until}
               settings={settings}
               onCancel={() => setSub(null)}
-              onDone={active => void afterChange(active ? '✓ تم تسجيل الدفعة وتفعيل العضوية' : '✓ تم تسجيل الدفعة')}
+              onDone={active => void afterChange(active ? '✓ تم تسجيل الدفعة وتفعيل العضوية، وأُرسلت رسالة الترحيب' : '✓ تم تسجيل الدفعة')}
             />
           </Modal>
         )}

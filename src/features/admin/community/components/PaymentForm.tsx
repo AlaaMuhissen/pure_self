@@ -6,6 +6,9 @@
  * starts today, and lasts the configured number of days. The admin can set
  * custom dates instead. The server applies the same rule; the preview here
  * only shows what it will do.
+ *
+ * The server also emails the member: a welcome the first time her
+ * membership starts, and a receipt when "send receipt" is checked.
  */
 
 import React, { useMemo, useState } from 'react';
@@ -42,6 +45,7 @@ const PaymentForm: React.FC<Props> = ({ memberId, entitledUntil, settings, onDon
   const [reference, setReference] = useState('');
   const [notes, setNotes] = useState('');
   const [custom, setCustom] = useState(false);
+  const [sendReceipt, setSendReceipt] = useState(true);
   const [startsAt, setStartsAt] = useState(toDateInput(new Date()));
   const [endsAt, setEndsAt] = useState(toDateInput(new Date(Date.now() + settings.period_days * DAY)));
   const [saving, setSaving] = useState(false);
@@ -88,6 +92,7 @@ const PaymentForm: React.FC<Props> = ({ memberId, entitledUntil, settings, onDon
           paid_at: paid.toISOString(),
           reference: reference.trim() || null,
           notes: notes.trim() || null,
+          send_receipt: sendReceipt && value > 0,
           ...(custom
             ? { starts_at: preview.start.toISOString(), ends_at: preview.end.toISOString() }
             : {}),
@@ -162,6 +167,13 @@ const PaymentForm: React.FC<Props> = ({ memberId, entitledUntil, settings, onDon
               onChange={e => setEndsAt(e.target.value)} required />
           </div>
         </div>
+      )}
+
+      {Number(amount) > 0 && (
+        <label className={styles.check}>
+          <input type="checkbox" checked={sendReceipt} onChange={e => setSendReceipt(e.target.checked)} />
+          إرسال إيصال الدفع للعضوة بالبريد
+        </label>
       )}
 
       <div className={styles.preview}>
