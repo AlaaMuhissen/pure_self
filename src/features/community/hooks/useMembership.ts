@@ -2,7 +2,8 @@
  * useMembership.ts — features/community/hooks
  *
  * Loads the public landing data and, when signed in, the member's own
- * membership. Exposes join() which saves the request and opens WhatsApp.
+ * membership. Exposes join() which saves the request (the button opens
+ * WhatsApp itself).
  */
 
 import { useCallback, useEffect, useState } from 'react';
@@ -51,26 +52,22 @@ export function useMembership() {
   useEffect(() => { void load(); }, [load]);
 
   /**
-   * Saves the join (or renewal) request, then opens WhatsApp. The window is
-   * opened synchronously first so mobile browsers don't block it as a popup.
+   * Saves the join (or renewal) request. WhatsApp itself is opened by the
+   * button, which is a plain link to it (see WhatsAppButton): a popup opened
+   * after a network call is blocked by phones and in-app browsers.
    */
-  const join = useCallback(async () => {
+  const join = useCallback(async (opensWhatsapp: boolean) => {
     setJoining(true);
     setError(null);
-    const win = window.open('', '_blank');
     try {
-      const res = await call(requestJoin);
-      if (res.whatsapp_link) {
-        if (win) win.location.href = res.whatsapp_link;
-        else window.location.href = res.whatsapp_link;
-        setJoinNotice('تم إرسال طلبكِ. أكملي التواصل عبر واتساب لإتمام الدفع، وسيتم تفعيل عضويتكِ بعد التأكيد.');
-      } else {
-        win?.close();
-        setJoinNotice('تم حفظ طلبكِ. سنتواصل معكِ قريبًا لإتمام الاشتراك.');
-      }
+      await call(requestJoin);
+      setJoinNotice(
+        opensWhatsapp
+          ? 'تم تسجيل طلبكِ. أكملي التواصل عبر واتساب لإتمام الدفع، وتُفعَّل عضويتكِ بعد التأكيد. إن لم يُفتح واتساب، اضغطي الزر مرة أخرى.'
+          : 'تم حفظ طلبكِ. سنتواصل معكِ قريبًا لإتمام الاشتراك.',
+      );
       await load();
     } catch (e) {
-      win?.close();
       setError(errMsg(e));
     } finally {
       setJoining(false);

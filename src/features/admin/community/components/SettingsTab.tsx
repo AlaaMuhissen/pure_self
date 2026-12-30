@@ -158,7 +158,7 @@ const SettingsTab: React.FC = () => {
             <label className={shared.label} htmlFor="s-wa-renew">رسالة التجديد</label>
             <textarea id="s-wa-renew" className={shared.textarea} style={{ minHeight: 70 }} maxLength={1000}
               value={form.renew_whatsapp_message} onChange={e => set('renew_whatsapp_message', e.target.value)} />
-            <div className={shared.hint}>{'يمكن استخدام {name} و {email} لإضافة اسم العضوة وبريدها تلقائيًا.'}</div>
+            <div className={shared.hint}>{'يمكن استخدام {name} و {email} و {username} لإضافة اسم العضوة وبريدها واسم المستخدم تلقائيًا. إن لم يكن في حسابها بريد، يُكتب اسم المستخدم مكان {email}.'}</div>
           </div>
         </div>
       </section>
