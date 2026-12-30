@@ -2,7 +2,7 @@
  * MembersTab.tsx — admin/community/components
  *
  * Member list with status filters, search (debounced) and paging.
- * "Add member" covers someone who paid without pressing Join.
+ * "Add member" picks an existing account (someone who paid without pressing Join).
  */
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
@@ -10,16 +10,14 @@ import { AnimatePresence } from 'framer-motion';
 import shared from '../../shared/admin.module.css';
 import styles from '../adminCommunity.module.css';
 import {
-  addMember,
   fetchMembers,
   type MemberFilter,
   type MemberListItem,
 } from '../../../community/api';
 import { errMsg, formatDate } from '../../../community/format';
 import { useTokenCall } from '../../../community/hooks/useTokenCall';
-import { useToast } from '../../dashboard/hooks/useToast';
 import StatusChip from './StatusChip';
-import Modal from './Modal';
+import AddMemberPicker from './AddMemberPicker';
 
 const FILTERS: { id: MemberFilter; label: string }[] = [
   { id: 'all',       label: 'الكل' },
@@ -42,7 +40,6 @@ interface Props {
 
 const MembersTab: React.FC<Props> = ({ filter, onFilterChange, onOpenMember, refreshKey }) => {
   const call = useTokenCall();
-  const { showToast } = useToast();
 
   const [q, setQ] = useState('');
   const [debouncedQ, setDebouncedQ] = useState('');
@@ -51,8 +48,6 @@ const MembersTab: React.FC<Props> = ({ filter, onFilterChange, onOpenMember, ref
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [adding, setAdding] = useState(false);
-  const [email, setEmail] = useState('');
-  const [saving, setSaving] = useState(false);
   const reqId = useRef(0);
 
   useEffect(() => {
@@ -77,23 +72,6 @@ const MembersTab: React.FC<Props> = ({ filter, onFilterChange, onOpenMember, ref
   }, [call, filter, debouncedQ]);
 
   useEffect(() => { void load(0); }, [load, refreshKey]);
-
-  const submitAdd = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setSaving(true);
-    try {
-      const res = await call(t => addMember(t, email.trim()));
-      showToast(res.created ? '✓ تمت إضافة العضوة' : 'العضوة موجودة بالفعل', true);
-      setAdding(false);
-      setEmail('');
-      onOpenMember(res.id);
-      void load(0);
-    } catch (err) {
-      showToast(errMsg(err), false);
-    } finally {
-      setSaving(false);
-    }
-  };
 
   return (
     <>
@@ -178,34 +156,14 @@ const MembersTab: React.FC<Props> = ({ filter, onFilterChange, onOpenMember, ref
 
       <AnimatePresence>
         {adding && (
-          <Modal title="إضافة عضوة" onClose={() => setAdding(false)}>
-            <form className={styles.form} onSubmit={submitAdd}>
-              <div>
-                <label className={shared.label} htmlFor="add-email">اسم المستخدم أو البريد الإلكتروني لحسابها</label>
-                <input
-                  id="add-email"
-                  className={shared.input}
-                  type="text"
-                  dir="ltr"
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  spellCheck={false}
-                  required
-                  minLength={2}
-                  value={email}
-                  onChange={e => setEmail(e.target.value)}
-                  placeholder="username / name@example.com"
-                />
-                <div className={shared.hint}>يجب أن يكون لديها حساب في الموقع. بعد الإضافة سجّلي دفعتها لتفعيل العضوية.</div>
-              </div>
-              <div className={styles.formFooter}>
-                <button className={shared.btnPrimary} type="submit" disabled={saving}>
-                  {saving ? <span className={shared.spinner} /> : null} إضافة
-                </button>
-                <button className={shared.btnOutline} type="button" onClick={() => setAdding(false)}>إلغاء</button>
-              </div>
-            </form>
-          </Modal>
+          <AddMemberPicker
+            onClose={() => setAdding(false)}
+            onDone={id => {
+              setAdding(false);
+              onOpenMember(id);
+              void load(0);
+            }}
+          />
         )}
       </AnimatePresence>
     </>
