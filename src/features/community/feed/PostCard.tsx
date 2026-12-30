@@ -74,6 +74,7 @@ const PostCard: React.FC<Props> = ({ post, canInteract, full, onError, onChange 
         {post.type === 'announcement' && <span className={`${styles.badge} ${styles.badgeAnnouncement}`}>📣 إعلان</span>}
         {post.type === 'video' && <span className={styles.badge}>🎬 فيديو</span>}
         <span>{post.author_name ?? 'فريق أنا'}</span>
+        {post.author_is_specialist && <span className={styles.authorTag}>مختصة</span>}
         <span aria-hidden>·</span>
         <time dateTime={post.publish_at} title={formatDate(post.publish_at)}>{timeAgo(post.publish_at)}</time>
       </div>

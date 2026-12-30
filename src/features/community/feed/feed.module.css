@@ -618,3 +618,32 @@
 .cAction:focus-visible { outline: 2px solid rgba(126, 86, 70, 0.4); }
 
 .editBox { margin-top: 6px; }
+
+/* ── Staff labels and pinned comments ─── */
+
+.specialistTag {
+  background: #b89088;
+}
+
+.pinTag {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #7e5646;
+}
+
+.threadPinned {
+  background: rgba(255, 247, 242, 0.9);
+  border-radius: 16px;
+  padding-inline: 10px;
+  margin-inline: -10px;
+  border-top: none;
+}
+
+.authorTag {
+  padding: 1px 8px;
+  border-radius: 100px;
+  background: #b89088;
+  color: white;
+  font-size: 0.64rem;
+  font-weight: 700;
+}

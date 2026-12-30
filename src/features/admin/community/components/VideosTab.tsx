@@ -68,7 +68,7 @@ const CategoriesModal: React.FC<{ onClose: () => void; onChanged: () => void }> 
   );
 };
 
-const VideosTab: React.FC<{ onOpenMember: (id: string) => void }> = ({ onOpenMember }) => {
+const VideosTab: React.FC<{ onOpenMember: (id: string) => void; isAdmin: boolean }> = ({ onOpenMember, isAdmin }) => {
   const call = useTokenCall();
   const [configured, setConfigured] = useState<boolean | null>(null);
   const [q, setQ] = useState('');
@@ -98,7 +98,8 @@ const VideosTab: React.FC<{ onOpenMember: (id: string) => void }> = ({ onOpenMem
     try {
       const [res, s] = await Promise.all([
         call(t => fetchAdminVideos(t, { q: debouncedQ, offset })),
-        offset === 0 ? call(fetchSharingSignals) : Promise.resolve(null),
+        // Sharing signals are admin-only
+        offset === 0 && isAdmin ? call(fetchSharingSignals) : Promise.resolve(null),
       ]);
       if (id !== reqId.current) return;
       setTotal(res.total);
@@ -109,7 +110,7 @@ const VideosTab: React.FC<{ onOpenMember: (id: string) => void }> = ({ onOpenMem
     } finally {
       if (id === reqId.current) setLoading(false);
     }
-  }, [call, debouncedQ]);
+  }, [call, debouncedQ, isAdmin]);
 
   useEffect(() => { void load(0); }, [load]);
 
@@ -127,7 +128,7 @@ const VideosTab: React.FC<{ onOpenMember: (id: string) => void }> = ({ onOpenMem
       <div className={styles.toolbar}>
         <input className={`${shared.input} ${styles.search}`} type="search" value={q} onChange={e => setQ(e.target.value)}
           placeholder="ابحثي بالعنوان..." aria-label="بحث في الفيديوهات" />
-        <button className={shared.btnOutline} onClick={() => setCats(true)}>التصنيفات</button>
+        {isAdmin && <button className={shared.btnOutline} onClick={() => setCats(true)}>التصنيفات</button>}
         <button className={shared.btnPrimary} onClick={() => setEditing(null)} disabled={configured === false}>+ فيديو جديد</button>
       </div>
 
@@ -143,11 +144,16 @@ const VideosTab: React.FC<{ onOpenMember: (id: string) => void }> = ({ onOpenMem
             const vs = VIDEO_STATUS_META[v.video_status];
             const ps = POST_STATUS_META[v.status];
             return (
-              <button key={v.id} className={styles.row} onClick={() => setEditing(v.id)}>
+              <button key={v.id} className={`${styles.row} ${v.can_edit === false ? styles.rowReadOnly : ''}`}
+                onClick={() => (v.can_edit === false
+                  ? (v.video_status === 'ready' && window.open(`/community/videos/${v.id}`, '_blank'))
+                  : setEditing(v.id))}
+                title={v.can_edit === false ? 'فيديو لمختصة أخرى: يُفتح للعرض فقط' : undefined}>
                 {v.cover_url ? <img className={styles.videoThumb} src={v.cover_url} alt="" /> : <div className={`${styles.videoThumb} ${styles.mediaPdf}`}>▶</div>}
                 <div className={styles.rowMain}>
                   <div className={styles.rowName}>{v.pinned && '📌 '}{v.title}</div>
                   <div className={styles.rowExcerpt}>
+                    {v.author_name ? `${v.author_name} · ` : ''}
                     {v.category_name ? `${v.category_name} · ` : ''}
                     {v.duration_seconds ? <span dir="ltr">{formatDuration(v.duration_seconds)}</span> : null}
                     {v.video_status === 'processing' && v.encode_progress ? ` · ${v.encode_progress}%` : ''}
@@ -173,7 +179,7 @@ const VideosTab: React.FC<{ onOpenMember: (id: string) => void }> = ({ onOpenMem
         </div>
       )}
 
-      <section className={shared.sectionCard} style={{ marginTop: 18 }}>
+      {isAdmin && <section className={shared.sectionCard} style={{ marginTop: 18 }}>
         <div className={shared.sectionTitle}>حسابات قد تكون مشتركة</div>
         <div className={shared.hint} style={{ marginBottom: 8 }}>
           آخر 30 يومًا: حسابات شاهدت من 4 عناوين IP أو أكثر، أو توقف تشغيلها 3 مرات بسبب جهاز آخر.
@@ -196,7 +202,7 @@ const VideosTab: React.FC<{ onOpenMember: (id: string) => void }> = ({ onOpenMem
             </table>
           </div>
         )}
-      </section>
+      </section>}
 
       <AnimatePresence>
         {editing !== undefined && (

@@ -771,3 +771,8 @@ button.stat:hover { border-color: rgba(138, 96, 73, 0.25); }
   align-items: center;
   justify-content: center;
 }
+
+.rowReadOnly {
+  opacity: 0.72;
+  background: rgba(255, 250, 247, 0.9);
+}
