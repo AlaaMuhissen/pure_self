@@ -9,12 +9,20 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { cspPlugin } from './csp';
 
 const here = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 
 export default defineConfig({
   plugins: [
     react(),
+    // The same Content Security Policy as the real site (dev variant), so the
+    // e2e run fails if a page needs something the policy would block
+    cspPlugin({
+      clerkKey: `pk_test_${Buffer.from('e2e.clerk.accounts.dev$').toString('base64')}`,
+      apiUrl: 'http://api.e2e.test',
+      dev: true,
+    }),
     {
       name: 'e2e-mocks',
       transformIndexHtml: html =>
