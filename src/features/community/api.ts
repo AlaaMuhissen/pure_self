@@ -101,6 +101,8 @@ export interface MemberPayment {
   void_reason: string | null;
   created_at: string;
   recorded_by_name: string | null;
+  receipt_no: number | null;
+  receipt_sent_at: string | null;
 }
 
 export interface MemberNote {
@@ -173,6 +175,8 @@ export interface PaymentInput {
   notes?: string | null;
   starts_at?: string;
   ends_at?: string;
+  /** Email the member a receipt (ignored when the amount is 0). */
+  send_receipt?: boolean;
 }
 
 // ─────────────────────────────────────────
@@ -240,6 +244,16 @@ export async function recordPayment(token: string, id: string, input: PaymentInp
       method: 'POST',
       body: JSON.stringify(input),
     })
+  ).data;
+}
+
+export async function resendReceipt(token: string, id: string, paymentId: string) {
+  return (
+    await apiFetchWithToken<Ok<{ receipt_no: string }>>(
+      `${A}/members/${id}/payments/${paymentId}/receipt`,
+      token,
+      { method: 'POST' },
+    )
   ).data;
 }
 
