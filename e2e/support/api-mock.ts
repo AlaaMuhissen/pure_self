@@ -77,6 +77,14 @@ window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
   if (p === '/community/join') return ok({ ...fx.join, whatsapp_link: 'about:blank' });
   if (p === '/admin/community/overview') return ok(fx.overview);
   if (p === '/admin/community/members' && m === 'GET') { const st = url.searchParams.get('status') || 'all'; const q = (url.searchParams.get('q')||'').toLowerCase(); const d = fx.members[st]; const items = d.items.filter((x:any)=>!q || (x.name+x.email).toLowerCase().includes(q)); return ok({ total: items.length, items }); }
+  if (p === '/admin/community/users') { const q = (url.searchParams.get('q') || '').toLowerCase(); const all = [
+    { id: 'pu1', name: 'هالة', username: 'hala_x', email: null, profile_image: null, created_at: '2026-12-20T10:00:00Z', member_id: null, member_status: null, has_email: false },
+    { id: 'pu2', name: 'سلمى', username: 'salma', email: 'salma@mail.com', profile_image: null, created_at: '2026-12-19T10:00:00Z', member_id: null, member_status: null, has_email: true },
+    { id: 'pu3', name: 'ريم سالم', username: 'reem', email: 'reem@mail.com', profile_image: null, created_at: '2026-11-29T03:49:43Z', member_id: '3e7f2378-514c-4ba7-a3ef-405928118c96', member_status: 'active', has_email: true },
+  ]; return ok(all.filter(u => !q || [u.name, u.username, u.email].some(v => (v || '').toLowerCase().includes(q)))); }
+  if (p === '/admin/community/members' && m === 'POST') return ok({ id: '3e7f2378-514c-4ba7-a3ef-405928118c96', created: true }, 201);
+  if (/^\/admin\/community\/members\/[^/]+\/welcome$/.test(p)) return ok({ kind: 'welcome', title: 'أهلًا بكِ في المجتمع', body: 'يسعدنا انضمامكِ! عضويتكِ فعّالة الآن حتى 29 يناير 2027.\n\nماذا ينتظركِ في الداخل:\n• فيديوهات ومنشورات من المختصات', details: [], name: 'ريم سالم' });
+  if (/^\/admin\/community\/members\/[^/]+\/payments\/[^/]+\/receipt$/.test(p) && m === 'GET') return ok({ kind: 'receipt', title: 'إيصال الدفع LS-000012', body: 'شكرًا لكِ! استلمنا دفعتكِ، وهذه تفاصيلها. احتفظي بهذا الإيصال.', details: [['رقم الإيصال', 'LS-000012'], ['المبلغ', '30 USD'], ['طريقة الدفع', 'واتساب']], name: 'ريم سالم', receipt_no: 'LS-000012' });
   const dm = p.match(/^\/admin\/community\/members\/([^/]+)$/); if (dm) return ok(fx.detail[dm[1]]);
   if (p === '/admin/community/settings') return ok(fx.settings);
   if (p === '/admin/community/audit-log') return ok(fx.audit);

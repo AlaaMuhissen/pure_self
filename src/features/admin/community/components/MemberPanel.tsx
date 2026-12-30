@@ -21,6 +21,9 @@ import {
   fetchSettings,
   reactivateMember,
   resendReceipt,
+  fetchReceiptDocument,
+  fetchWelcomeDocument,
+  type MemberDocument,
   revokeMember,
   suspendMember,
   voidPeriod,
@@ -41,6 +44,7 @@ import {
 import { useTokenCall } from '../../../community/hooks/useTokenCall';
 import { useToast } from '../../dashboard/hooks/useToast';
 import Modal from './Modal';
+import MemberDocumentModal from './MemberDocumentModal';
 import PaymentForm from './PaymentForm';
 import StatusChip from './StatusChip';
 import { BanForm } from './ModerationTab';
@@ -51,7 +55,8 @@ type Sub =
   | { kind: 'revoke' }
   | { kind: 'reactivate' }
   | { kind: 'ban' }
-  | { kind: 'void'; periodId: string; hasPayment: boolean };
+  | { kind: 'void'; periodId: string; hasPayment: boolean }
+  | { kind: 'document'; doc: MemberDocument; fileName: string };
 
 /** "iPhone · Safari" from a user agent, good enough to tell devices apart. */
 function deviceLabel(ua: string | null): string {
@@ -61,6 +66,12 @@ function deviceLabel(ua: string | null): string {
   const browser = /Edg\//.test(ua) ? 'Edge' : /Chrome\//.test(ua) ? 'Chrome' : /Firefox\//.test(ua) ? 'Firefox'
     : /Safari\//.test(ua) ? 'Safari' : '';
   return browser ? `${os} · ${browser}` : os;
+}
+
+/** Latin letters and digits only: some browsers ignore other file names. */
+function asciiName(v: string | null | undefined): string {
+  const clean = (v ?? '').split('@')[0].replace(/[^A-Za-z0-9_-]+/g, '').slice(0, 30);
+  return clean || 'member';
 }
 
 interface Props {
@@ -125,6 +136,18 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
     try {
       await fn();
       await afterChange(msg);
+    } catch (e) {
+      showToast(errMsg(e), false);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const openDocument = async (load: (t: string) => Promise<MemberDocument>, fileName: string) => {
+    setBusy(true);
+    try {
+      const doc = await call(load);
+      setSub({ kind: 'document', doc, fileName });
     } catch (e) {
       showToast(errMsg(e), false);
     } finally {
@@ -207,6 +230,12 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
         </div>
       </div>
 
+      {!m.email && (
+        <div className={styles.noEmailNote}>
+          لا يوجد بريد إلكتروني في حسابها، فلن تصلها رسائل البريد (الترحيب، الإيصال، دعوات اللقاءات). شاركي معها الترحيب والإيصال كملف PDF عبر واتساب.
+        </div>
+      )}
+
       {extras?.ban && (
         <div className={shared.errorBanner}>
           ممنوعة من التعليق {extras.ban.until ? `حتى ${formatDate(extras.ban.until)}` : 'حتى رفع المنع'}: {extras.ban.reason}
@@ -217,6 +246,12 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
         {canPay && (
           <button className={shared.btnPrimary} onClick={() => openSub({ kind: 'payment' })}>
             تسجيل دفعة
+          </button>
+        )}
+        {m.status === 'active' && (
+          <button className={shared.btnOutline} disabled={busy}
+            onClick={() => void openDocument(t => fetchWelcomeDocument(t, memberId), `welcome-${asciiName(m.username || m.email)}`)}>
+            رسالة الترحيب (PDF)
           </button>
         )}
         {canSuspend && (
@@ -257,14 +292,23 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
                     <td>{p.voided_at ? 'ملغاة' : p.recorded_by_name ?? '—'}</td>
                     <td>
                       {!p.voided_at && p.amount > 0 ? (
-                        <button
-                          className={styles.linkBtn}
-                          disabled={busy}
-                          title={p.receipt_sent_at ? `أُرسل في ${formatDate(p.receipt_sent_at)}` : 'لم يُرسل بعد'}
-                          onClick={() => void run(async () => { await call(t => resendReceipt(t, memberId, p.id)); }, '✓ أُرسل الإيصال')}
-                        >
-                          {p.receipt_sent_at ? 'إعادة الإرسال' : 'إرسال'}
-                        </button>
+                        <span className={styles.cellActions}>
+                          <button
+                            className={styles.linkBtn}
+                            disabled={busy}
+                            onClick={() => void openDocument(t => fetchReceiptDocument(t, memberId, p.id), `receipt-${p.receipt_no ? `LS-${String(p.receipt_no).padStart(6, '0')}` : p.id.slice(0, 8)}`)}
+                          >
+                            PDF
+                          </button>
+                          <button
+                            className={styles.linkBtn}
+                            disabled={busy}
+                            title={p.receipt_sent_at ? `أُرسل بالبريد في ${formatDate(p.receipt_sent_at)}` : 'لم يُرسل بالبريد بعد'}
+                            onClick={() => void run(async () => { await call(t => resendReceipt(t, memberId, p.id)); }, '✓ أُرسل الإيصال')}
+                          >
+                            {p.receipt_sent_at ? 'إعادة الإرسال' : 'إرسال بالبريد'}
+                          </button>
+                        </span>
                       ) : (
                         <span className={shared.hint}>—</span>
                       )}
@@ -483,6 +527,10 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
               </div>
             </form>
           </Modal>
+        )}
+
+        {sub?.kind === 'document' && (
+          <MemberDocumentModal doc={sub.doc} fileName={sub.fileName} onClose={() => setSub(null)} />
         )}
 
         {sub?.kind === 'reactivate' && (

@@ -776,3 +776,83 @@ button.stat:hover { border-color: #860f23; }
   opacity: 0.72;
   background: rgba(253, 247, 243, 0.9);
 }
+
+/* Welcome / receipt preview before the PDF */
+.docScroll {
+  max-height: 62vh;
+  overflow: auto;
+  margin-bottom: 14px;
+  padding: 2px;
+}
+
+.cellActions {
+  display: inline-flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.noEmailNote {
+  background: #fdf3e2;
+  border: 1px solid #f0d9a8;
+  color: #6b4a12;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+/* Add member: pick an account */
+.pickList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 46vh;
+  overflow-y: auto;
+}
+
+.pickRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--admin-border, #ecd9d4);
+  border-radius: 14px;
+  background: #fff;
+  text-align: right;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.pickRow:hover { border-color: #c9a3a8; }
+
+.pickRow:focus-visible {
+  outline: 2px solid #5c1a24;
+  outline-offset: 2px;
+}
+
+.pickRowOn {
+  border-color: #5c1a24;
+  box-shadow: inset 0 0 0 1px #5c1a24;
+  background: #fbf3f1;
+}
+
+.pickTags {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.noEmailTag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #6b4a12;
+  background: #fdf3e2;
+  border: 1px solid #f0d9a8;
+  border-radius: 100px;
+  padding: 2px 9px;
+  white-space: nowrap;
+}

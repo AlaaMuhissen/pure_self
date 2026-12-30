@@ -229,12 +229,30 @@ export async function fetchMemberDetail(token: string, id: string) {
   return (await apiFetchWithToken<Ok<MemberDetail>>(`${A}/members/${id}`, token)).data;
 }
 
-/** identifier: the email or the username of her account. */
-export async function addMember(token: string, identifier: string) {
+/** An account the admin can pick when adding a member. */
+export interface PickableUser {
+  id: string;
+  name: string | null;
+  username: string | null;
+  email: string | null;
+  profile_image: string | null;
+  created_at: string | null;
+  member_id: string | null;
+  member_status: MemberStatus | null;
+  has_email: boolean;
+}
+
+export async function searchUsers(token: string, q: string, limit = 20) {
+  const qs = new URLSearchParams({ q, limit: String(limit) });
+  return (await apiFetchWithToken<Ok<PickableUser[]>>(`${A}/users?${qs}`, token)).data;
+}
+
+/** Adds the account picked from the list. */
+export async function addMember(token: string, userId: string) {
   return (
     await apiFetchWithToken<Ok<{ id: string; created: boolean }>>(`${A}/members`, token, {
       method: 'POST',
-      body: JSON.stringify({ identifier }),
+      body: JSON.stringify({ user_id: userId }),
     })
   ).data;
 }
@@ -246,6 +264,26 @@ export async function recordPayment(token: string, id: string, input: PaymentInp
       body: JSON.stringify(input),
     })
   ).data;
+}
+
+/** The welcome message or a receipt, laid out as a PDF by the admin page. */
+export interface MemberDocument {
+  kind: 'welcome' | 'receipt';
+  title: string;
+  body: string;
+  details: [string, string][];
+  name: string | null;
+  receipt_no?: string;
+}
+
+export async function fetchReceiptDocument(token: string, id: string, paymentId: string) {
+  return (
+    await apiFetchWithToken<Ok<MemberDocument>>(`${A}/members/${id}/payments/${paymentId}/receipt`, token)
+  ).data;
+}
+
+export async function fetchWelcomeDocument(token: string, id: string) {
+  return (await apiFetchWithToken<Ok<MemberDocument>>(`${A}/members/${id}/welcome`, token)).data;
 }
 
 export async function resendReceipt(token: string, id: string, paymentId: string) {

@@ -6,6 +6,7 @@
  */
 import { expect, test } from '@playwright/test';
 import { as } from './support/scenario';
+import { readFileSync } from 'node:fs';
 
 test.describe('access', () => {
   test('signed-out visitors never see the staff screens', async ({ page }) => {
@@ -53,6 +54,46 @@ test.describe('admin', () => {
     await expect(panel.getByRole('button', { name: 'تسجيل دفعة' })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(panel).toHaveCount(0);
+  });
+
+  test('adds a member by picking an account; accounts without email are marked', async ({ page }) => {
+    await page.goto('/admin/community?tab=members');
+    await page.getByRole('button', { name: '+ إضافة عضوة' }).click();
+    const dialog = page.getByRole('dialog', { name: 'إضافة عضوة' });
+    const hala = dialog.getByRole('option', { name: /هالة/ });
+    await expect(hala).toContainText('بدون بريد');
+    await expect(dialog.getByRole('option', { name: /سلمى/ })).not.toContainText('بدون بريد');
+    await dialog.getByLabel('ابحثي عن حسابها').fill('hala');
+    await expect(dialog.getByRole('option')).toHaveCount(1);
+    await hala.click();
+    await expect(hala).toHaveAttribute('aria-selected', 'true');
+    await expect(dialog.getByText(/فلن تصلها رسالة الترحيب/)).toBeVisible();
+    await dialog.getByRole('button', { name: 'إضافة هالة' }).click();
+    await expect(page.getByRole('dialog').getByText('reem@mail.com')).toBeVisible();
+  });
+
+  test('downloads the welcome message and a receipt as PDF', async ({ page }) => {
+    await page.goto('/admin/community?tab=members');
+    await page.getByRole('button', { name: /ريم سالم/ }).click();
+    const panel = page.getByRole('dialog');
+    await panel.getByRole('button', { name: 'رسالة الترحيب (PDF)' }).click();
+    const doc = page.getByTestId('member-document');
+    await expect(doc).toContainText('أهلًا بكِ في المجتمع');
+    let dl = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'تنزيل PDF' }).click();
+    let file = await dl;
+    expect(file.suggestedFilename()).toMatch(/\.pdf$/);
+    const bytes = readFileSync(await file.path());
+    expect(bytes.subarray(0, 4).toString()).toBe('%PDF');
+    await page.getByRole('dialog', { name: 'رسالة الترحيب' }).getByText('إغلاق', { exact: true }).click();
+
+    await panel.getByRole('button', { name: 'PDF', exact: true }).first().click();
+    await expect(doc).toContainText('LS-000012');
+    await expect(doc).toContainText('30 USD');
+    dl = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'تنزيل PDF' }).click();
+    file = await dl;
+    expect(file.suggestedFilename()).toContain('.pdf');
   });
 
   test('analytics: charts, keyboard readout and table view', async ({ page }) => {
