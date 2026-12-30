@@ -855,3 +855,105 @@ export async function fetchMemberPlayback(token: string, memberId: string) {
 export async function pinComment(token: string, id: string, pinned: boolean) {
   await apiFetchWithToken(`/community/comments/${id}/pin`, token, { method: pinned ? 'POST' : 'DELETE' });
 }
+
+// ─────────────────────────────────────────
+// Phase 4: notifications
+// ─────────────────────────────────────────
+
+export type NotificationKind =
+  | 'new_post' | 'new_video' | 'announcement' | 'comment_reply' | 'admin_reply'
+  | 'membership_activated' | 'expiring_soon' | 'expired' | 'custom';
+
+export interface CommunityNotification {
+  id: string;
+  kind: NotificationKind;
+  title: string;
+  body: string;
+  link: string | null;
+  read_at: string | null;
+  created_at: string;
+}
+
+export interface NotificationPrefs {
+  email: boolean;
+  push: boolean;
+  new_posts: boolean;
+  announcements: boolean;
+  replies: boolean;
+  reminders: boolean;
+  push_devices: number;
+  email_available: boolean;
+  push_available: boolean;
+}
+
+export type Audience = 'all' | 'active' | 'expiring' | 'expired' | 'pending';
+
+export interface DeliveryStats {
+  by_status: { channel: 'email' | 'push'; status: 'pending' | 'sent' | 'failed' | 'skipped'; n: number }[];
+  recent_failures: { channel: string; error: string | null; attempts: number; created_at: string; title: string; email: string | null }[];
+  email_available: boolean;
+  push_available: boolean;
+}
+
+export async function fetchNotifications(token: string, before?: string) {
+  const qs = new URLSearchParams({ limit: '20' });
+  if (before) qs.set('before', before);
+  return (await apiFetchWithToken<Ok<{ unread: number; items: CommunityNotification[] }>>(`/community/notifications?${qs}`, token)).data;
+}
+
+export async function fetchUnreadCount(token: string) {
+  return (await apiFetchWithToken<Ok<{ unread: number }>>('/community/notifications/unread', token)).data.unread;
+}
+
+export async function markNotificationsRead(token: string, ids: string[] | 'all') {
+  return (
+    await apiFetchWithToken<Ok<{ unread: number }>>('/community/notifications/read', token, {
+      method: 'POST',
+      body: JSON.stringify(ids === 'all' ? { all: true } : { ids }),
+    })
+  ).data.unread;
+}
+
+export async function fetchNotificationPrefs(token: string) {
+  return (await apiFetchWithToken<Ok<NotificationPrefs>>('/community/notification-prefs', token)).data;
+}
+
+export async function saveNotificationPrefs(token: string, prefs: Partial<NotificationPrefs>) {
+  return (
+    await apiFetchWithToken<Ok<NotificationPrefs>>('/community/notification-prefs', token, {
+      method: 'PUT',
+      body: JSON.stringify(prefs),
+    })
+  ).data;
+}
+
+export async function fetchPushKey() {
+  return (await apiFetch<Ok<{ public_key: string | null }>>('/community/push/key')).data.public_key;
+}
+
+export async function savePushSubscription(token: string, sub: PushSubscriptionJSON) {
+  await apiFetchWithToken('/community/push-subscriptions', token, {
+    method: 'POST',
+    body: JSON.stringify({ endpoint: sub.endpoint, keys: sub.keys }),
+  });
+}
+
+export async function removePushSubscription(token: string, endpoint: string) {
+  await apiFetchWithToken('/community/push-subscriptions', token, {
+    method: 'DELETE',
+    body: JSON.stringify({ endpoint }),
+  });
+}
+
+export async function sendCustomNotification(token: string, input: { audience: Audience; title: string; body: string; link: string | null }) {
+  return (
+    await apiFetchWithToken<Ok<{ recipients: number }>>(`${A}/notifications`, token, {
+      method: 'POST',
+      body: JSON.stringify(input),
+    })
+  ).data;
+}
+
+export async function fetchDeliveryStats(token: string) {
+  return (await apiFetchWithToken<Ok<DeliveryStats>>(`${A}/notifications/stats`, token)).data;
+}

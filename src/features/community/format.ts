@@ -87,6 +87,7 @@ export const ACTION_LABEL: Record<string, string> = {
   'video.update':        'تعديل فيديو',
   'video.delete':        'حذف فيديو',
   'comment.pin':         'تثبيت تعليق',
+  'notification.send':   'رسالة للعضوات',
   'comment.unpin':       'إلغاء تثبيت تعليق',
   'category.create':     'تصنيف جديد',
   'category.update':     'تعديل تصنيف',
@@ -131,6 +132,7 @@ const ERRORS_AR: Record<string, string> = {
   'Video posts are deleted from the video library': 'تُحذف منشورات الفيديو من مكتبة الفيديوهات.',
   'You can only edit your own posts': 'يمكنكِ تعديل منشوراتكِ فقط.',
   'You can only edit your own videos': 'يمكنكِ تعديل فيديوهاتكِ فقط.',
+  'The link must be a page on the site, starting with /': 'الرابط يجب أن يكون صفحة داخل الموقع ويبدأ بـ /',
   'Only top-level comments can be pinned': 'يمكن تثبيت التعليقات الرئيسية فقط، لا الردود.',
   'Video hosting is not configured': 'لم يتم ربط خدمة الفيديو بعد.',
   'Video service error': 'خدمة الفيديو لا تستجيب حاليًا، حاولي بعد قليل.',
@@ -191,4 +193,16 @@ export const VIDEO_STATUS_META: Record<'uploading' | 'processing' | 'ready' | 'f
   processing: { label: 'قيد المعالجة',  tone: 'info' },
   ready:      { label: 'جاهز',          tone: 'ok' },
   failed:     { label: 'فشلت المعالجة', tone: 'danger' },
+};
+
+export const NOTIFICATION_ICON: Record<string, string> = {
+  new_post: '📝',
+  new_video: '🎬',
+  announcement: '📣',
+  comment_reply: '💬',
+  admin_reply: '💬',
+  membership_activated: '🌸',
+  expiring_soon: '⏳',
+  expired: '🔒',
+  custom: '✉️',
 };

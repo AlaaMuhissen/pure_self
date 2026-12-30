@@ -22,12 +22,14 @@ interface Props {
   userInitial:  string;
   profileImage?: string | null;
   onNavigate:   (path: string) => void;
+  /** Extra controls before the profile pill (the notifications bell) */
+  extra?:       React.ReactNode;
 }
 
 const NavTop: React.FC<Props> = ({
   tokens: C, scrolled, items, isActive,
   isLoggedIn, userName, userRole, userInitial, profileImage,
-  onNavigate,
+  onNavigate, extra,
 }) => (
   <nav
     aria-label="القائمة العلوية"
@@ -95,6 +97,7 @@ const NavTop: React.FC<Props> = ({
     {/* Right: separator + profile / login */}
     <div className={styles.right}>
       <div className={styles.sep} />
+      {isLoggedIn && extra}
 
       {isLoggedIn ? (
         <button
