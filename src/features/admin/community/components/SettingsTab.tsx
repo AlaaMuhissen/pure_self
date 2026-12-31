@@ -155,6 +155,13 @@ const SettingsTab: React.FC = () => {
             <label className={shared.label} htmlFor="s-wa">رقم واتساب الإدارة</label>
             <input id="s-wa" className={shared.input} dir="ltr" placeholder="+962 7X XXX XXXX"
               value={form.whatsapp_number} onChange={e => set('whatsapp_number', e.target.value)} />
+            {form.whatsapp_number.replace(/\D/g, '').length < 8 ? (
+              <div className={shared.errorBanner} style={{ marginTop: 8 }}>
+                ⚠️ لا يوجد رقم واتساب، فلن يُفتح واتساب للمشتركات عند الضغط على «انضمي الآن» أو «جدّدي الاشتراك». أضيفي الرقم مع رمز الدولة، مثلًا +972 50 123 4567.
+              </div>
+            ) : (
+              <div className={shared.hint}>مع رمز الدولة، مثلًا +972 50 123 4567.</div>
+            )}
           </div>
           <div>
             <label className={shared.label} htmlFor="s-wa-msg">رسالة الانضمام</label>

@@ -82,6 +82,7 @@ window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
     { id: 'pu2', name: 'سلمى', username: 'salma', email: 'salma@mail.com', profile_image: null, created_at: '2026-12-19T10:00:00Z', member_id: null, member_status: null, has_email: true },
     { id: 'pu3', name: 'ريم سالم', username: 'reem', email: 'reem@mail.com', profile_image: null, created_at: '2026-11-29T03:49:43Z', member_id: '3e7f2378-514c-4ba7-a3ef-405928118c96', member_status: 'active', has_email: true },
   ]; return ok(all.filter(u => !q || [u.name, u.username, u.email].some(v => (v || '').toLowerCase().includes(q)))); }
+  if (/^\/admin\/community\/members\/[^/]+\/periods$/.test(p) && m === 'POST') return ok({ became_active: true, period_id: 'gp1' }, 201);
   if (p === '/admin/community/members' && m === 'POST') return ok({ id: '3e7f2378-514c-4ba7-a3ef-405928118c96', created: true }, 201);
   if (/^\/admin\/community\/members\/[^/]+\/welcome$/.test(p)) return ok({ kind: 'welcome', title: 'Welcome to Our Community! 🤍', body: 'عزيزتي،\n\nWelcome to Our Community! 🤍\n\nشكرًا لثقتك وانضمامك إلى الكوميونتي.\n\nWith love,\nLubna', details: [], name: 'ريم سالم', plain: true });
   if (/^\/admin\/community\/members\/[^/]+\/payments\/[^/]+\/receipt$/.test(p) && m === 'GET') return ok({ kind: 'receipt', title: 'إيصال الدفع LS-000012', body: 'شكرًا لكِ! استلمنا دفعتكِ، وهذه تفاصيلها. احتفظي بهذا الإيصال.', details: [['رقم الإيصال', 'LS-000012'], ['المبلغ', '30 USD'], ['طريقة الدفع', 'واتساب']], name: 'ريم سالم', receipt_no: 'LS-000012' });

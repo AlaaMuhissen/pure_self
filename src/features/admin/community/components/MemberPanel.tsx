@@ -52,6 +52,7 @@ import { BanForm } from './ModerationTab';
 
 type Sub =
   | { kind: 'payment' }
+  | { kind: 'grant' }
   | { kind: 'suspend' }
   | { kind: 'revoke' }
   | { kind: 'reactivate' }
@@ -248,9 +249,14 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
 
       <div className={styles.actions}>
         {canPay && (
-          <button className={shared.btnPrimary} onClick={() => openSub({ kind: 'payment' })}>
-            تسجيل دفعة
-          </button>
+          <>
+            <button className={shared.btnPrimary} onClick={() => openSub({ kind: 'payment' })}>
+              تسجيل دفعة
+            </button>
+            <button className={shared.btnOutline} onClick={() => openSub({ kind: 'grant' })}>
+              {m.status === 'active' ? 'تمديد بدون دفعة' : 'تفعيل بدون دفعة'}
+            </button>
+          </>
         )}
         {m.status === 'active' && (
           <>
@@ -300,7 +306,7 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
                   <tr key={p.id} className={p.voided_at ? styles.voided : ''} title={p.void_reason ?? p.notes ?? ''}>
                     <td>{formatDate(p.paid_at)}</td>
                     <td>{formatMoney(p.amount, p.currency)}</td>
-                    <td>{METHOD_LABEL[p.method]}{p.reference ? ` · ${p.reference}` : ''}</td>
+                    <td>{p.method === 'other' && p.method_detail ? p.method_detail : METHOD_LABEL[p.method]}{p.reference ? ` · ${p.reference}` : ''}</td>
                     <td>{p.voided_at ? 'ملغاة' : p.recorded_by_name ?? '—'}</td>
                     <td>
                       {!p.voided_at && p.amount > 0 ? (
@@ -349,7 +355,10 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
                 {detail.periods.map(p => (
                   <tr key={p.id} className={p.voided_at ? styles.voided : ''} title={p.void_reason ?? ''}>
                     <td>{formatDate(p.starts_at)}</td>
-                    <td>{formatDate(p.ends_at)}</td>
+                    <td>
+                      {formatDate(p.ends_at)}
+                      {!p.payment_id && <div className={shared.hint}>بدون دفعة</div>}
+                    </td>
                     <td>
                       {p.voided_at ? (
                         <span className={shared.hint}>ملغاة</span>
@@ -470,6 +479,19 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
               settings={settings}
               onCancel={() => setSub(null)}
               onDone={active => void afterChange(active ? '✓ تم تسجيل الدفعة وتفعيل العضوية، وأُرسلت رسالة الترحيب' : '✓ تم تسجيل الدفعة')}
+            />
+          </Modal>
+        )}
+
+        {sub?.kind === 'grant' && (
+          <Modal title={`${m.status === 'active' ? 'تمديد' : 'تفعيل'} بدون دفعة: ${name}`} onClose={() => setSub(null)}>
+            <PaymentForm
+              mode="grant"
+              memberId={memberId}
+              entitledUntil={m.entitled_until}
+              settings={settings}
+              onCancel={() => setSub(null)}
+              onDone={active => void afterChange(active ? '✓ تم تفعيل العضوية، وأُرسلت رسالة الترحيب' : '✓ تم تمديد الاشتراك')}
             />
           </Modal>
         )}

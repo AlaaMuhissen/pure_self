@@ -5,7 +5,7 @@
  * details, and the analytics tab.
  */
 import { expect, test } from '@playwright/test';
-import { as } from './support/scenario';
+import { apiCalls, as } from './support/scenario';
 import { readFileSync } from 'node:fs';
 
 test.describe('access', () => {
@@ -82,6 +82,36 @@ test.describe('admin', () => {
     await expect(panel.getByRole('button', { name: 'إرسال الترحيب بالبريد' })).toBeVisible();
     await panel.getByRole('button', { name: 'إرسال الترحيب بالبريد' }).click();
     await expect(page.getByText('✓ أُرسلت رسالة الترحيب بالبريد')).toBeVisible();
+  });
+
+  test('payment method "other" asks what it is', async ({ page }) => {
+    const posts = async () => (await apiCalls(page)).filter(c => c.method === 'POST' && /^\/admin\/community\/members\/[^/]+\/(payments|periods)$/.test(c.path));
+    await page.goto('/admin/community?tab=members');
+    await page.getByRole('button', { name: /ريم سالم/ }).click();
+    const panel = page.getByRole('dialog');
+    await panel.getByRole('button', { name: 'تسجيل دفعة' }).click();
+    const form = page.getByRole('dialog', { name: /تسجيل دفعة/ });
+    await expect(form.getByLabel('ما هي طريقة الدفع؟')).toHaveCount(0);
+    await form.getByLabel('طريقة الدفع').selectOption('other');
+    await form.getByLabel('ما هي طريقة الدفع؟').fill('PayPal');
+    await form.getByRole('button', { name: 'تسجيل الدفعة' }).click();
+    await expect.poll(async () => (await posts()).length).toBe(1);
+    expect((await posts())[0].body).toMatchObject({ method: 'other', method_detail: 'PayPal', send_receipt: true });
+  });
+
+  test('access can open without a payment', async ({ page }) => {
+    const posts = async () => (await apiCalls(page)).filter(c => c.method === 'POST' && /^\/admin\/community\/members\/[^/]+\/(payments|periods)$/.test(c.path));
+    await page.goto('/admin/community?tab=members');
+    await page.getByRole('button', { name: /ريم سالم/ }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'تمديد بدون دفعة' }).click();
+    const grant = page.getByRole('dialog', { name: /بدون دفعة/ });
+    await expect(grant.getByLabel('المبلغ')).toHaveCount(0);
+    await grant.getByLabel('السبب (اختياري)').fill('هدية');
+    await grant.getByRole('button', { name: 'تفعيل العضوية' }).click();
+    await expect.poll(async () => (await posts()).length).toBe(1);
+    const g = (await posts())[0];
+    expect(g.path).toMatch(/\/periods$/);
+    expect(g.body).toEqual({ reason: 'هدية' });
   });
 
   test('settings: the welcome email text is editable', async ({ page }) => {
