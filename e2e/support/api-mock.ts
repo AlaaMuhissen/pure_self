@@ -73,6 +73,7 @@ window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
   if (p === '/specialist') return raw({ ok: true, items: [
     { user_id: 's1', name: 'هالة منصور', profile_image: null }, { user_id: 's2', name: 'سارة خليل', profile_image: null }, { user_id: 's3', name: 'ريم عودة', profile_image: null } ] });
   if (p === '/community/landing') { const l = fx.landing; return ok({ price: l.price, currency: l.currency, period_days: l.period_days, landing_content: l.landing_content, terms_text: l.terms_text, whatsapp_available: true }); }
+  if (p === '/community/me' && s === 'rejected') return ok({ ...fx.me.pending, status: 'rejected', join_whatsapp_link: null, contact_whatsapp_link: 'https://wa.me/962791234567?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1' });
   if (p === '/community/me') return s === 'visitor' ? ok('Unauthorized', 401) : ok({ ...fx.me[s], join_whatsapp_link: ['none', 'pending'].includes(s) ? 'https://wa.me/962791234567?text=%D8%A3%D8%B1%D8%BA%D8%A8' : null });
   if (p === '/community/join') return ok({ ...fx.join, whatsapp_link: 'about:blank' });
   if (p === '/admin/community/overview') return ok(fx.overview);
@@ -82,6 +83,7 @@ window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
     { id: 'pu2', name: 'سلمى', username: 'salma', email: 'salma@mail.com', profile_image: null, created_at: '2026-12-19T10:00:00Z', member_id: null, member_status: null, has_email: true },
     { id: 'pu3', name: 'ريم سالم', username: 'reem', email: 'reem@mail.com', profile_image: null, created_at: '2026-11-29T03:49:43Z', member_id: '3e7f2378-514c-4ba7-a3ef-405928118c96', member_status: 'active', has_email: true },
   ]; return ok(all.filter(u => !q || [u.name, u.username, u.email].some(v => (v || '').toLowerCase().includes(q)))); }
+  if (/^\/admin\/community\/members\/[^/]+\/(payments|periods)\/[^/]+$/.test(p) && m === 'PATCH') return ok({ became_active: false });
   if (/^\/admin\/community\/members\/[^/]+\/periods$/.test(p) && m === 'POST') return ok({ became_active: true, period_id: 'gp1' }, 201);
   if (p === '/admin/community/members' && m === 'POST') return ok({ id: '3e7f2378-514c-4ba7-a3ef-405928118c96', created: true }, 201);
   if (/^\/admin\/community\/members\/[^/]+\/welcome$/.test(p)) return ok({ kind: 'welcome', title: 'Welcome to Our Community! 🤍', body: 'عزيزتي،\n\nWelcome to Our Community! 🤍\n\nشكرًا لثقتك وانضمامك إلى الكوميونتي.\n\nWith love,\nLubna', details: [], name: 'ريم سالم', plain: true });

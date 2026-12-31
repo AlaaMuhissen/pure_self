@@ -21,6 +21,11 @@ import {
   fetchSettings,
   reactivateMember,
   resendReceipt,
+  rejectMember,
+  unrejectMember,
+  updatePeriod,
+  voidPayment as voidPaymentApi,
+  type MemberPayment,
   resendWelcome,
   fetchReceiptDocument,
   fetchWelcomeDocument,
@@ -39,6 +44,7 @@ import {
   METHOD_LABEL,
   errMsg,
   formatDate,
+  toDateInput,
   formatDateTime,
   formatMoney,
 } from '../../../community/format';
@@ -46,6 +52,7 @@ import { useTokenCall } from '../../../community/hooks/useTokenCall';
 import { useToast } from '../../dashboard/hooks/useToast';
 import Modal from './Modal';
 import MemberDocumentModal from './MemberDocumentModal';
+import PaymentEditForm from './PaymentEditForm';
 import PaymentForm from './PaymentForm';
 import StatusChip from './StatusChip';
 import { BanForm } from './ModerationTab';
@@ -58,6 +65,10 @@ type Sub =
   | { kind: 'reactivate' }
   | { kind: 'ban' }
   | { kind: 'void'; periodId: string; hasPayment: boolean }
+  | { kind: 'reject' }
+  | { kind: 'editPayment'; payment: MemberPayment }
+  | { kind: 'voidPayment'; paymentId: string; hasPeriod: boolean }
+  | { kind: 'editPeriod'; periodId: string; startsAt: string; endsAt: string }
   | { kind: 'document'; doc: MemberDocument; fileName: string };
 
 /** "iPhone · Safari" from a user agent, good enough to tell devices apart. */
@@ -100,6 +111,9 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
   const [mode, setMode] = useState<SuspendMode>('keep_past');
   const [voidPayment, setVoidPayment] = useState(true);
   const [note, setNote] = useState('');
+  const [showDeleted, setShowDeleted] = useState(false);
+  const [periodStart, setPeriodStart] = useState('');
+  const [periodEnd, setPeriodEnd] = useState('');
 
   const load = useCallback(async () => {
     try {
@@ -120,6 +134,10 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
   useEffect(() => { void load(); }, [load]);
 
   const openSub = (s: Sub) => {
+    if (s.kind === 'editPeriod') {
+      setPeriodStart(toDateInput(new Date(s.startsAt)));
+      setPeriodEnd(toDateInput(new Date(s.endsAt)));
+    }
     setReason('');
     setMode('keep_past');
     setVoidPayment(true);
@@ -207,6 +225,13 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
         <StatusChip status={statusKey} />
       </div>
 
+      {m.status === 'rejected' && (
+        <div className={styles.noEmailNote}>
+          تم رفض طلبها{m.status_reason ? `: ${m.status_reason}` : '.'} ترى في صفحة المجتمع زر «تواصلي مع الفريق عبر واتساب» بدل زر الانضمام.
+          تسجيل دفعة أو تفعيل بدون دفعة يُلغي الرفض.
+        </div>
+      )}
+
       {m.status_reason && (m.status === 'suspended' || m.status === 'revoked') && (
         <div className={shared.errorBanner}>
           {m.status === 'suspended'
@@ -248,6 +273,15 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
       )}
 
       <div className={styles.actions}>
+        {m.status === 'pending' && (
+          <button className={shared.btnOutline} onClick={() => openSub({ kind: 'reject' })}>رفض الطلب</button>
+        )}
+        {m.status === 'rejected' && (
+          <button className={shared.btnOutline} disabled={busy}
+            onClick={() => void run(() => call(t => unrejectMember(t, memberId)), '✓ عاد الطلب إلى «بانتظار التفعيل»')}>
+            التراجع عن الرفض
+          </button>
+        )}
         {canPay && (
           <>
             <button className={shared.btnPrimary} onClick={() => openSub({ kind: 'payment' })}>
@@ -299,15 +333,14 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
           <div className={styles.tableWrap}>
             <table className={styles.table}>
               <thead>
-                <tr><th>التاريخ</th><th>المبلغ</th><th>الطريقة</th><th>سجّلتها</th><th>الإيصال</th></tr>
+                <tr><th>التاريخ</th><th>المبلغ</th><th>الطريقة</th><th>الإيصال</th><th></th></tr>
               </thead>
               <tbody>
-                {detail.payments.map(p => (
+                {detail.payments.filter(p => showDeleted || !p.voided_at).map(p => (
                   <tr key={p.id} className={p.voided_at ? styles.voided : ''} title={p.void_reason ?? p.notes ?? ''}>
                     <td>{formatDate(p.paid_at)}</td>
                     <td>{formatMoney(p.amount, p.currency)}</td>
                     <td>{p.method === 'other' && p.method_detail ? p.method_detail : METHOD_LABEL[p.method]}{p.reference ? ` · ${p.reference}` : ''}</td>
-                    <td>{p.voided_at ? 'ملغاة' : p.recorded_by_name ?? '—'}</td>
                     <td>
                       {!p.voided_at && p.amount > 0 ? (
                         <span className={styles.cellActions}>
@@ -330,7 +363,18 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
                           )}
                         </span>
                       ) : (
-                        <span className={shared.hint}>—</span>
+                        <span className={shared.hint}>{p.voided_at ? 'محذوفة' : '—'}</span>
+                      )}
+                    </td>
+                    <td>
+                      {!p.voided_at && (
+                        <span className={styles.cellActions}>
+                          <button className={styles.linkBtn} onClick={() => openSub({ kind: 'editPayment', payment: p })}>تعديل</button>
+                          <button className={styles.linkDanger}
+                            onClick={() => openSub({ kind: 'voidPayment', paymentId: p.id, hasPeriod: detail.periods.some(x => x.payment_id === p.id && !x.voided_at) })}>
+                            حذف
+                          </button>
+                        </span>
                       )}
                     </td>
                   </tr>
@@ -352,7 +396,7 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
                 <tr><th>من</th><th>إلى</th><th></th></tr>
               </thead>
               <tbody>
-                {detail.periods.map(p => (
+                {detail.periods.filter(p => showDeleted || !p.voided_at).map(p => (
                   <tr key={p.id} className={p.voided_at ? styles.voided : ''} title={p.void_reason ?? ''}>
                     <td>{formatDate(p.starts_at)}</td>
                     <td>
@@ -361,14 +405,18 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
                     </td>
                     <td>
                       {p.voided_at ? (
-                        <span className={shared.hint}>ملغاة</span>
+                        <span className={shared.hint}>محذوفة</span>
                       ) : (
-                        <button
-                          className={styles.linkBtn}
-                          onClick={() => openSub({ kind: 'void', periodId: p.id, hasPayment: Boolean(p.payment_id) })}
-                        >
-                          إلغاء الفترة
-                        </button>
+                        <span className={styles.cellActions}>
+                          <button className={styles.linkBtn}
+                            onClick={() => openSub({ kind: 'editPeriod', periodId: p.id, startsAt: p.starts_at, endsAt: p.ends_at })}>
+                            تعديل
+                          </button>
+                          <button className={styles.linkDanger}
+                            onClick={() => openSub({ kind: 'void', periodId: p.id, hasPayment: Boolean(p.payment_id) })}>
+                            حذف
+                          </button>
+                        </span>
                       )}
                     </td>
                   </tr>
@@ -378,6 +426,12 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
           </div>
         )}
       </section>
+
+      {(detail.payments.filter(p => p.voided_at).length + detail.periods.filter(p => p.voided_at).length) > 0 && (
+        <button className={styles.linkBtn} style={{ marginBottom: 16 }} onClick={() => setShowDeleted(v => !v)}>
+          {showDeleted ? 'إخفاء المحذوفة' : `عرض المحذوفة (${(detail.payments.filter(p => p.voided_at).length + detail.periods.filter(p => p.voided_at).length)})`}
+        </button>
+      )}
 
       {extras && extras.grantable_posts.length > 0 && (
         <section className={styles.section}>
@@ -590,7 +644,7 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
         )}
 
         {sub?.kind === 'void' && (
-          <Modal title="إلغاء فترة اشتراك" onClose={() => setSub(null)}>
+          <Modal title="حذف فترة اشتراك" onClose={() => setSub(null)}>
             <form
               className={styles.form}
               onSubmit={e => {
@@ -598,17 +652,17 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
                 const { periodId, hasPayment } = sub;
                 void run(
                   () => call(t => voidPeriod(t, memberId, periodId, reason.trim(), hasPayment && voidPayment)),
-                  '✓ تم إلغاء الفترة',
+                  '✓ تم حذف الفترة',
                 );
               }}
             >
               <p className={shared.hint} style={{ fontSize: '0.84rem' }}>
-                تُستخدم لتصحيح خطأ. لا يُحذف شيء: تبقى الفترة ظاهرة كملغاة في السجل.
+                تختفي الفترة من صفحتها، ويبقى سجلّها محفوظًا (يظهر عند «عرض المحذوفة»).
               </p>
               {sub.hasPayment && (
                 <label className={styles.check}>
                   <input type="checkbox" checked={voidPayment} onChange={e => setVoidPayment(e.target.checked)} />
-                  إلغاء الدفعة المرتبطة أيضًا (لا تُحسب في الإيرادات)
+                  حذف الدفعة المرتبطة أيضًا (لا تُحسب في الإيرادات)
                 </label>
               )}
               <div>
@@ -618,7 +672,102 @@ const MemberPanel: React.FC<Props> = ({ memberId, onClose, onChanged }) => {
               </div>
               <div className={styles.formFooter}>
                 <button className={shared.btnDanger} type="submit" disabled={busy || reason.trim().length < 2}>
-                  {busy ? <span className={shared.spinner} /> : null} إلغاء الفترة
+                  {busy ? <span className={shared.spinner} /> : null} حذف الفترة
+                </button>
+                <button className={shared.btnOutline} type="button" onClick={() => setSub(null)}>رجوع</button>
+              </div>
+            </form>
+          </Modal>
+        )}
+        {sub?.kind === 'reject' && (
+          <Modal title={`رفض طلب ${name}`} onClose={() => setSub(null)}>
+            <form className={styles.form} onSubmit={e => {
+              e.preventDefault();
+              void run(() => call(t => rejectMember(t, memberId, reason.trim() || null)), '✓ تم رفض الطلب');
+            }}>
+              <p className={shared.hint} style={{ fontSize: '0.84rem' }}>
+                ترى في صفحة المجتمع «تواصلي مع الفريق عبر واتساب» برسالة الرفض من الإعدادات. يمكنكِ التراجع لاحقًا.
+              </p>
+              <div>
+                <label className={shared.label} htmlFor="reject-reason">السبب (خاص بالإدارة، اختياري)</label>
+                <textarea id="reject-reason" className={shared.textarea} style={{ minHeight: 70 }} maxLength={500}
+                  value={reason} onChange={e => setReason(e.target.value)} />
+              </div>
+              <div className={styles.formFooter}>
+                <button className={shared.btnDanger} type="submit" disabled={busy}>
+                  {busy ? <span className={shared.spinner} /> : null} رفض الطلب
+                </button>
+                <button className={shared.btnOutline} type="button" onClick={() => setSub(null)}>رجوع</button>
+              </div>
+            </form>
+          </Modal>
+        )}
+
+        {sub?.kind === 'editPayment' && (
+          <Modal title="تعديل الدفعة" onClose={() => setSub(null)}>
+            <PaymentEditForm memberId={memberId} payment={sub.payment}
+              onCancel={() => setSub(null)} onDone={() => void afterChange('✓ تم تعديل الدفعة')} />
+          </Modal>
+        )}
+
+        {sub?.kind === 'voidPayment' && (
+          <Modal title="حذف الدفعة" onClose={() => setSub(null)}>
+            <form className={styles.form} onSubmit={e => {
+              e.preventDefault();
+              const { paymentId, hasPeriod } = sub;
+              void run(() => call(t => voidPaymentApi(t, memberId, paymentId, reason.trim(), hasPeriod && voidPayment)), '✓ تم حذف الدفعة');
+            }}>
+              <p className={shared.hint} style={{ fontSize: '0.84rem' }}>
+                تختفي الدفعة من صفحتها ولا تُحسب في الإيرادات، ويبقى سجلّها محفوظًا (يظهر عند «عرض المحذوفة»).
+              </p>
+              {sub.hasPeriod && (
+                <label className={styles.check}>
+                  <input type="checkbox" checked={voidPayment} onChange={e => setVoidPayment(e.target.checked)} />
+                  حذف فترة الاشتراك التي دفعت مقابلها أيضًا
+                </label>
+              )}
+              <div>
+                <label className={shared.label} htmlFor="void-pay-reason">السبب</label>
+                <textarea id="void-pay-reason" className={shared.textarea} style={{ minHeight: 70 }} required minLength={2}
+                  maxLength={500} value={reason} onChange={e => setReason(e.target.value)} />
+              </div>
+              <div className={styles.formFooter}>
+                <button className={shared.btnDanger} type="submit" disabled={busy || reason.trim().length < 2}>
+                  {busy ? <span className={shared.spinner} /> : null} حذف الدفعة
+                </button>
+                <button className={shared.btnOutline} type="button" onClick={() => setSub(null)}>رجوع</button>
+              </div>
+            </form>
+          </Modal>
+        )}
+
+        {sub?.kind === 'editPeriod' && (
+          <Modal title="تعديل فترة الاشتراك" onClose={() => setSub(null)}>
+            <form className={styles.form} onSubmit={e => {
+              e.preventDefault();
+              const [ys, ms, ds] = periodStart.split('-').map(Number);
+              const [ye, me, de] = periodEnd.split('-').map(Number);
+              const start = new Date(sub.startsAt); start.setFullYear(ys, ms - 1, ds);
+              const end = new Date(sub.endsAt); end.setFullYear(ye, me - 1, de);
+              if (end <= start) { showToast('يجب أن ينتهي الاشتراك بعد تاريخ بدايته.', false); return; }
+              void run(async () => {
+                await call(t => updatePeriod(t, memberId, sub.periodId, { starts_at: start.toISOString(), ends_at: end.toISOString() }));
+              }, '✓ تم تعديل الفترة');
+            }}>
+              <div className={styles.grid2}>
+                <div>
+                  <label className={shared.label} htmlFor="per-start">يبدأ في</label>
+                  <input id="per-start" className={shared.input} type="date" required value={periodStart} onChange={e => setPeriodStart(e.target.value)} />
+                </div>
+                <div>
+                  <label className={shared.label} htmlFor="per-end">ينتهي في</label>
+                  <input id="per-end" className={shared.input} type="date" required value={periodEnd} onChange={e => setPeriodEnd(e.target.value)} />
+                </div>
+              </div>
+              <div className={shared.hint}>حالة العضوية تتحدّث حسب التواريخ الجديدة.</div>
+              <div className={styles.formFooter}>
+                <button className={shared.btnPrimary} type="submit" disabled={busy}>
+                  {busy ? <span className={shared.spinner} /> : null} حفظ
                 </button>
                 <button className={shared.btnOutline} type="button" onClick={() => setSub(null)}>رجوع</button>
               </div>

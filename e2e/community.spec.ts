@@ -121,4 +121,13 @@ test.describe('expired member', () => {
     await expect(page.getByText('متاح عند تجديد الاشتراك').first()).toBeVisible();
     await expect(page.getByRole('link', { name: 'جدّدي الاشتراك عبر واتساب' })).toHaveAttribute('href', /^https:\/\/wa\.me\//);
   });
+
+  test('rejected request: contact the team on WhatsApp instead of joining', async ({ page }) => {
+    await as(page, 'rejected');
+    await page.goto('/community');
+    await expect(page.getByText('لم يتم قبول طلب انضمامكِ حاليًا')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'انضمي الآن عبر واتساب' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'انضمي الآن عبر واتساب' })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'تواصلي مع الفريق عبر واتساب' })).toHaveAttribute('href', /^https:\/\/wa\.me\/962791234567\?text=/);
+  });
 });

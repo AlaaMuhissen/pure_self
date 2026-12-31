@@ -23,6 +23,7 @@ type Form = {
   renew_whatsapp_message: string;
   welcome_email_subject: string;
   welcome_email_text: string;
+  rejected_whatsapp_message: string;
   expiry_warning_days: string;
   max_concurrent_streams: string;
   title: string;
@@ -41,6 +42,7 @@ function toForm(s: CommunitySettings): Form {
     renew_whatsapp_message: s.renew_whatsapp_message,
     welcome_email_subject: s.welcome_email_subject ?? '',
     welcome_email_text: s.welcome_email_text ?? '',
+    rejected_whatsapp_message: s.rejected_whatsapp_message ?? '',
     expiry_warning_days: String(s.expiry_warning_days),
     max_concurrent_streams: String(s.max_concurrent_streams),
     title: s.landing_content.title ?? '',
@@ -89,6 +91,7 @@ const SettingsTab: React.FC = () => {
           renew_whatsapp_message: form.renew_whatsapp_message,
           welcome_email_subject: form.welcome_email_subject.trim(),
           welcome_email_text: form.welcome_email_text,
+          ...(saved.rejected_whatsapp_message !== undefined ? { rejected_whatsapp_message: form.rejected_whatsapp_message } : {}),
           expiry_warning_days: Number(form.expiry_warning_days),
           max_concurrent_streams: Number(form.max_concurrent_streams),
           landing_content: {
@@ -173,6 +176,12 @@ const SettingsTab: React.FC = () => {
             <textarea id="s-wa-renew" className={shared.textarea} style={{ minHeight: 70 }} maxLength={1000}
               value={form.renew_whatsapp_message} onChange={e => set('renew_whatsapp_message', e.target.value)} />
             <div className={shared.hint}>{'يمكن استخدام {name} و {email} و {username} لإضافة اسم العضوة وبريدها واسم المستخدم تلقائيًا. إن لم يكن في حسابها بريد، يُكتب اسم المستخدم مكان {email}.'}</div>
+          </div>
+          <div>
+            <label className={shared.label} htmlFor="s-wa-rejected">رسالة «تواصلي مع الفريق» (للطلبات المرفوضة)</label>
+            <textarea id="s-wa-rejected" className={shared.textarea} style={{ minHeight: 70 }} maxLength={1000}
+              value={form.rejected_whatsapp_message} onChange={e => set('rejected_whatsapp_message', e.target.value)} />
+            <div className={shared.hint}>تُفتح عندما تضغط من رُفض طلبها على «تواصلي مع الفريق عبر واتساب».</div>
           </div>
         </div>
       </section>

@@ -342,11 +342,12 @@ button.stat:hover { border-color: #860f23; }
 
 .tableWrap { overflow-x: auto; }
 
-.linkBtn {
+.linkBtn,
+.linkDanger {
   background: none;
   border: none;
   padding: 0;
-  color: #b91c1c;
+  color: #860f23;
   font-family: inherit;
   font-size: 0.75rem;
   font-weight: 700;
@@ -886,3 +887,7 @@ button.stat:hover { border-color: #860f23; }
   background: #f6ebe1;
   border: 1px solid #ead7cc;
 }
+
+.linkDanger { color: #b91c1c; }
+.linkBtn:disabled,
+.linkDanger:disabled { opacity: 0.5; cursor: default; }

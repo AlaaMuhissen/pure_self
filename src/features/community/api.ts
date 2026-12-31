@@ -14,8 +14,8 @@ type Ok<T> = { success: boolean; data: T };
 // Types
 // ─────────────────────────────────────────
 
-export type MemberStatus = 'pending' | 'active' | 'expired' | 'suspended' | 'revoked';
-export type MemberFilter = 'all' | 'pending' | 'active' | 'expiring' | 'expired' | 'suspended' | 'revoked';
+export type MemberStatus = 'pending' | 'active' | 'expired' | 'suspended' | 'revoked' | 'rejected';
+export type MemberFilter = 'all' | 'pending' | 'active' | 'expiring' | 'expired' | 'suspended' | 'revoked' | 'rejected';
 export type SuspendMode = 'keep_past' | 'block_all';
 /** 'whatsapp' only appears on older payments. */
 export type PaymentMethod = 'bit' | 'paybox' | 'bank_transfer' | 'cash' | 'other' | 'whatsapp';
@@ -52,6 +52,8 @@ export interface MyMembership {
   renew_whatsapp_link: string | null;
   /** Join message, for non-members and pending requests. */
   join_whatsapp_link?: string | null;
+  /** Rejected request: "contact the team" link. */
+  contact_whatsapp_link?: string | null;
   progress: { videos_available: number; videos_completed: number } | null;
 }
 
@@ -156,6 +158,7 @@ export interface CommunitySettings {
   /** Welcome email; {link}, {name} and {until} are filled in by the server. */
   welcome_email_subject: string;
   welcome_email_text: string;
+  rejected_whatsapp_message?: string;
   expiry_warning_days: number;
   max_concurrent_streams: number;
   landing_content: LandingContent;
@@ -324,6 +327,51 @@ export async function resendReceipt(token: string, id: string, paymentId: string
       token,
       { method: 'POST' },
     )
+  ).data;
+}
+
+export async function rejectMember(token: string, id: string, reason: string | null) {
+  await apiFetchWithToken(`${A}/members/${id}/reject`, token, { method: 'POST', body: JSON.stringify({ reason }) });
+}
+
+export async function unrejectMember(token: string, id: string) {
+  await apiFetchWithToken(`${A}/members/${id}/unreject`, token, { method: 'POST' });
+}
+
+export async function updatePayment(
+  token: string,
+  id: string,
+  paymentId: string,
+  patch: Partial<{
+    amount: number;
+    currency: string;
+    method: PaymentMethod;
+    method_detail: string | null;
+    paid_at: string;
+    reference: string | null;
+    notes: string | null;
+  }>,
+) {
+  await apiFetchWithToken(`${A}/members/${id}/payments/${paymentId}`, token, {
+    method: 'PATCH',
+    body: JSON.stringify(patch),
+  });
+}
+
+/** Deletes a payment (kept as voided in the history), by default with its period. */
+export async function voidPayment(token: string, id: string, paymentId: string, reason: string, voidPeriods: boolean) {
+  await apiFetchWithToken(`${A}/members/${id}/payments/${paymentId}/void`, token, {
+    method: 'POST',
+    body: JSON.stringify({ reason, void_periods: voidPeriods }),
+  });
+}
+
+export async function updatePeriod(token: string, id: string, periodId: string, patch: { starts_at?: string; ends_at?: string }) {
+  return (
+    await apiFetchWithToken<Ok<{ became_active: boolean }>>(`${A}/members/${id}/periods/${periodId}`, token, {
+      method: 'PATCH',
+      body: JSON.stringify(patch),
+    })
   ).data;
 }
 
