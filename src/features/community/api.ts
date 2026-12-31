@@ -108,6 +108,7 @@ export interface MemberPayment {
   recorded_by_name: string | null;
   receipt_no: number | null;
   receipt_sent_at: string | null;
+  method_detail?: string | null;
 }
 
 export interface MemberNote {
@@ -185,6 +186,8 @@ export interface PaymentInput {
   ends_at?: string;
   /** Email the member a receipt (ignored when the amount is 0). */
   send_receipt?: boolean;
+  /** What "other" is (required with method 'other'). */
+  method_detail?: string | null;
 }
 
 // ─────────────────────────────────────────
@@ -294,6 +297,20 @@ export async function fetchReceiptDocument(token: string, id: string, paymentId:
 
 export async function fetchWelcomeDocument(token: string, id: string) {
   return (await apiFetchWithToken<Ok<MemberDocument>>(`${A}/members/${id}/welcome`, token)).data;
+}
+
+/** Opens access without recording a payment. */
+export async function grantAccess(
+  token: string,
+  id: string,
+  input: { starts_at?: string; ends_at?: string; reason?: string | null },
+) {
+  return (
+    await apiFetchWithToken<Ok<{ became_active: boolean }>>(`${A}/members/${id}/periods`, token, {
+      method: 'POST',
+      body: JSON.stringify(input),
+    })
+  ).data;
 }
 
 export async function resendWelcome(token: string, id: string) {
