@@ -77,6 +77,7 @@ const Landing: React.FC<{
   const status = me?.status ?? 'none';
   const blocked = status === 'revoked' || status === 'suspended';
   const pending = status === 'pending';
+  const rejected = status === 'rejected';
 
   return (
     <>
@@ -117,6 +118,12 @@ const Landing: React.FC<{
           </div>
         )}
 
+        {rejected && (
+          <div className={styles.notice}>
+            لم يتم قبول طلب انضمامكِ حاليًا. للاستفسار تواصلي مع الفريق عبر واتساب.
+          </div>
+        )}
+
         {pending && !joinNotice && (
           <div className={styles.notice}>
             طلبكِ مسجّل منذ {formatDate(me?.requested_at)} وبانتظار تأكيد الدفع.
@@ -128,7 +135,13 @@ const Landing: React.FC<{
           <button className={styles.btnPrimary} onClick={() => navigate('/auth')}>
             سجّلي الدخول للانضمام
           </button>
-        ) : blocked ? null : (
+        ) : blocked ? null : rejected ? (
+          me?.contact_whatsapp_link ? (
+            <a className={styles.btnPrimary} href={me.contact_whatsapp_link} target="_blank" rel="noopener noreferrer">
+              تواصلي مع الفريق عبر واتساب
+            </a>
+          ) : null
+        ) : (
           <>
             <details className={styles.terms}>
               <summary>شروط المجتمع</summary>

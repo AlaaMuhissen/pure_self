@@ -52,6 +52,7 @@ export const STATUS_META: Record<StatusKey, { label: string; tone: 'ok' | 'warn'
   expired:   { label: 'منتهية',          tone: 'muted' },
   suspended: { label: 'موقوفة',          tone: 'danger' },
   revoked:   { label: 'ملغاة',           tone: 'danger' },
+  rejected:  { label: 'طلب مرفوض',       tone: 'muted' },
 };
 
 export const METHOD_LABEL: Record<PaymentMethod | 'provider', string> = {
@@ -69,9 +70,14 @@ export const ACTION_LABEL: Record<string, string> = {
   'member.create':       'إضافة عضوة',
   'payment.record':      'تسجيل دفعة',
   'period.grant':        'تفعيل بدون دفعة',
+  'period.update':       'تعديل فترة اشتراك',
+  'payment.update':      'تعديل دفعة',
+  'payment.void':        'حذف دفعة',
+  'member.reject':       'رفض الطلب',
+  'member.unreject':     'التراجع عن الرفض',
   'member.welcome_resend': 'إرسال الترحيب بالبريد',
   'payment.receipt_resend': 'إرسال الإيصال بالبريد',
-  'period.void':         'إلغاء فترة',
+  'period.void':         'حذف فترة اشتراك',
   'member.suspend':      'إيقاف العضوية',
   'member.revoke':       'إلغاء العضوية',
   'member.reactivate':   'إعادة التفعيل',
@@ -112,6 +118,8 @@ const ERRORS_AR: Record<string, string> = {
   'Not found': 'العنصر غير موجود أو تم تعديله.',
   'Membership is revoked. Reactivate it first.': 'العضوية ملغاة. أعيدي تفعيلها أولًا.',
   'Membership is revoked': 'العضوية ملغاة.',
+  'Only a pending request can be rejected': 'يمكن رفض الطلبات بانتظار التفعيل فقط.',
+  'Write what the other payment method is': 'اكتبي ما هي طريقة الدفع الأخرى.',
   'Membership is not suspended or revoked': 'العضوية ليست موقوفة أو ملغاة.',
   'The period must end after it starts': 'يجب أن ينتهي الاشتراك بعد تاريخ بدايته.',
   'Validation error': 'بعض الحقول غير صحيحة.',

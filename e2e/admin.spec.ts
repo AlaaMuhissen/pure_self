@@ -114,6 +114,44 @@ test.describe('admin', () => {
     expect(g.body).toEqual({ reason: 'هدية' });
   });
 
+  test('edit and delete payments and periods', async ({ page }) => {
+    const calls = async (re: RegExp, method: string) => (await apiCalls(page)).filter(c => c.method === method && re.test(c.path));
+    await page.goto('/admin/community?tab=members');
+    await page.getByRole('button', { name: /ريم سالم/ }).click();
+    const panel = page.getByRole('dialog');
+    // Edit a payment
+    await panel.getByRole('button', { name: 'تعديل', exact: true }).first().click();
+    const ed = page.getByRole('dialog', { name: 'تعديل الدفعة' });
+    await ed.getByLabel('المبلغ').fill('25');
+    await ed.getByRole('button', { name: 'حفظ التعديل' }).click();
+    await expect.poll(async () => (await calls(/\/payments\/[^/]+$/, 'PATCH')).length).toBe(1);
+    expect((await calls(/\/payments\/[^/]+$/, 'PATCH'))[0].body).toMatchObject({ amount: 25 });
+    // Delete a payment (with its period by default); the member page stays open
+    await panel.getByRole('button', { name: 'حذف', exact: true }).first().click();
+    const del = page.getByRole('dialog', { name: 'حذف الدفعة' });
+    await del.getByLabel('السبب').fill('مكررة');
+    await del.getByRole('button', { name: 'حذف الدفعة' }).click();
+    await expect.poll(async () => (await calls(/\/payments\/[^/]+\/void$/, 'POST')).length).toBe(1);
+    expect((await calls(/\/payments\/[^/]+\/void$/, 'POST'))[0].body).toEqual({ reason: 'مكررة', void_periods: true });
+    // Edit a period
+    await panel.getByRole('button', { name: 'تعديل', exact: true }).last().click();
+    const per = page.getByRole('dialog', { name: 'تعديل فترة الاشتراك' });
+    await per.getByLabel('ينتهي في').fill('2027-03-01');
+    await per.getByRole('button', { name: 'حفظ' }).click();
+    await expect.poll(async () => (await calls(/\/periods\/[^/]+$/, 'PATCH')).length).toBe(1);
+  });
+
+  test('reject a pending request', async ({ page }) => {
+    await page.goto('/admin/community?tab=members');
+    await page.getByRole('button', { name: /لينا خالد/ }).click();
+    await page.getByRole('dialog').getByRole('button', { name: 'رفض الطلب' }).click();
+    const rj = page.getByRole('dialog', { name: /رفض طلب/ });
+    await rj.getByLabel('السبب (خاص بالإدارة، اختياري)').fill('لا يناسب');
+    await rj.getByRole('button', { name: 'رفض الطلب' }).click();
+    await expect.poll(async () => (await apiCalls(page)).some(c => c.method === 'POST' && /\/reject$/.test(c.path))).toBe(true);
+    await expect(page.getByRole('tab', { name: 'مرفوضة' })).toBeVisible();
+  });
+
   test('settings: the welcome email text is editable', async ({ page }) => {
     await page.goto('/admin/community?tab=settings');
     await expect(page.getByLabel('عنوان البريد')).toHaveValue('Welcome to Our Community! 🤍');

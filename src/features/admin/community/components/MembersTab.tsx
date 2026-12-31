@@ -27,6 +27,7 @@ const FILTERS: { id: MemberFilter; label: string }[] = [
   { id: 'expired',   label: 'منتهية' },
   { id: 'suspended', label: 'موقوفة' },
   { id: 'revoked',   label: 'ملغاة' },
+  { id: 'rejected',  label: 'مرفوضة' },
 ];
 
 const PAGE = 50;
